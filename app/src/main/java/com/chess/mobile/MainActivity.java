@@ -25,7 +25,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#15332b"));
+        webView.setBackgroundColor(Color.parseColor("#262421"));
         webView.setOverScrollMode(WebView.OVER_SCROLL_NEVER);
         setContentView(webView);
 
@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
         webView.evaluateJavascript(
-                "(function(){var m=document.getElementById('menu');if(m&&m.style.display==='flex'){m.style.display='';return 1;}var e=document.getElementById('end');if(e&&e.style.display==='flex'){e.style.display='';return 1;}return 0;})()",
+                "(function(){return window.onAndroidBack ? window.onAndroidBack() : 0;})()",
                 value -> {
                     if ("1".equals(value)) {
                         return;
