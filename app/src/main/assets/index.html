@@ -86,11 +86,10 @@ button{border:0;cursor:pointer;background:none}
 }
 .brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;letter-spacing:-.02em}
 .brand-logo{
-  width:30px;height:30px;border-radius:8px;
-  background:linear-gradient(145deg,#8fc556,#5c8d32);
-  display:grid;place-items:center;box-shadow:0 2px 0 #3f6621;flex-shrink:0;
+  width:32px;height:32px;border-radius:8px;overflow:hidden;
+  border:1.5px solid var(--ac);background:#262421;flex-shrink:0;
 }
-.brand-logo svg{width:18px;height:18px}
+.brand-logo img{width:100%;height:100%;object-fit:cover;display:block}
 .top-right{display:flex;align-items:center;gap:7px}
 .prof-pill{
   display:flex;align-items:center;gap:6px;
@@ -831,11 +830,11 @@ select.inp{appearance:auto}
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
-        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a3 3 0 0 1 2.1 5.14A4.5 4.5 0 0 1 16 10.8c0 1.3-.56 2.47-1.45 3.3 1.98.92 3.45 2.9 3.45 5.4V21H6v-1.5c0-2.5 1.47-4.48 3.45-5.4A4.48 4.48 0 0 1 8 10.8c0-1.5.74-2.83 1.9-3.66A3 3 0 0 1 12 2z"/></svg>
+        <img src="coach/billy_alt_ava.jpg" alt="Билли">
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v7.0</span>
+    <span class="elo-pill">v8.0</span>
   </header>
 
   <div class="scroll-body">
@@ -894,7 +893,7 @@ select.inp{appearance:auto}
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
-        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a3 3 0 0 1 2.1 5.14A4.5 4.5 0 0 1 16 10.8c0 1.3-.56 2.47-1.45 3.3 1.98.92 3.45 2.9 3.45 5.4V21H6v-1.5c0-2.5 1.47-4.48 3.45-5.4A4.48 4.48 0 0 1 8 10.8c0-1.5.74-2.83 1.9-3.66A3 3 0 0 1 12 2z"/></svg>
+        <img src="coach/billy_alt_ava.jpg" alt="Билли">
       </div>
       <span>Шахматы</span>
     </div>
@@ -1164,7 +1163,7 @@ select.inp{appearance:auto}
 
   <div class="scroll-body">
     <div class="prof-header-card">
-      <div class="prof-ava-big" id="profFlagBig">🇷🇺</div>
+      <div class="prof-ava-big" style="padding:0;overflow:hidden;position:relative"><img src="coach/billy_alt_ava.jpg" alt="Аватар" style="width:100%;height:100%;object-fit:cover;display:block"><span id="profFlagBig" style="position:absolute;right:2px;bottom:1px;font-size:16px;line-height:1;filter:none">🇷🇺</span></div>
       <div class="prof-meta">
         <h2><span id="profBadgesBig" style="display:inline-flex;gap:3px;align-items:center"></span><span id="profNameBig">Игрок</span> <span id="profDevTag" class="dev-title-tag" style="display:none">СОЗДАТЕЛЬ</span> <span id="profVerBadge" class="badge-unver">Не подтверждён</span></h2>
         <p id="profEmailBig">Аккаунт ещё не зарегистрирован</p>
@@ -1486,7 +1485,7 @@ select.inp{appearance:auto}
     <div id="opts"></div>
     <div id="voicePane" style="display:none;padding-top:10px;flex-direction:column;gap:12px">
       <div>
-        <div class="section-ttl">Встроенные голоса тренеров</div>
+        <div class="section-ttl">Язык голоса тренера (EN / RU)</div>
         <div class="voice-preset-grid" id="voicePresetGrid"></div>
       </div>
       <div class="slider-box">
@@ -1636,11 +1635,8 @@ const BILLY_LINES={
 
 /* ===== COACH VOICE PROFILES & CUSTOM AUDIO (INDEXEDDB) ===== */
 const COACH_VOICES=[
-  {id:'billy', name:'Билли (Бас)',       sub:'Глубокий мужской • EN', lang:'en-US', pitch:0.70, rate:0.94, gender:'m', useRu:false},
-  {id:'gm',    name:'Гроссмейстер',      sub:'Спокойный британский • EN', lang:'en-GB', pitch:0.86, rate:0.90, gender:'m', useRu:false},
-  {id:'hype',  name:'Комментатор',       sub:'Энергичный драйв • EN', lang:'en-US', pitch:1.05, rate:1.10, gender:'m', useRu:false},
-  {id:'anna',  name:'Анна (Тренер)',     sub:'Чёткий женский • EN',   lang:'en-US', pitch:1.14, rate:0.98, gender:'f', useRu:false},
-  {id:'ru',    name:'Русский тренер',    sub:'Озвучка субтитров • RU',lang:'ru-RU', pitch:0.82, rate:0.98, gender:'m', useRu:true}
+  {id:'en', name:'Английский (EN)', sub:'Голос Билли • EN + RU субтитры', lang:'en-US', pitch:0.70, rate:0.94, gender:'m', useRu:false},
+  {id:'ru', name:'Русский (RU)',    sub:'Русская озвучка (свои MP3 или TTS)', lang:'ru-RU', pitch:0.84, rate:0.98, gender:'m', useRu:true}
 ];
 const VOICE_SLOTS=[
   {key:'welcome',     label:'Приветствие в лобби'},
@@ -1743,7 +1739,7 @@ function speakBilly(key,customEn=null,customRu=null,isBril=false){
     $('coachSubRu').textContent=ru;
     $('coachTitle').textContent=isBril?'БРИЛЛИАНТОВЫЙ ХОД !! • БИЛЛИ':`ТРЕНЕР БИЛЛИ`;
     const tagEl=$('coachLangTag');
-    if(tagEl)tagEl.textContent=userVoiceMeta[key]?'• MP3':(vp.useRu?'• RU':'• EN');
+    const lk=(vp.useRu?'ru_':'en_')+key;if(tagEl)tagEl.textContent=userVoiceMeta[lk]?(vp.useRu?'• RU MP3':'• EN MP3'):(vp.useRu?'• RU':'• EN');
     cb.classList.toggle('bril-glow',!!isBril);
   }
 
@@ -1790,34 +1786,36 @@ function playEnglishVoice(key,enText,ruText=''){
     }
   };
 
-  // Priority 1: User-uploaded custom audio clip (IndexedDB)
-  if(userVoiceData[key]){
-    const ck='user_'+key;
+  const langKey=(vp.useRu?'ru_':'en_')+key;
+  // Priority 1: User-uploaded custom audio clip for selected language (IndexedDB)
+  const rawBuf=userVoiceData[langKey]||(!vp.useRu?userVoiceData[key]:null);
+  if(rawBuf){
+    const ck='user_'+langKey;
     if(customVoiceCache[ck]instanceof AudioBuffer){
       if(playAudioBuf(customVoiceCache[ck]))return;
     }
     const c=ensureAudio();
     if(c){
-      c.decodeAudioData(userVoiceData[key].slice(0)).then(buf=>{
+      c.decodeAudioData(rawBuf.slice(0)).then(buf=>{
         customVoiceCache[ck]=buf;playAudioBuf(buf);
       }).catch(()=>{
-        // Fallback via Blob <audio> element (for m4a/ogg formats WebAudio might skip)
-        try{const url=URL.createObjectURL(new Blob([userVoiceData[key]]));const a=new Audio(url);a.onended=()=>URL.revokeObjectURL(url);a.play().catch(tryTTS);}catch(e){tryTTS()}
+        try{const url=URL.createObjectURL(new Blob([rawBuf]));const a=new Audio(url);a.onended=()=>URL.revokeObjectURL(url);a.play().catch(tryTTS);}catch(e){tryTTS()}
       });
       return;
     }
   }
 
-  // Priority 2: APK-bundled voice/<key>.mp3
-  if(customVoiceCache[key]==='missing'){tryTTS();return;}
-  if(customVoiceCache[key]instanceof AudioBuffer){
-    if(playAudioBuf(customVoiceCache[key]))return;
+  // Priority 2: APK-bundled voice/ru/<key>.mp3 (for RU) or voice/<key>.mp3 (for EN)
+  const assetUrl=vp.useRu?('voice/ru/'+key+'.mp3'):('voice/'+key+'.mp3');
+  if(customVoiceCache[assetUrl]==='missing'){tryTTS();return;}
+  if(customVoiceCache[assetUrl]instanceof AudioBuffer){
+    if(playAudioBuf(customVoiceCache[assetUrl]))return;
   }
   const c=ensureAudio();
   if(!c){tryTTS();return;}
-  fetch('voice/'+key+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>c.decodeAudioData(ab)).then(buf=>{
-    customVoiceCache[key]=buf;playAudioBuf(buf);
-  }).catch(()=>{customVoiceCache[key]='missing';tryTTS()});
+  fetch(assetUrl).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>c.decodeAudioData(ab)).then(buf=>{
+    customVoiceCache[assetUrl]=buf;playAudioBuf(buf);
+  }).catch(()=>{customVoiceCache[assetUrl]='missing';tryTTS()});
 }
 
 /* ===== BOTS ===== */
@@ -1841,7 +1839,7 @@ function botAvatarSVG(b){
   return `<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="${b.bg}"/><circle cx="32" cy="58" r="22" fill="${b.col}" opacity=".85"/><rect x="13" y="13" width="38" height="38" rx="14" fill="${b.col}"/>${face}</svg>`;
 }
 const BOT_SVGS=BOTS.map(botAvatarSVG);
-const USER_AVA=`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#3a3733"/><circle cx="32" cy="24" r="11" fill="#bab7b2"/><path d="M14 56c2-12 10-18 18-18s16 6 18 18z" fill="#bab7b2"/></svg>`;
+const USER_AVA=`<img src="coach/billy_alt_ava.jpg" alt="Игрок">`;
 const OPP_AVA=`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#2c3e26"/><circle cx="32" cy="24" r="11" fill="#81b64c"/><path d="M14 56c2-12 10-18 18-18s16 6 18 18z" fill="#81b64c"/></svg>`;
 const SPLIT_KING_SVG=`<svg viewBox="0 0 32 32"><rect x="2" y="2" width="14" height="28" rx="4" fill="#f4f4f0"/><rect x="16" y="2" width="14" height="28" rx="4" fill="#2b2927"/><text x="16" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="#81b64c">?</text></svg>`;
 
@@ -1874,7 +1872,7 @@ const PUZZLES=[
   {id:9,title:'Жертва ферзя — спёртый мат',elo:1250,tag:'Бриллиант !!',bril:true,fen:'5r1k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1',sol:['b3g8','f8g8','h6f7'],
    hintEn:'Drop the queen right onto g8! Force the rook to trap its own king!',hintRu:'Пожертвуй ферзя на g8, чтобы запереть короля под мат конём!',
    doneRu:'ШЕДЕВР !! Классическая жертва ферзя и спёртый мат конём!'},
-  {id:10,title:'Мат Бодена двумя слонами',elo:1350,tag:'Бриллиант !!',bril:true,fen:'2kr3r/pp1b1ppp/2n1p3/8/5B2/2Q5/PPP1BPPP/2KR4 w - - 0 1',sol:['c3c6','b7c6','e2a6'],
+  {id:10,title:'Мат Бодена двумя слонами',elo:1350,tag:'Бриллиант !!',bril:true,fen:'2kr3r/pp1n1ppp/2p1p3/8/5B2/2Q5/PPP1BPPP/2KR4 w - - 0 1',sol:['c3c6','b7c6','e2a6'],
    hintEn:'Smash the knight on c6 with your queen to open the diagonal!',hintRu:'Пожертвуй ферзя на c6, чтобы вскрыть диагональ второму слону!',
    doneRu:'БРИЛЛИАНТ !! Знаменитый мат Бодена двумя слонами крест-накрест.'},
   {id:11,title:'Финал Оперной партии Морфи',elo:1400,tag:'Бриллиант !!',bril:true,fen:'4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16',sol:['b3b8','d7b8','d1d8'],
@@ -1980,7 +1978,7 @@ addEventListener('pointerdown',()=>{if(S.sound)ensureAudio()},{passive:true});
 const DEF={
   mode:'ai',level:1,side:'w',time:'10+0',
   coachVoice:true,coachBar:true,
-  voiceId:'billy',voicePitch:0.70,voiceRate:0.94,
+  voiceId:'en',voicePitch:0.70,voiceRate:0.94,
   coords:true,dots:true,last:true,check:true,threat:false,eval:true,
   confirm:false,autoq:false,ru:true,sound:true,vib:true,drag:true,auto:false,face:false
 };
@@ -2335,7 +2333,10 @@ let dead=0;
 function nega(s,d,a,B){
   if(Date.now()>dead)throw 0;
   const q=d<=0;
-  if(q){const v=evalW(s.b)*(s.t=='w'?1:-1);if(v>=B||d<-3)return v;a=Math.max(a,v)}
+  if(q){
+    if(inCheck(s)&&!legal(s).length)return -99999-d;
+    const v=evalW(s.b)*(s.t=='w'?1:-1);if(v>=B||d<-2)return v;a=Math.max(a,v);
+  }
   let ms=gen(s);if(q)ms=ms.filter(m=>s.b[m.to]);
   const val=m=>s.b[m.to]?V[s.b[m.to].toLowerCase()]*10-V[s.b[m.f].toLowerCase()]:0;
   ms.sort((x,y)=>val(y)-val(x));
@@ -2367,52 +2368,77 @@ function best(s,lv){
   }catch(e){if(e!==0)throw e}
   return res;
 }
-function isSacrificeBrilliant(s,m,bestVal,moveVal){
+function matDiff(b,side){
+  let sum=0;
+  for(let i=0;i<64;i++){
+    const p=b[i];if(!p)continue;
+    const val=V[p.toLowerCase()]||0;
+    sum+=(white(p)==(side=='w'))?val:-val;
+  }
+  return sum;
+}
+function isSacrificeBrilliant(s,m,bestVal,secondVal,moveVal){
+  const isMate=moveVal>80000;
+  if(!isMate&&s.n<3)return false;
+  if(bestVal-moveVal>25)return false;
+  if(!isMate&&moveVal<180)return false;
+  if(!isMate){
+    if(bestVal-secondVal<130)return false;
+    if(matDiff(s.b,s.t)>=650)return false;
+  }else{
+    if(matDiff(s.b,s.t)>=650&&secondVal>80000)return false;
+  }
   const mover=s.b[m.f];if(!mover)return false;
   const mvVal=V[mover.toLowerCase()]||0;
-  if(mvVal<300)return false; // Sacrifice of minor/major piece (N,B,R,Q)
-  const capVal=s.b[m.to]?V[s.b[m.to].toLowerCase()]:0;
+  if(mvVal<300)return false;
+  const capVal=s.b[m.to]?(V[s.b[m.to].toLowerCase()]||0):0;
+  if(capVal>=mvVal-50)return false;
   const nxt=apply(s,m);
-  const attackedNow=att(nxt.b,m.to,nxt.t);
-  if(!attackedNow)return false;
+  const oppCaps=legal(nxt).filter(x=>x.to===m.to);
+  if(!oppCaps.length)return false;
   const defended=att(nxt.b,m.to,s.t);
-  // Check if opponent can capture the moved piece for net material gain (>= 200cp)
-  const canWinMat=!defended||(mvVal-capVal>=200);
-  if(!canWinMat)return false;
-  // Move must be virtually best AND lead to winning/crushing position or mate!
-  const nearBest=(bestVal-moveVal)<=45;
-  const strongResult=moveVal>=160||moveVal>90000;
-  return nearBest&&strongResult;
+  if(!defended){
+    return (mvVal-capVal)>=250;
+  }
+  let minCap=9999;
+  for(const x of oppCaps){
+    const cv=V[nxt.b[x.f].toLowerCase()]||9999;
+    if(cv<minCap)minCap=cv;
+  }
+  return (minCap<mvVal)&&((mvVal-capVal-minCap)>=180);
 }
 function judge(s,m){
   const same=x=>x.f==m.f&&x.to==m.to&&x.p==m.p,end=Date.now()+650;let o;
   try{
     for(const d of[2,3]){
-      dead=d==2?1e15:end;let a=-1e9,pick;
-      for(const x of legal(s)){const v=-nega(apply(s,x),d-1,-1e9,-a);if(v>a){a=v;pick=x}}
-      o={a,pick,v:same(pick)?a:-nega(apply(s,m),d-1,-1e9,1e9)};
+      dead=d==2?1e15:end;let a=-1e9,sec=-1e9,pick;
+      for(const x of legal(s)){
+        const v=-nega(apply(s,x),d-1,-1e9,1e9);
+        if(v>a){sec=a;a=v;pick=x}else if(v>sec){sec=v}
+      }
+      o={a,sec,pick,v:same(pick)?a:-nega(apply(s,m),d-1,-1e9,1e9)};
     }
   }catch(e){if(e!==0)throw e}
   const wp=x=>100/(1+Math.exp(-x/350)),drop=same(o.pick)?0:Math.max(0,wp(o.a)-wp(o.v));
-  const bril=isSacrificeBrilliant(s,m,o.a,o.v);
+  const bril=isSacrificeBrilliant(s,m,o.a,o.sec,o.v);
   let k=bril?0:([.5,2.5,6,12,22].findIndex(l=>drop<l)+1);
-  if(!bril&&k===0)k=6; // findIndex returned -1 -> blunder (index 6)
+  if(!bril&&k===0)k=6;
   return{k,bril,pick:o.pick,acc:Math.max(0,Math.min(100,103.17*Math.exp(-.0435*drop)-3.17)),w:wp(s.t=='w'?o.v:-o.v)};
 }
 function liveCheck(s,m){
   const list=legal(s);if(list.length<2)return{bril:false,blunder:false};
-  dead=Date.now()+420;
-  let a=-1e9,pick=list[0],mvScore=-1e9;
+  dead=Date.now()+480;
+  let a=-1e9,sec=-1e9,pick=list[0],mvScore=-1e9;
   const same=x=>x.f==m.f&&x.to==m.to&&x.p==m.p;
   try{
     for(const x of list){
-      const v=-nega(apply(s,x),2,-1e9,-a+80);
+      const v=-nega(apply(s,x),2,-1e9,1e9);
       if(same(x))mvScore=v;
-      if(v>a){a=v;pick=x}
+      if(v>a){sec=a;a=v;pick=x}else if(v>sec){sec=v}
     }
     if(mvScore===-1e9)mvScore=-nega(apply(s,m),2,-1e9,1e9);
   }catch(e){if(e!==0)throw e}
-  const bril=isSacrificeBrilliant(s,m,a,mvScore);
+  const bril=isSacrificeBrilliant(s,m,a,sec,mvScore);
   const wp=x=>100/(1+Math.exp(-x/350));
   const drop=same(pick)?0:Math.max(0,wp(a)-wp(mvScore));
   return{bril,blunder:!bril&&drop>24};
@@ -2553,14 +2579,14 @@ function triggerBrilliantReport(sanStr,customRu=null){
   brilSq=G&&G.moves.length?G.moves[G.moves.length-1].to:-1;
   ST.brilliants++;save();
   snd('brilliant');
-  if(S.vib&&navigator.vibrate)navigator.vibrate([30,40,70]);
+  if(S.vib&&navigator.vibrate)navigator.vibrate([35,45,80]);
   const line=BILLY_LINES.brilliant[Math.random()*BILLY_LINES.brilliant.length|0];
   const ru=customRu||line.ru;
-  speakBilly('brilliant',line.en,ru,true);
   $('brilMoveSan').textContent=sanStr+'!!';
   $('brilDesc').textContent=ru;
   $('brilModal').style.display='flex';
   render();
+  setTimeout(()=>speakBilly('brilliant',line.en,ru,true),360);
 }
 $('btnCloseBril').onclick=()=>{$('brilModal').style.display=''};
 $('brilModal').onclick=e=>{if(e.target===$('brilModal'))$('brilModal').style.display=''};
@@ -3263,16 +3289,17 @@ function renderVoiceStudio(){
     </button>`).join('');
   $('rngPitch').value=S.voicePitch;$('valPitch').textContent=Number(S.voicePitch).toFixed(2);
   $('rngRate').value=S.voiceRate;$('valRate').textContent=Number(S.voiceRate).toFixed(2);
+  const vp=currentVoiceProfile(),pref=vp.useRu?'ru_':'en_';
   $('voiceClipList').innerHTML=VOICE_SLOTS.map(sl=>{
-    const has=!!userVoiceMeta[sl.key];
+    const sk=pref+sl.key,has=!!userVoiceMeta[sk];
     return `<div class="vclip-row ${has?'has-custom':''}">
       <div class="vclip-meta">
         <b>${sl.label}</b>
-        <span>${has?'Свой файл: '+userVoiceMeta[sl.key]:'Системный голос ('+currentVoiceProfile().name+')'}</span>
+        <span>${has?('Свой ('+(vp.useRu?'RU':'EN')+'): '+userVoiceMeta[sk]):('Системный • '+vp.name)}</span>
       </div>
       <button class="vmini" data-vplay="${sl.key}" title="Прослушать">▶</button>
-      <button class="vmini up" data-vup="${sl.key}">Файл</button>
-      ${has?`<button class="vmini del" data-vdel="${sl.key}" title="Удалить">✕</button>`:''}
+      <button class="vmini up" data-vup="${sk}">Файл</button>
+      ${has?`<button class="vmini del" data-vdel="${sk}" title="Удалить">✕</button>`:''}
     </div>`;
   }).join('');
 }
@@ -3765,8 +3792,9 @@ $('voiceFileInput').onchange=async e=>{
     await saveUserVoiceClip(pendingVoiceKey,file.name,buf);
     renderVoiceStudio();
     toast('Голос загружен: '+file.name);
-    const item=(BILLY_LINES[pendingVoiceKey]||BILLY_LINES.welcome)[0];
-    playEnglishVoice(pendingVoiceKey,item.en,item.ru);
+    const baseKey=pendingVoiceKey.replace(/^(en|ru)_/,'');
+    const item=(BILLY_LINES[baseKey]||BILLY_LINES.welcome)[0];
+    playEnglishVoice(baseKey,item.en,item.ru);
   }catch(err){toast('Не удалось загрузить аудиофайл');}
   pendingVoiceKey='';
 };
@@ -3997,7 +4025,7 @@ $('btnLogoutAcc').onclick=()=>{
 try{
   const d=JSON.parse(localStorage.getItem('chess_cc_v4')||localStorage.getItem('chess_cc_v3')||'null');
   if(d){
-    S={...DEF,...(d.S||{})};
+    S={...DEF,...(d.S||{})};if(S.voiceId!=='ru')S.voiceId='en';
     P={...DEF_PROF,...(d.P||{})};
     ST={...DEF_ST,...(d.ST||{})};
     G=d.G||null;
