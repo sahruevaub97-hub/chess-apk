@@ -738,6 +738,37 @@ button{border:0;cursor:pointer;background:none}
 .vmini.up{background:var(--ac);color:#fff;border-color:transparent}
 .vmini.del{background:#991b1b;color:#fff;border-color:transparent}
 
+
+/* ================= SCREEN 0: MANDATORY START REGISTRATION ================= */
+.auth-hero{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  gap:8px;padding:16px 14px 10px;
+  border-radius:16px;
+  background:linear-gradient(145deg,#262421 0%,#35322d 60%,#283b24 100%);
+  border:1px solid rgba(129,182,76,.32);
+}
+.auth-ava{
+  width:72px;height:72px;border-radius:16px;object-fit:cover;
+  border:2px solid var(--ac);image-rendering:pixelated;
+}
+.auth-hero h1{font-size:20px;font-weight:900;line-height:1.15}
+.auth-hero p{font-size:12.5px;color:var(--tx2);max-width:340px}
+.auth-divider{
+  display:flex;align-items:center;gap:10px;
+  font-size:11.5px;font-weight:800;color:var(--tx2);text-transform:uppercase;letter-spacing:.06em;
+  margin:2px 0;
+}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--bd-col)}
+.btn-dev-gate{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:13px 16px;border-radius:12px;
+  font-size:15px;font-weight:900;color:#facc15;
+  background:linear-gradient(135deg,#2d2719,#1f1c16);
+  border:1.5px solid rgba(250,204,21,.55);
+  box-shadow:0 3px 0 rgba(0,0,0,.35);
+}
+.btn-dev-gate:active{transform:translateY(2px);background:#38301e}
+
 /* SETTINGS SHEET */
 .ov{
   position:fixed;inset:0;background:rgba(0,0,0,.72);
@@ -795,8 +826,71 @@ select.inp{appearance:auto}
 </head>
 <body>
 
+<!-- ==================== SCREEN 0: START REGISTRATION GATE ==================== -->
+<section class="screen" id="scr-auth">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a3 3 0 0 1 2.1 5.14A4.5 4.5 0 0 1 16 10.8c0 1.3-.56 2.47-1.45 3.3 1.98.92 3.45 2.9 3.45 5.4V21H6v-1.5c0-2.5 1.47-4.48 3.45-5.4A4.48 4.48 0 0 1 8 10.8c0-1.5.74-2.83 1.9-3.66A3 3 0 0 1 12 2z"/></svg>
+      </div>
+      <span>Шахматы • Вход</span>
+    </div>
+    <span class="elo-pill">v7.0</span>
+  </header>
+
+  <div class="scroll-body">
+    <div class="auth-hero">
+      <img class="auth-ava" src="coach/billy_card.jpg" alt="Тренер Билли">
+      <h1>Добро пожаловать в Шахматы!</h1>
+      <p>Для начала игры создай аккаунт и подтверди его кодом от @pristmarin в Telegram.</p>
+    </div>
+
+    <div class="card-box">
+      <b style="font-size:15.5px">Регистрация игрока</b>
+
+      <div>
+        <label class="field-lbl" for="authNick">Придумайте уникальный ник</label>
+        <input class="inp" id="authNick" maxlength="18" placeholder="Например: GrandKing" autocomplete="off">
+        <div id="authNickStatus" class="field-ok" style="margin-top:4px"></div>
+      </div>
+
+      <div>
+        <label class="field-lbl" for="authCountry">Ваша страна</label>
+        <select class="inp" id="authCountry"></select>
+      </div>
+
+      <div>
+        <label class="field-lbl" for="authEmail">Электронная почта (Email)</label>
+        <input class="inp" id="authEmail" type="email" placeholder="example@mail.com" autocomplete="email">
+      </div>
+
+      <div>
+        <label class="field-lbl" for="authPass">Придумайте пароль (от 6 символов)</label>
+        <input class="inp" id="authPass" type="password" placeholder="••••••" autocomplete="new-password">
+      </div>
+
+      <button class="btn-3d tg" id="btnAuthAskTg">Написать @pristmarin в Telegram за кодом</button>
+
+      <div>
+        <label class="field-lbl" for="authCode">Код подтверждения из Telegram</label>
+        <input class="inp-code" id="authCode" maxlength="10" placeholder="CH-XXXXXX" autocapitalize="characters" autocomplete="off" style="width:100%">
+      </div>
+
+      <div id="authMsg" class="field-err"></div>
+      <button class="btn-3d" id="btnAuthSubmit">Зарегистрироваться и играть</button>
+    </div>
+
+    <div class="auth-divider"><span>Вход для команды</span></div>
+
+    <button class="btn-dev-gate" id="btnAuthDev">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      <span>Для разработчиков (ввести код)</span>
+    </button>
+  </div>
+</section>
+
 <!-- ==================== SCREEN 1: HOME LOBBY ==================== -->
-<section class="screen active" id="scr-home">
+<section class="screen" id="scr-home">
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
@@ -1123,6 +1217,8 @@ select.inp{appearance:auto}
       <div id="regMsg" class="field-err"></div>
       <button class="btn-3d bril" id="btnRegister">Подтвердить и зарегистрировать</button>
     </div>
+
+    <button class="btn-3d sec" id="btnLogoutAcc">Выйти на экран регистрации</button>
   </div>
 </section>
 
@@ -2026,7 +2122,8 @@ function notifyAdminProfile(nick,country,email){
   fetch(`https://api.telegram.org/bot${ADMIN_CFG.TG_BOT_TOKEN}/sendMessage`,{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({chat_id:ADMIN_CFG.TG_CHAT_ID,text})
-  }).catch(()=>{}
+  }).catch(()=>{});
+}
 
 /* ===== MODERATION, BAN SYSTEM & ANTI-CHEAT PRESENCE (MQTT RETAINED) ===== */
 async function connectAdminMqtt(){
@@ -2169,8 +2266,6 @@ document.addEventListener('visibilitychange',()=>{
     myTabSwitches++;
   }
 });
-);
-}
 
 /* ===== BACKGROUND WEB WORKER (AI + ANALYSIS + LIVE BRILLIANT MOVE DETECTOR) ===== */
 const WORKER_SRC=`
@@ -2422,8 +2517,10 @@ function toast(msg){
   clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2000);
 }
 function showScreen(name){
+  if(name!=='auth'&&!P.verified&&!P.isDev){name='auth';}
   curScreen=name;
   document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id==='scr-'+name));
+  if(name==='auth')renderAuth();
   if(name==='home')renderHome();
   if(name==='setup')renderSetup();
   if(name==='puzzles')renderPuzzlesList();
@@ -2446,6 +2543,7 @@ window.onAndroidBack=function(){
     else showScreen('home');
     return 1;
   }
+  if(curScreen==='auth')return 0;
   if(curScreen!=='home'){showScreen('home');return 1;}
   return 0;
 };
@@ -2668,6 +2766,18 @@ async function ai(){
 function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,deviceId}))}catch(e){}}
 function savedNormalG(){try{const raw=JSON.parse(localStorage.getItem('chess_cc_v4')||'{}');return raw.G||null}catch(e){return null}}
 function syncSoundIcon(){$('imgMute').src=S.sound?'icons/sound.png':'icons/mute.png'}
+
+/* ===== START REGISTRATION SCREEN ===== */
+function renderAuth(){
+  const selC=$('authCountry');
+  if(selC&&!selC.options.length){
+    selC.innerHTML=COUNTRIES.map(c=>`<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
+  }
+  if(selC)selC.value=P.country||'RU';
+  if($('authNick')&&!$('authNick').value&&P.nick&&P.nick!=='Игрок')$('authNick').value=P.nick;
+  if($('authEmail')&&!$('authEmail').value&&P.email)$('authEmail').value=P.email;
+  $('authMsg').textContent='';
+}
 
 /* ===== HOME SCREEN ===== */
 function renderHome(){
@@ -3781,7 +3891,9 @@ $('btnSaveDevStyle').onclick=()=>{
   toast('Стиль Создателя сохранён!');
 };
 $('btnExitDev').onclick=()=>{
-  P.isDev=false;save();renderHome();showScreen('profile');toast('Режим DEV выключен');
+  P.isDev=false;save();
+  if(!P.verified){showScreen('auth');toast('Режим DEV выключен');}
+  else{renderHome();showScreen('profile');toast('Режим DEV выключен');}
 };
 
 // Moderation / Ban controls
@@ -3825,6 +3937,62 @@ $('btnBanAppeal').onclick=()=>{
 };
 $('btnBanRecheck').onclick=()=>checkMyBanStatus(true);
 
+
+// Start Auth Screen Wiring
+$('authNick').oninput=()=>{
+  const r=validateNickLocal($('authNick').value);
+  const st=$('authNickStatus');
+  st.className=r.ok?'field-ok':'field-err';
+  st.textContent=r.ok?`Свободен локально • ID: @${r.norm}`:r.msg;
+};
+$('btnAuthAskTg').onclick=()=>{
+  const nick=($('authNick').value||'Игрок').trim();
+  const mail=$('authEmail').value.trim();
+  const msg=encodeURIComponent(`Привет! Хочу зарегистрироваться в Шахматах.\nНик: ${nick}\nПочта: ${mail||'(укажу сейчас)'}`);
+  const u=ADMIN_CFG.TG_ADMIN_USER;
+  const url=(u&&u!=='YOUR_TELEGRAM_USERNAME')?`https://t.me/${u}?text=${msg}`:`https://t.me/`;
+  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function')window.AndroidCoach.openTelegram(url);
+  else window.open(url,'_blank');
+};
+$('btnAuthSubmit').onclick=async()=>{
+  const errEl=$('authMsg');errEl.className='field-err';errEl.textContent='';
+  const rawNick=$('authNick').value.trim();
+  const mail=$('authEmail').value.trim().toLowerCase();
+  const pass=$('authPass').value;
+  const code=$('authCode').value.trim().toUpperCase();
+
+  const nr=validateNickLocal(rawNick);
+  if(!nr.ok){errEl.textContent=nr.msg;return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){errEl.textContent='Введите корректный Email';return;}
+  if(pass.length<6){errEl.textContent='Пароль должен быть не короче 6 символов';return;}
+
+  const expected=await expectedCodeForEmail(mail);
+  if(code!==expected){
+    errEl.textContent='Неверный код! Напишите @pristmarin в Telegram, чтобы получить код для вашей почты.';
+    return;
+  }
+
+  errEl.className='field-ok';errEl.textContent='Проверяю уникальный ник…';
+  const chk=await checkAndClaimNickOnline(nr.norm);
+  if(!chk.ok){errEl.className='field-err';errEl.textContent=chk.msg;return;}
+
+  P.nick=nr.trimmed;P.nickNorm=nr.norm;P.country=$('authCountry').value||'RU';
+  P.email=mail;P.passHash=await sha256Hex(mail+':'+pass);P.verified=true;
+  takenNicks[nr.norm]=deviceId;
+  save();
+  notifyAdminProfile(P.nick,countryByCode(P.country).name,P.email);
+  $('authPass').value='';$('authCode').value='';
+  snd('brilliant');toast('Регистрация успешна!');
+  showScreen('home');
+  publishPlayerPresence();
+};
+$('btnAuthDev').onclick=openDevGate;
+$('btnLogoutAcc').onclick=()=>{
+  P.verified=false;P.isDev=false;save();
+  showScreen('auth');
+  toast('Вы вышли на экран регистрации');
+};
+
 /* ===== BOOT ===== */
 try{
   const d=JSON.parse(localStorage.getItem('chess_cc_v4')||localStorage.getItem('chess_cc_v3')||'null');
@@ -3839,7 +4007,7 @@ try{
   }
 }catch(e){}
 if(!deviceId){deviceId='dev_'+Math.random().toString(36).slice(2)+Date.now().toString(36);save();}
-renderHome();
+showScreen((P.verified||P.isDev)?'home':'auth');
 setTimeout(()=>{checkMyBanStatus();publishPlayerPresence();},1200);
 try{const R=JSON.parse(localStorage.getItem('chessroom'));if(R&&G&&G.mode=='net')online(R.c,R.h)}catch(e){}
 </script>
