@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#262421">
-<title>Шахматы • Тренер Билли</title>
+<title>Шахматы • Тренеры</title>
 <style>
 :root{
   --bg:#302e2b;
@@ -874,7 +874,7 @@ button{border:0;cursor:pointer;background:none}
 .set-item-txt span{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px}
 
 
-/* ================= V10: COACH BURMALDOSIK, COACH GAME & ELO SLIDER ================= */
+/* ================= V10: COACH BURMALDASIK, COACH GAME & ELO SLIDER ================= */
 .coach-switch{
   display:inline-flex;gap:4px;background:rgba(0,0,0,.35);
   padding:3px;border-radius:9px;margin-bottom:6px;border:1px solid var(--bd-col);
@@ -930,7 +930,7 @@ button{border:0;cursor:pointer;background:none}
   font-size:10.5px;font-weight:700;color:var(--tx2);margin-top:2px;
 }
 
-/* Burmaldosik 6-Phrase Soundboard */
+/* Burmaldasik 6-Phrase Soundboard */
 .sb-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
 .sb-btn{
   display:flex;flex-direction:column;align-items:flex-start;gap:2px;
@@ -1007,7 +1007,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v10.0</span>
+    <span class="elo-pill">v11.0</span>
   </header>
 
   <div class="scroll-body">
@@ -1085,16 +1085,16 @@ select.inp{appearance:auto}
   </header>
 
   <div class="scroll-body">
-    <!-- Active Coach Hero Card (Бурмалдосик / Билли) -->
+    <!-- Active Coach Hero Card (Бурмалдасик / Асхаб Тамаев) -->
     <div class="billy-hero">
-      <img class="billy-hero-img" id="homeCoachImg" src="coach/burmaldosik.jpg" alt="Тренер" style="image-rendering:auto">
+      <img class="billy-hero-img" id="homeCoachImg" src="coach/burmaldasik_px.jpg" alt="Тренер" style="image-rendering:pixelated">
       <div class="billy-hero-txt">
         <div class="coach-switch" id="homeCoachSwitch">
-          <button class="coach-sw-btn on" data-cid="burmaldosik">Бурмалдосик</button>
-          <button class="coach-sw-btn" data-cid="billy">Билли</button>
+          <button class="coach-sw-btn on" data-cid="burmaldasik">Бурмалдасик</button>
+          <button class="coach-sw-btn" data-cid="tamaev">Асхаб Тамаев</button>
         </div>
-        <h2 id="homeCoachName">Тренер Бурмалдосик</h2>
-        <p id="homeBillySub">«Ну чё, погнали катать! Покажи, какая ты машина!»</p>
+        <h2 id="homeCoachName">Тренер Бурмалдасик</h2>
+        <p id="homeBillySub">«Первый ход, окей! Погнали катать!»</p>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
           <button class="billy-speak-mini" id="btnBillyGreet" style="margin-top:0">
             <img class="ic ic-18" src="icons/sound.png" alt=""><span>Фраза</span>
@@ -1140,7 +1140,7 @@ select.inp{appearance:auto}
       <span class="mm-live-pill">LIVE</span>
     </button>
 
-    <div class="section-ttl">Тренировка с Билли</div>
+    <div class="section-ttl">Тренировка с тренером</div>
     <div class="quick-grid">
       <button class="quick-card" id="goPuzzles">
         <div class="quick-top">
@@ -1157,17 +1157,17 @@ select.inp{appearance:auto}
           <span class="quick-pill" id="homeLesProg">0 / 6</span>
         </div>
         <b>Учёба</b>
-        <span>Уроки с тренером Билли</span>
+        <span>Интерактивные уроки</span>
       </button>
     </div>
 
     <div class="section-ttl">Режимы игры</div>
     <div class="mode-list">
       <button class="mode-card" id="goCoachGame">
-        <div class="mode-ico" style="padding:0;overflow:hidden"><img id="goCoachIco" src="coach/burmaldosik_ava.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div class="mode-ico" style="padding:0;overflow:hidden"><img id="goCoachIco" src="coach/burmaldasik_px.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
         <div class="mode-meta">
           <b>Игра с тренером</b>
-          <span>Бурмалдосик или Билли • ползунок 250–2200 ELO</span>
+          <span>Бурмалдасик или Асхаб Тамаев • ползунок ELO</span>
         </div>
         <svg class="mode-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -1216,7 +1216,7 @@ select.inp{appearance:auto}
 
   <div class="setup-tabs" id="setupTabs">
     <button class="setup-tab on" data-st="ai"><img class="ic ic-18" src="icons/bots.png" alt=""><span>Боты</span></button>
-    <button class="setup-tab" data-st="coach"><img class="ic ic-18" src="coach/burmaldosik_ava.jpg" alt="" style="border-radius:4px;object-fit:cover"><span>Тренер</span></button>
+    <button class="setup-tab" data-st="coach"><img class="ic ic-18" src="coach/burmaldasik_px.jpg" alt="" style="border-radius:4px;object-fit:cover"><span>Тренер</span></button>
     <button class="setup-tab" data-st="two"><img class="ic ic-18" src="icons/two.png" alt=""><span>Вдвоём</span></button>
     <button class="setup-tab" data-st="net"><img class="ic ic-18" src="icons/online.png" alt=""><span>Онлайн</span></button>
   </div>
@@ -1237,7 +1237,7 @@ select.inp{appearance:auto}
         <div class="time-chips" id="timeChipsAi"></div>
       </div>
       <div class="card-box">
-        <div class="toggle-row"><span>Тренер Билли (EN голос + RU субтитры)</span><input type="checkbox" id="qCoach"></div>
+        <div class="toggle-row"><span>Озвучка выбранного тренера</span><input type="checkbox" id="qCoach"></div>
         <div class="toggle-row"><span>Шкала оценки (Eval Bar)</span><input type="checkbox" id="qEval"></div>
         <div class="toggle-row"><span>Подсвечивать возможные ходы</span><input type="checkbox" id="qDots"></div>
         <div class="toggle-row"><span>Подсвечивать фигуры под боем</span><input type="checkbox" id="qThreat"></div>
@@ -1249,15 +1249,15 @@ select.inp{appearance:auto}
       <div>
         <div class="section-ttl" style="margin-bottom:7px">Выбери тренера</div>
         <div class="coach-pick-grid" id="coachPickGrid">
-          <button class="coach-pick-card on" data-cid="burmaldosik">
-            <img src="coach/burmaldosik.jpg" alt="Бурмалдосик">
-            <b>Бурмалдосик</b>
-            <span>Живая русская озвучка (6 фраз)</span>
+          <button class="coach-pick-card on" data-cid="burmaldasik">
+            <img src="coach/burmaldasik_px.jpg" alt="Бурмалдасик" style="image-rendering:pixelated">
+            <b>Бурмалдасик</b>
+            <span>9 фраз • живая озвучка</span>
           </button>
-          <button class="coach-pick-card" data-cid="billy">
-            <img src="coach/billy_card.jpg" alt="Билли" style="image-rendering:pixelated">
-            <b>Билли</b>
-            <span>Английский голос + RU субтитры</span>
+          <button class="coach-pick-card" data-cid="tamaev">
+            <img src="coach/tamaev_px.jpg" alt="Асхаб Тамаев" style="image-rendering:pixelated">
+            <b>Асхаб Тамаев</b>
+            <span>7 фраз • живая озвучка</span>
           </button>
         </div>
       </div>
@@ -1289,8 +1289,8 @@ select.inp{appearance:auto}
 
       <div class="card-box" id="burmSoundboardCard">
         <div style="display:flex;align-items:center;justify-content:space-between">
-          <b style="font-size:14px">Фразы Бурмалдосика (проверка)</b>
-          <span style="font-size:11px;color:var(--ac);font-weight:800">6 клипов</span>
+          <b id="sbTitleSetup" style="font-size:14px">Фразы тренера (проверка)</b>
+          <span id="sbCountSetup" style="font-size:11px;color:var(--ac);font-weight:800">9 фраз</span>
         </div>
         <div class="sb-grid" id="burmSoundboard"></div>
       </div>
@@ -1367,7 +1367,7 @@ select.inp{appearance:auto}
       <div class="billy-hero-txt">
         <div class="billy-tag">ТАКТИКА • СЕРИЯ: <span id="puzStreak">0</span></div>
         <h2>Прокачай зрение на доске</h2>
-        <p>Решай маты, вилки, связки и бриллиантовые жертвы с Билли.</p>
+        <p>Решай маты, вилки, связки и бриллиантовые жертвы с тренером.</p>
       </div>
     </div>
     <button class="btn-3d" id="btnNextUnsolved">Решить следующую задачу</button>
@@ -1383,16 +1383,16 @@ select.inp{appearance:auto}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       <span>Главная</span>
     </button>
-    <b style="font-size:16px">Учёба с Билли</b>
+    <b style="font-size:16px">Учёба</b>
     <span class="elo-pill" id="learnProgBadge">0 / 6</span>
   </header>
   <div class="scroll-body">
     <div class="billy-hero">
       <img class="billy-hero-img" src="coach/billy_card.jpg" alt="Билли" style="width:76px;height:76px">
       <div class="billy-hero-txt">
-        <div class="billy-tag">АКАДЕМИЯ ТРЕНЕРА БИЛЛИ</div>
+        <div class="billy-tag">АКАДЕМИЯ ШАХМАТ</div>
         <h2>Интерактивные уроки</h2>
-        <p>Билли объясняет на английском с русскими субтитрами прямо по ходу на доске.</p>
+        <p>Интерактивные уроки прямо на живой доске с твоим тренером.</p>
       </div>
     </div>
     <div class="section-ttl">Курс из 6 уроков</div>
@@ -1505,9 +1505,9 @@ select.inp{appearance:auto}
   <div class="game-wrap">
     <!-- Coach Billy Live Subtitle Banner -->
     <div class="coach-bar" id="coachBar">
-      <img class="coach-ava" id="coachAvaImg" src="coach/burmaldosik_ava.jpg" alt="Тренер">
+      <img class="coach-ava" id="coachAvaImg" src="coach/burmaldasik_px.jpg" alt="Тренер">
       <div class="coach-sub-wrap">
-        <div class="coach-sub-head"><span id="coachTitle">ТРЕНЕР БИЛЛИ</span><span id="coachLangTag">• EN</span></div>
+        <div class="coach-sub-head"><span id="coachTitle">ТРЕНЕР БУРМАЛДАСИК</span><span id="coachLangTag">• RU</span></div>
         <div class="coach-sub-ru" id="coachSubRu">«Покажи им силу, боец! Уверенно в центр.»</div>
       </div>
       <button class="coach-replay" id="btnReplayCoach" aria-label="Повторить">
@@ -1706,7 +1706,6 @@ select.inp{appearance:auto}
     </div>
   </div>
 </div>
-<input type="file" id="voiceFileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
 
 <!-- BRILLIANT MOVE REPORT MODAL -->
 <div id="brilModal">
@@ -1718,9 +1717,9 @@ select.inp{appearance:auto}
     </div>
     <div class="bril-body">
       <div class="bril-billy-row">
-        <img id="brilCoachImg" src="coach/burmaldosik_ava.jpg" alt="Тренер">
+        <img id="brilCoachImg" src="coach/burmaldasik_px.jpg" alt="Тренер">
         <div>
-          <b id="brilCoachLbl">ТРЕНЕР БУРМАЛДОСИК</b>
+          <b id="brilCoachLbl">ТРЕНЕР БУРМАЛДАСИК</b>
           <span id="brilDesc">«Ты шо за машина!!»</span>
         </div>
       </div>
@@ -1752,39 +1751,27 @@ select.inp{appearance:auto}
 
     <div id="voicePane" style="display:none;flex-direction:column;gap:12px">
       <div class="card-box">
-        <div class="section-ttl">Активный тренер</div>
+        <div class="section-ttl">Выбор тренера и его озвучки</div>
+        <p style="font-size:12px;color:var(--tx2)">В партии звучит только живой голос выбранного тренера — никаких роботов и английских озвучек.</p>
         <div class="coach-pick-grid" id="setCoachPick">
-          <button class="coach-pick-card on" data-cid="burmaldosik">
-            <img src="coach/burmaldosik.jpg" alt="Бурмалдосик" style="width:54px;height:54px">
-            <b>Бурмалдосик</b>
-            <span>Реальная RU озвучка</span>
+          <button class="coach-pick-card on" data-cid="burmaldasik">
+            <img src="coach/burmaldasik_px.jpg" alt="Бурмалдасик" style="width:62px;height:62px;image-rendering:pixelated">
+            <b>Бурмалдасик</b>
+            <span>9 фраз (RU)</span>
           </button>
-          <button class="coach-pick-card" data-cid="billy">
-            <img src="coach/billy_card.jpg" alt="Билли" style="width:54px;height:54px;image-rendering:pixelated">
-            <b>Билли</b>
-            <span>EN / RU голос</span>
+          <button class="coach-pick-card" data-cid="tamaev">
+            <img src="coach/tamaev_px.jpg" alt="Асхаб Тамаев" style="width:62px;height:62px;image-rendering:pixelated">
+            <b>Асхаб Тамаев</b>
+            <span>7 фраз (RU)</span>
           </button>
         </div>
       </div>
       <div class="card-box">
-        <div class="section-ttl">Язык голоса тренера (EN / RU)</div>
-        <div class="voice-preset-grid" id="voicePresetGrid"></div>
-        <div class="slider-box">
-          <div class="slider-head"><span>Тон голоса (Pitch)</span><span id="valPitch">0.70</span></div>
-          <input type="range" id="rngPitch" min="0.50" max="1.40" step="0.02">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <b id="setSbTitle" style="font-size:14px">Фразы тренера</b>
+          <span id="setSbCount" style="font-size:11px;color:var(--ac);font-weight:800">9 фраз</span>
         </div>
-        <div class="slider-box">
-          <div class="slider-head"><span>Скорость речи (Rate)</span><span id="valRate">0.94</span></div>
-          <input type="range" id="rngRate" min="0.70" max="1.30" step="0.02">
-        </div>
-        <button class="btn-3d" id="btnTestVoice" style="padding:11px;font-size:14.5px">
-          <img class="ic ic-20" src="icons/sound.png" alt=""><span>Проверить голос тренера</span>
-        </button>
-      </div>
-      <div class="card-box">
-        <div class="section-ttl">Своя озвучка (MP3 / WAV с телефона)</div>
-        <p style="font-size:12px;color:var(--tx2)">Загрузи готовые аудиофайлы — они сохранятся в памяти и будут играть офлайн вместо системного голоса.</p>
-        <div class="vclip-list" id="voiceClipList"></div>
+        <div class="sb-grid" id="setSoundboard"></div>
       </div>
     </div>
 
@@ -1894,98 +1881,87 @@ const COUNTRIES=[
 ];
 const countryByCode=c=>COUNTRIES.find(x=>x.code===c)||COUNTRIES[0];
 
-/* ===== COACH BILLY: ENGLISH VOICE LINES + RUSSIAN SUBTITLES ===== */
-const BILLY_LINES={
-  welcome:[
-    {en:"Welcome to the chess gym, buddy! Time to show who's the boss of this board!",ru:"«Добро пожаловать в шахматный зал, боец! Пора показать, кто здесь босс доски!»"},
-    {en:"Alright champ, let's warm up those brain muscles and crush it!",ru:"«Ну что, чемпион, разомнём мозги и разнесём соперника!»"}
-  ],
-  start:[
-    {en:"Focus up! Control the center and make every move count!",ru:"«Соберись! Захватывай центр — каждый ход должен быть мощным!»"},
-    {en:"Let's go, buddy! Show me clean tactics and zero mercy!",ru:"«Погнали, дружище! Покажи чёткую тактику и никакой пощады!»"}
-  ],
-  brilliant:[
-    {en:"OH YEAH! Now THAT is a BRILLIANT move! Pure grandmaster power, buddy!",ru:"«О ДА! Вот это БРИЛЛИАНТОВЫЙ ход!! Чистая гроссмейстерская мощь!»"},
-    {en:"UNBELIEVABLE! What a sacrifice! You are the real boss of this board!",ru:"«НЕВЕРОЯТНО! Какая жертва!! Ты настоящий босс этой доски!»"}
-  ],
-  check:[
-    {en:"Boom! Put that king under pressure!",ru:"«Бум! Шах — держи вражеского короля в напряжении!»"}
-  ],
-  castle:[
-    {en:"Smart move! Keep your king safe and bring the rook into the fight!",ru:"«Умный ход! Спрятал короля и ввёл ладью в бой!»"}
-  ],
-  hint:[
-    {en:"Listen up, buddy! Look closely at the highlighted square. That's the winning strike!",ru:"«Слушай сюда! Посмотри на подсвеченную клетку — это сильнейший удар!»"}
-  ],
-  blunder:[
-    {en:"Whoa, hold on buddy! Careful there, you can play way stronger than that!",ru:"«Опа, притормози! Осторожнее — ты точно можешь сыграть сильнее!»"}
-  ],
-  win:[
-    {en:"YES! Total domination! You crushed that game like a true champion!",ru:"«ДА! Полное доминирование! Ты разнёс эту партию как настоящий чемпион!»"}
-  ],
-  lose:[
-    {en:"Hey, tough fight, buddy. Shake it off, check the analysis, and come back stronger!",ru:"«Непростой бой, дружище. Не вешай нос — посмотри анализ и вернись сильнее!»"}
-  ],
-  draw:[
-    {en:"A solid draw! Both sides fought hard out there.",ru:"«Боевая ничья! Оба игрока держались крепко.»"}
-  ],
-  puzzle_ok:[
-    {en:"Nailed it! Sharp tactical vision, buddy!",ru:"«В точку! Отличное тактическое зрение!»"}
-  ],
-  puzzle_err:[
-    {en:"Not quite that one! Take a breath and look for checks or captures.",ru:"«Немного не туда! Не спеши — ищи шахи, взятия и связки.»"}
-  ],
-  lesson_done:[
-    {en:"Lesson complete! Your chess muscles just got bigger, champ!",ru:"«Урок пройден! Твой шахматный скилл стал ещё мощнее, чемпион!»"}
-  ]
-};
-
-
-/* ===== COACHES REGISTRY (БУРМАЛДОСИК & БИЛЛИ) ===== */
+/* ===== PURE REAL-VOICE COACH ENGINE (БУРМАЛДАСИК & АСХАБ ТАМАЕВ, ZERO ENGLISH/TTS) ===== */
 const COACHES={
-  burmaldosik:{
-    id:'burmaldosik',name:'Бурмалдосик',title:'ТРЕНЕР БУРМАЛДОСИК',
-    card:'coach/burmaldosik.jpg',ava:'coach/burmaldosik_ava.jpg',
-    greet:'«Ну чё, погнали катать! Покажи, какая ты машина!»',pixel:false
+  burmaldasik:{
+    id:'burmaldasik',
+    name:'Бурмалдасик',
+    genName:'Бурмалдасиком',
+    title:'ТРЕНЕР БУРМАЛДАСИК',
+    card:'coach/burmaldasik_px.jpg',
+    ava:'coach/burmaldasik_px.jpg',
+    mp3:'voice/burmaldasik_voice.mp3',
+    greet:'«Первый ход, окей! Погнали катать!»',
+    keys:['epeny','am','bot','poher','net','mashina','first','havayu','sebastya'],
+    clips:{
+      epeny:    {s:0.00,  d:1.98, ru:'«Ля, какой ты епень!»',  lbl:'Ля, какой ты епень', when:'Неудачный ход (черед.)'},
+      am:       {s:2.38,  d:1.38, ru:'«Ам-ам-ам!»',            lbl:'Ам-ам-ам',           when:'Тренер съел фигуру (черед.)'},
+      bot:      {s:4.14,  d:1.92, ru:'«Ема, ты бот!»',         lbl:'Ема, ты бот',        when:'Неудачный ход (черед.)'},
+      poher:    {s:6.43,  d:1.28, ru:'«Лан, похер...»',        lbl:'Лан, похер',         when:'Тренер проспал фигуру'},
+      net:      {s:8.07,  d:1.50, ru:'«Неееееет!!»',           lbl:'Неееееет!',          when:'Тренер проиграл (черед.)'},
+      mashina:  {s:9.83,  d:1.78, ru:'«Ты шо за машина!»',     lbl:'Ты шо за машина',    when:'Тренер проиграл (черед.)'},
+      first:    {s:12.03, d:1.62, ru:'«Первый ход, окей»',     lbl:'Первый ход, окей',   when:'Первый ход партии'},
+      havayu:   {s:13.87, d:0.88, ru:'«Хаваю!»',               lbl:'Хаваю',              when:'Тренер съел фигуру (черед.)'},
+      sebastya: {s:14.98, d:1.52, ru:'«Сибастья!»',            lbl:'Сибастья',           when:'Тренер съел фигуру (черед.)'}
+    }
   },
-  billy:{
-    id:'billy',name:'Билли',title:'ТРЕНЕР БИЛЛИ',
-    card:'coach/billy_card.jpg',ava:'coach/billy_ava.jpg',
-    greet:'«Добро пожаловать в зал, боец! Время качать шахматный рейтинг.»',pixel:true
+  tamaev:{
+    id:'tamaev',
+    name:'Асхаб Тамаев',
+    genName:'Асхабом Тамаевым',
+    title:'ТРЕНЕР АСХАБ ТАМАЕВ',
+    card:'coach/tamaev_px.jpg',
+    ava:'coach/tamaev_px.jpg',
+    mp3:'voice/tamaev_voice.mp3',
+    greet:'«Погнали, брат! Посмотрим, кто тут Могнус!»',
+    keys:['shaval','papochka','magnus','chobylo','zasadil','proigral','shah'],
+    clips:{
+      shaval:   {s:0.00, d:1.48, ru:'«Вая, схавал, да ты!»',   lbl:'Вая, схавал, да ты',    when:'Мы съели фигуру тренера'},
+      papochka: {s:1.63, d:1.18, ru:'«Туда, папочка!»',        lbl:'Туда, папочка',         when:'Тренер съел нашу фигуру'},
+      magnus:   {s:2.94, d:1.74, ru:'«Базару ноль, ты Могнус!»',lbl:'Базару ноль, ты Могнус',when:'Шикарный / бриллиант ход'},
+      chobylo:  {s:4.88, d:1.28, ru:'«Это чё было?»',          lbl:'Это чё было?',          when:'Ужасный ход / зевок'},
+      zasadil:  {s:6.22, d:1.58, ru:'«Туда я тебе засадил!»',  lbl:'Туда я тебе засадил',   when:'Мы проиграли, тренер выиграл'},
+      proigral: {s:8.03, d:1.18, ru:'«Прикинь, я проиграл...»',lbl:'Прикинь, я проиграл',   when:'Тренер проиграл'},
+      shah:     {s:9.28, d:1.25, ru:'«Шах, да это!»',          lbl:'Шах, да это',           when:'Мы поставили тренеру шах'}
+    }
   }
 };
-function curCoach(){return COACHES[S.coachId]||COACHES.burmaldosik;}
 
-/* Exact syllable-verified slices inside voice/burmaldosik_voice.mp3 (8.411s, 44.1kHz) */
-const BURM_CLIPS={
-  stupid:       {s:0.00,d:1.45,ru:'«Ля, какой ты епень!»',  lbl:'Ля, какой ты епень',  when:'Тупой ход'},
-  eat:          {s:1.54,d:1.28,ru:'«Ам-ам-ам!»',            lbl:'Ам-ам-ам',            when:'Когда едим фигуру'},
-  loss:         {s:2.86,d:1.50,ru:'«Ема, ты бот!»',         lbl:'Ема, ты бот',         when:'Тренер проиграл'},
-  coach_blunder:{s:4.42,d:0.96,ru:'«Лан, похер...»',        lbl:'Лан, похер',          when:'Тренер зевнул'},
-  mate_loss:    {s:5.42,d:0.90,ru:'«Неееет!!»',             lbl:'Неееет!',             when:'Тренер проиграл матом'},
-  good:         {s:6.38,d:1.95,ru:'«Ты шо за машина!»',     lbl:'Ты шо за машина',     when:'Хороший ход'}
-};
-const BURM_KEYS=['stupid','eat','loss','coach_blunder','mate_loss','good'];
-let burmAudioBuf=null,burmLoading=false,burmCurSrc=null,burmCycleIdx=0,lastGoodCallMove=-9;
+function curCoachId(){
+  if(G&&G.mode==='coach'&&COACHES[G.coachId])return G.coachId;
+  return COACHES[S.coachId]?S.coachId:'burmaldasik';
+}
+function curCoach(){return COACHES[curCoachId()]||COACHES.burmaldasik;}
 
-function preloadBurmVoice(){
-  if(burmAudioBuf||burmLoading)return;
+const coachBufs={},coachLoadFlag={};
+let curCoachSrc=null;
+let lastCoachLine={cid:'burmaldasik',clipKey:'first',ru:COACHES.burmaldasik.greet};
+let coachRot={burmEat:0,burmBad:0,burmLose:0,preview:0};
+let lastVoicePly=-1,lastPoherPly=-9,lastGoodCallMove=-9;
+
+function preloadCoachVoice(cid){
+  const co=COACHES[cid];if(!co||coachBufs[cid]||coachLoadFlag[cid])return;
   const c=ensureAudio();if(!c)return;
-  burmLoading=true;
-  fetch('voice/burmaldosik_voice.mp3')
+  coachLoadFlag[cid]=true;
+  fetch(co.mp3)
     .then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
     .then(ab=>c.decodeAudioData(ab))
-    .then(buf=>{burmAudioBuf=buf;burmLoading=false;})
-    .catch(()=>{burmLoading=false;});
+    .then(buf=>{coachBufs[cid]=buf;coachLoadFlag[cid]=false;})
+    .catch(()=>{coachLoadFlag[cid]=false;});
+}
+function preloadAllCoaches(){
+  preloadCoachVoice('burmaldasik');
+  preloadCoachVoice('tamaev');
 }
 
-function playBurmSlice(clipKey){
-  const clip=BURM_CLIPS[clipKey];if(!clip)return;
-  if(!S.sound||!S.coachVoice)return;
+function playCoachClip(cid,clipKey,forceSound=false){
+  const co=COACHES[cid];if(!co)return;
+  const clip=co.clips[clipKey];if(!clip)return;
+  if(!forceSound&&(!S.sound||!S.coachVoice))return;
   const c=ensureAudio();if(!c)return;
   const startNow=buf=>{
     try{
-      if(burmCurSrc){try{burmCurSrc.stop()}catch(e){} burmCurSrc=null;}
+      if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
       const src=c.createBufferSource();
       src.buffer=buf;
       const g=c.createGain();
@@ -1993,240 +1969,61 @@ function playBurmSlice(clipKey){
       const dur=Math.min(clip.d,Math.max(0.1,buf.duration-clip.s));
       g.gain.setValueAtTime(0.001,t0);
       g.gain.linearRampToValueAtTime(1.0,t0+0.014);
-      g.gain.setValueAtTime(1.0,Math.max(t0+0.02,t0+dur-0.022));
+      g.gain.setValueAtTime(1.0,Math.max(t0+0.02,t0+dur-0.024));
       g.gain.linearRampToValueAtTime(0.001,t0+dur);
       src.connect(g).connect(c.destination);
       src.start(t0,clip.s,dur);
-      burmCurSrc=src;
+      curCoachSrc=src;
     }catch(e){}
   };
-  if(burmAudioBuf){startNow(burmAudioBuf);return;}
-  fetch('voice/burmaldosik_voice.mp3')
+  if(coachBufs[cid]){startNow(coachBufs[cid]);return;}
+  fetch(co.mp3)
     .then(r=>r.arrayBuffer()).then(ab=>c.decodeAudioData(ab))
-    .then(buf=>{burmAudioBuf=buf;startNow(buf);})
+    .then(buf=>{coachBufs[cid]=buf;startNow(buf);})
     .catch(()=>{});
 }
 
-function coachSayBurm(clipKey,customRu=null,isBril=false){
-  const clip=BURM_CLIPS[clipKey]||BURM_CLIPS.good;
-  const ru=customRu||clip.ru;
-  lastBillyLine={key:'burm_'+clipKey,en:'',ru,burmKey:clipKey};
-  const hb=$('homeBillySub');if(hb&&curScreen==='home')hb.textContent=ru;
+function coachShowSubtitle(cid,ruText,isBril=false,clipKey=''){
+  const co=COACHES[cid]||curCoach();
+  if(clipKey)lastCoachLine={cid:co.id,clipKey,ru:ruText};
+  const hb=$('homeBillySub');if(hb&&curScreen==='home')hb.textContent=ruText;
   const cb=$('coachBar');
   if(cb){
-    $('coachAvaImg').src=COACHES.burmaldosik.ava;
-    $('coachAvaImg').style.imageRendering='auto';
-    $('coachSubRu').textContent=ru;
-    $('coachTitle').textContent=isBril?'БРИЛЛИАНТ !! • БУРМАЛДОСИК':'ТРЕНЕР БУРМАЛДОСИК';
-    const tagEl=$('coachLangTag');if(tagEl)tagEl.textContent='• RU 🔊';
+    $('coachAvaImg').src=co.ava;
+    $('coachAvaImg').style.imageRendering='pixelated';
+    $('coachSubRu').textContent=ruText;
+    $('coachTitle').textContent=isBril?`БРИЛЛИАНТ !! • ${co.name.toUpperCase()}`:co.title;
+    const tagEl=$('coachLangTag');if(tagEl)tagEl.textContent='• RU';
     cb.classList.toggle('bril-glow',!!isBril);
   }
-  playBurmSlice(clipKey);
 }
 
-/* ===== COACH VOICE PROFILES & CUSTOM AUDIO (INDEXEDDB) ===== */
-const COACH_VOICES=[
-  {id:'en', name:'Английский (EN)', sub:'Голос Билли • EN + RU субтитры', lang:'en-US', pitch:0.70, rate:0.94, gender:'m', useRu:false},
-  {id:'ru', name:'Русский (RU)',    sub:'Русская озвучка (свои MP3 или TTS)', lang:'ru-RU', pitch:0.84, rate:0.98, gender:'m', useRu:true}
-];
-const VOICE_SLOTS=[
-  {key:'welcome',     label:'Приветствие в лобби'},
-  {key:'start',       label:'Начало партии'},
-  {key:'brilliant',   label:'Бриллиантовый ход !!'},
-  {key:'check',       label:'Шах королю'},
-  {key:'castle',      label:'Рокировка'},
-  {key:'hint',        label:'Подсказка хода'},
-  {key:'blunder',     label:'Зевок / Ошибка'},
-  {key:'win',         label:'Победа в партии'},
-  {key:'lose',        label:'Поражение / Сдача'},
-  {key:'draw',        label:'Ничья'},
-  {key:'puzzle_ok',   label:'Задача решена'},
-  {key:'puzzle_err',  label:'Ошибка в задаче'},
-  {key:'lesson_done', label:'Урок пройден'}
-];
-
-let lastBillyLine={key:'welcome',en:BILLY_LINES.welcome[0].en,ru:BILLY_LINES.welcome[0].ru};
-let customVoiceCache={}; // assets/voice/<key>.mp3 decoded cache
-let userVoiceMeta={};    // key -> filename (saved in IndexedDB)
-let userVoiceData={};    // key -> ArrayBuffer loaded in memory
-let voiceDB=null,pendingVoiceKey='';
-
-function openVoiceDB(){
-  return new Promise(res=>{
-    if(voiceDB)return res(voiceDB);
-    if(!window.indexedDB)return res(null);
-    try{
-      const req=indexedDB.open('chess_coach_voices_v6',1);
-      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('clips'))req.result.createObjectStore('clips');};
-      req.onsuccess=()=>{voiceDB=req.result;res(voiceDB)};
-      req.onerror=()=>res(null);
-    }catch(e){res(null)}
-  });
-}
-async function loadAllUserVoices(){
-  const db=await openVoiceDB();if(!db)return;
-  try{
-    const tx=db.transaction('clips','readonly'),st=tx.objectStore('clips');
-    const keysReq=st.getAllKeys();
-    keysReq.onsuccess=()=>{
-      const ks=keysReq.result||[];
-      ks.forEach(k=>{
-        const gr=st.get(k);
-        gr.onsuccess=()=>{
-          const v=gr.result;
-          if(v&&v.buf){userVoiceMeta[k]=v.name||'custom.mp3';userVoiceData[k]=v.buf;}
-        };
-      });
-    };
-  }catch(e){}
-}
-async function saveUserVoiceClip(key,fileName,arrayBuf){
-  userVoiceMeta[key]=fileName;
-  userVoiceData[key]=arrayBuf;
-  delete customVoiceCache['user_'+key];
-  const db=await openVoiceDB();
-  if(db){
-    await new Promise(res=>{
-      try{
-        const tx=db.transaction('clips','readwrite');
-        tx.objectStore('clips').put({name:fileName,buf:arrayBuf},key);
-        tx.oncomplete=()=>res();tx.onerror=()=>res();
-      }catch(e){res()}
-    });
-  }
-}
-async function deleteUserVoiceClip(key){
-  delete userVoiceMeta[key];
-  delete userVoiceData[key];
-  delete customVoiceCache['user_'+key];
-  const db=await openVoiceDB();
-  if(db){
-    await new Promise(res=>{
-      try{
-        const tx=db.transaction('clips','readwrite');
-        tx.objectStore('clips').delete(key);
-        tx.oncomplete=()=>res();tx.onerror=()=>res();
-      }catch(e){res()}
-    });
-  }
-}
-loadAllUserVoices();
-
-function currentVoiceProfile(){
-  return COACH_VOICES.find(v=>v.id===S.voiceId)||COACH_VOICES[0];
+function coachSpeak(cid,clipKey,customRu=null,isBril=false,forceSound=false){
+  const co=COACHES[cid]||curCoach();
+  const clip=co.clips[clipKey];if(!clip)return;
+  const ru=customRu||clip.ru;
+  coachShowSubtitle(co.id,ru,isBril,clipKey);
+  playCoachClip(co.id,clipKey,forceSound);
 }
 
-function speakBilly(key,customEn=null,customRu=null,isBril=false){
-  if(S.coachId==='burmaldosik'){
-    const map={brilliant:'good',blunder:'stupid',puzzle_ok:'good',puzzle_err:'stupid',lesson_done:'good',win:'loss',lose:'stupid'};
-    const bk=map[key];
-    if(bk){coachSayBurm(bk,customRu,isBril);return;}
-    // For start/hint/welcome/draw/check/castle without dedicated clip: show Бурмалдосик text silently (no robot voice!)
-    const ru=customRu||(key==='start'?'«Погнали катать! Покажи, какая ты машина!»':key==='draw'?'«Ничья! Ладно, разошлись мирно.»':COACHES.burmaldosik.greet);
-    lastBillyLine={key,en:'',ru,burmKey:'good'};
-    const cb=$('coachBar');
-    if(cb){
-      $('coachAvaImg').src=COACHES.burmaldosik.ava;
-      $('coachAvaImg').style.imageRendering='auto';
-      $('coachSubRu').textContent=ru;
-      $('coachTitle').textContent='ТРЕНЕР БУРМАЛДОСИК';
-      const tagEl=$('coachLangTag');if(tagEl)tagEl.textContent='• RU';
-      cb.classList.toggle('bril-glow',!!isBril);
+function speakCoachEvent(ev,customRu=null,isBril=false){
+  const cid=curCoachId();
+  const co=COACHES[cid];
+  if(ev==='puzzle_err'){
+    if(cid==='burmaldasik'){
+      const k=['epeny','bot'][coachRot.burmBad++%2];
+      coachSpeak(cid,k,customRu||co.clips[k].ru,false);
+    }else{
+      coachSpeak(cid,'chobylo',customRu||co.clips.chobylo.ru,false);
     }
     return;
   }
-  const list=BILLY_LINES[key]||BILLY_LINES.welcome;
-  const pick=list[Math.random()*list.length|0];
-  const en=customEn||pick.en;
-  const ru=customRu||pick.ru;
-  lastBillyLine={key,en,ru,burmKey:''};
-
-  const hb=$('homeBillySub');if(hb&&key==='welcome')hb.textContent=ru;
-  const cb=$('coachBar');
-  if(cb){
-    const vp=currentVoiceProfile();
-    $('coachAvaImg').src=COACHES.billy.ava;
-    $('coachAvaImg').style.imageRendering='pixelated';
-    $('coachSubRu').textContent=ru;
-    $('coachTitle').textContent=isBril?'БРИЛЛИАНТОВЫЙ ХОД !! • БИЛЛИ':'ТРЕНЕР БИЛЛИ';
-    const tagEl=$('coachLangTag');
-    const lk=(vp.useRu?'ru_':'en_')+key;if(tagEl)tagEl.textContent=userVoiceMeta[lk]?(vp.useRu?'• RU MP3':'• EN MP3'):(vp.useRu?'• RU':'• EN');
-    cb.classList.toggle('bril-glow',!!isBril);
+  if(ev==='puzzle_ok'||ev==='lesson_done'){
+    if(cid==='tamaev')coachSpeak(cid,'magnus',customRu||co.clips.magnus.ru,isBril);
+    else coachSpeak(cid,'mashina',customRu||co.clips.mashina.ru,isBril);
+    return;
   }
-
-  if(!S.sound||!S.coachVoice)return;
-  playEnglishVoice(key,en,ru);
-}
-
-function playAudioBuf(buf){
-  const c=ensureAudio();if(!c||!buf)return false;
-  try{const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(0);return true;}catch(e){return false}
-}
-
-function playEnglishVoice(key,enText,ruText=''){
-  const vp=currentVoiceProfile();
-  const cleanRu=String(ruText||lastBillyLine.ru||'').replace(/[«»]/g,'');
-  const spokenText=vp.useRu?(cleanRu||enText):enText;
-  const pitch=Number(S.voicePitch)||vp.pitch;
-  const rate=Number(S.voiceRate)||vp.rate;
-
-  const tryTTS=()=>{
-    if(window.AndroidCoach){
-      try{
-        if(typeof window.AndroidCoach.speakEx==='function'){
-          window.AndroidCoach.speakEx(spokenText,vp.lang,pitch,rate,vp.gender);return;
-        }
-        if(typeof window.AndroidCoach.speak==='function'){
-          window.AndroidCoach.speak(spokenText);return;
-        }
-      }catch(e){}
-    }
-    if(window.speechSynthesis){
-      try{
-        window.speechSynthesis.cancel();
-        const u=new SpeechSynthesisUtterance(spokenText);
-        u.lang=vp.lang;u.pitch=pitch;u.rate=rate;
-        const vs=window.speechSynthesis.getVoices();
-        const langPre=vp.lang.slice(0,2).toLowerCase();
-        const wantF=vp.gender==='f';
-        const match=vs.find(v=>v.lang.toLowerCase().startsWith(langPre)&&(wantF?/female|samantha|victoria|karen|zira|google uk english female/i.test(v.name):/male|david|mark|alex|daniel|guy|pavel|dmitry/i.test(v.name)))
-          ||vs.find(v=>v.lang.toLowerCase().startsWith(langPre));
-        if(match)u.voice=match;
-        window.speechSynthesis.speak(u);
-      }catch(e){}
-    }
-  };
-
-  const langKey=(vp.useRu?'ru_':'en_')+key;
-  // Priority 1: User-uploaded custom audio clip for selected language (IndexedDB)
-  const rawBuf=userVoiceData[langKey]||(!vp.useRu?userVoiceData[key]:null);
-  if(rawBuf){
-    const ck='user_'+langKey;
-    if(customVoiceCache[ck]instanceof AudioBuffer){
-      if(playAudioBuf(customVoiceCache[ck]))return;
-    }
-    const c=ensureAudio();
-    if(c){
-      c.decodeAudioData(rawBuf.slice(0)).then(buf=>{
-        customVoiceCache[ck]=buf;playAudioBuf(buf);
-      }).catch(()=>{
-        try{const url=URL.createObjectURL(new Blob([rawBuf]));const a=new Audio(url);a.onended=()=>URL.revokeObjectURL(url);a.play().catch(tryTTS);}catch(e){tryTTS()}
-      });
-      return;
-    }
-  }
-
-  // Priority 2: APK-bundled voice/ru/<key>.mp3 (for RU) or voice/<key>.mp3 (for EN)
-  const assetUrl=vp.useRu?('voice/ru/'+key+'.mp3'):('voice/'+key+'.mp3');
-  if(customVoiceCache[assetUrl]==='missing'){tryTTS();return;}
-  if(customVoiceCache[assetUrl]instanceof AudioBuffer){
-    if(playAudioBuf(customVoiceCache[assetUrl]))return;
-  }
-  const c=ensureAudio();
-  if(!c){tryTTS();return;}
-  fetch(assetUrl).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>c.decodeAudioData(ab)).then(buf=>{
-    customVoiceCache[assetUrl]=buf;playAudioBuf(buf);
-  }).catch(()=>{customVoiceCache[assetUrl]='missing';tryTTS()});
+  coachShowSubtitle(cid,customRu||co.greet,isBril,'');
 }
 
 /* ===== 4 BOTS (БУРМАЛДА, КАРАПУЗ, РИРА, БИЛЛИ) ===== */
@@ -2374,7 +2171,7 @@ function ensureAudio(){
   if(AC.state==='suspended')AC.resume().catch(()=>{});
   if(!sfxLoading){
     sfxLoading=true;
-    preloadBurmVoice();
+    preloadAllCoaches();
     for(const[k,url]of Object.entries(SFX_FILES)){
       fetch(url).then(r=>r.arrayBuffer()).then(ab=>AC.decodeAudioData(ab)).then(buf=>{sfxBuf[k]=buf}).catch(()=>{});
     }
@@ -2392,9 +2189,8 @@ addEventListener('pointerdown',()=>{if(S.sound)ensureAudio()},{passive:true});
 /* ===== SETTINGS, PROFILE, STATS & UNIQUE NICKNAMES ===== */
 const DEF={
   mode:'ai',level:1,side:'w',time:'10+0',
-  coachId:'burmaldosik',coachElo:1000,
+  coachId:'burmaldasik',coachElo:1000,
   coachVoice:true,coachBar:true,
-  voiceId:'en',voicePitch:0.70,voiceRate:0.94,
   coords:true,dots:true,last:true,check:true,threat:false,eval:true,
   confirm:false,autoq:false,ru:true,sound:true,vib:true,drag:true,auto:false,face:false
 };
@@ -2402,9 +2198,9 @@ const DEF_PROF={nick:'Игрок',nickNorm:'',country:'RU',email:'',passHash:'',
 const DEF_ST={played:0,wins:0,draws:0,losses:0,brilliants:0,puzzleElo:800,puzzleStreak:0,solvedPuz:[],doneLes:[]};
 const TIMES={'0':'Без часов','1+0':'1 мин','3+2':'3+2','5+0':'5 мин','10+0':'10 мин','15+10':'15+10','30+0':'30 мин'};
 const SET_GROUPS=[
-  {title:'Тренер Билли и Звук',items:[
-    ['coachVoice','Голос тренера Билли','Английская или русская озвучка фраз'],
-    ['coachBar','Субтитры тренера на доске','Панель с подсказками и реакциями Билли'],
+  {title:'Тренер и Звук',items:[
+    ['coachVoice','Озвучка тренера','Живой голос Бурмалдасика или Асхаба Тамаева'],
+    ['coachBar','Панель тренера на доске','Аватар и реплики выбранного тренера'],
     ['sound','Звуки доски (Chess.com)','Стук фигур, взятия, шах и бриллиант !!'],
     ['vib','Вибрация при ходах','Лёгкий отклик телефона при игре']
   ]},
@@ -3062,20 +2858,19 @@ function triggerBrilliantReport(sanStr,customRu=null){
   ST.brilliants++;save();
   snd('brilliant');
   if(S.vib&&navigator.vibrate)navigator.vibrate([35,45,80]);
-  const isBurm=S.coachId==='burmaldosik';
-  const line=BILLY_LINES.brilliant[Math.random()*BILLY_LINES.brilliant.length|0];
-  const ru=customRu||(isBurm?'«Ты шо за машина!! Бриллиантовый ход!»':line.ru);
   const co=curCoach();
+  const ru=customRu||(co.id==='tamaev'?'«Базару ноль, ты Могнус!! Бриллиантовый ход!»':'«Бриллиантовый ход!! Красава!»');
   $('brilCoachImg').src=co.ava;
+  $('brilCoachImg').style.imageRendering='pixelated';
   $('brilCoachLbl').textContent=co.title;
   $('brilMoveSan').textContent=sanStr+'!!';
   $('brilDesc').textContent=ru;
   $('brilModal').style.display='flex';
+  coachShowSubtitle(co.id,ru,true,co.id==='tamaev'?'magnus':'');
   render();
-  setTimeout(()=>{
-    if(isBurm)coachSayBurm('good',ru,true);
-    else speakBilly('brilliant',line.en,ru,true);
-  },360);
+  if(co.id==='tamaev'){
+    setTimeout(()=>playCoachClip('tamaev','magnus'),360);
+  }
 }
 $('btnCloseBril').onclick=()=>{$('brilModal').style.display=''};
 $('brilModal').onclick=e=>{if(e.target===$('brilModal'))$('brilModal').style.display=''};
@@ -3093,12 +2888,12 @@ function newGame(s,openScreen=true){
   }
   playCtx='game';activeTrain=null;brilSq=-1;drawOfferPending=false;
   const[m,inc]=String(S.time).split('+');
-  lastGoodCallMove=-9;
+  lastGoodCallMove=-9;lastVoicePly=-1;lastPoherPly=-9;
   G={
     id:Math.random().toString(36).slice(2),
     mode:conn?'net':S.mode,
     level:+S.level,
-    coachId:S.coachId||'burmaldosik',
+    coachId:COACHES[S.coachId]?S.coachId:'burmaldasik',
     coachElo:+S.coachElo||1000,
     me:S.side=='r'?'wb'[Math.random()*2|0]:S.side,
     hist:[s||startPos()],san:[],moves:[],
@@ -3107,7 +2902,7 @@ function newGame(s,openScreen=true){
   tick++;busy=false;rev=null;nav(false);$('end').style.display='';
   sel=view=hint=pend=null;G.over=result();save();
   snd('notify');
-  speakBilly('start');
+  speakCoachEvent('start');
   if(openScreen)showScreen('game');else{render(null,true);ai()}
   if(conn)sync();
 }
@@ -3120,7 +2915,7 @@ function startPuzzle(idx){
   const st=parseFenStr(item.fen);
   G={id:'puz'+item.id,mode:'train',level:0,me:st.t,hist:[st],san:[],moves:[],t:[0,0],inc:0,timed:false,over:'',counted:true};
   showScreen('game');
-  speakBilly('start',`Puzzle number ${item.id}: ${item.hintEn}`,`«Задача #${item.id}: ${item.title}. Найди лучший ход!»`);
+  speakCoachEvent('start',`«Задача #${item.id}: ${item.title}. Найди лучший ход!»`);
 }
 
 function startLesson(idx){
@@ -3131,7 +2926,7 @@ function startLesson(idx){
   const st=parseFenStr(item.fen);
   G={id:'les'+item.id,mode:'train',level:0,me:st.t,hist:[st],san:[],moves:[],t:[0,0],inc:0,timed:false,over:'',counted:true};
   showScreen('game');
-  speakBilly('welcome',item.enSteps[0],item.ruSteps[0]);
+  speakCoachEvent('welcome',item.ruSteps[0]);
 }
 
 function san(s,m){
@@ -3174,7 +2969,7 @@ function handleTrainMove(m,fromDrag){
     if(tr.type==='puzzle'){ST.puzzleStreak=0;ST.puzzleElo=Math.max(400,ST.puzzleElo-8);save();}
     if(S.vib&&navigator.vibrate)navigator.vibrate([40,30,40]);
     sel=null;render();
-    speakBilly('puzzle_err');
+    speakCoachEvent('puzzle_err');
     toast('Не тот ход — попробуй ещё раз!');
     return;
   }
@@ -3197,12 +2992,12 @@ function handleTrainMove(m,fromDrag){
       if(!ST.solvedPuz.includes(tr.item.id))ST.solvedPuz.push(tr.item.id);
       if(!tr.failed){ST.puzzleStreak++;ST.puzzleElo+=15;}
       save();
-      if(!isBrilStep)speakBilly('puzzle_ok',null,tr.item.doneRu);
+      if(!isBrilStep)speakCoachEvent('puzzle_ok',tr.item.doneRu);
       toast('Задача решена! +15 ELO');
     }else{
       if(!ST.doneLes.includes(tr.item.id))ST.doneLes.push(tr.item.id);
       save();
-      if(!isBrilStep)speakBilly('lesson_done',null,tr.item.doneRu);
+      if(!isBrilStep)speakCoachEvent('lesson_done',tr.item.doneRu);
       toast('Урок пройден!');
     }
     render(null,true);
@@ -3225,7 +3020,7 @@ function handleTrainMove(m,fromDrag){
       render(rm,true);
       if(tr.type==='lesson'){
         const idxStep=Math.floor(tr.step/2);
-        if(tr.item.ruSteps[idxStep])speakBilly('welcome',tr.item.enSteps[idxStep],tr.item.ruSteps[idxStep]);
+        if(tr.item.ruSteps[idxStep])speakCoachEvent('welcome',tr.item.ruSteps[idxStep]);
       }
     }
   },420);
@@ -3247,45 +3042,81 @@ function move(m,fromDrag=false){
   snd(chkNow?'check':m.p?'promo':cap?'cap':m.x=='c'?'castle':'move');
   if(S.vib&&navigator.vibrate)navigator.vibrate(G.over?[50,40,90]:cap?28:12);
 
-  const isBurm=(S.coachId==='burmaldosik')||(G.mode==='coach'&&G.coachId==='burmaldosik');
-  const didEat=!!(isHumanMove&&cap&&!G.over);
-  if(isBurm&&didEat){
-    coachSayBurm('eat');
-  }else if(!isBurm){
-    if(chkNow&&!G.over)speakBilly('check');
-    else if(m.x==='c'&&isHumanMove)speakBilly('castle');
-  }
+  const cid=curCoachId();
+  const ply=G.moves.length;
+  const capturedVal=sBefore.b[m.to]?(V[sBefore.b[m.to].toLowerCase()]||0):(m.x==='e'?100:0);
+  const hungCoachPiece=isHumanMove&&cap&&capturedVal>=300&&!att(sBefore.b,m.to,other(sBefore.t));
 
   save();render(fromDrag?null:m,true);
 
-  // Async background Brilliant / Good / Stupid Move check for HUMAN moves (60 FPS!)
-  if(isHumanMove&&!G.over&&G.mode!=='net'){
-    const myMoveId=G.moves.length;
-    askWorker('live',{s:sBefore,m}).then(d=>{
-      if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==myMoveId)return;
-      if(d.res.bril){
-        lastGoodCallMove=myMoveId;
-        triggerBrilliantReport(mvSan);
-      }else if(d.res.blunder){
-        if(isBurm){
-          setTimeout(()=>{if(G&&G.moves.length===myMoveId)coachSayBurm('stupid')},didEat?1150:80);
-        }else speakBilly('blunder');
-      }else if(isBurm&&d.res.good&&myMoveId>=3&&(myMoveId-lastGoodCallMove)>=4){
-        lastGoodCallMove=myMoveId;
-        setTimeout(()=>{if(G&&G.moves.length===myMoveId)coachSayBurm('good')},didEat?1150:120);
+  // STRICT EVENT-TO-CLIP ROUTING (ZERO OVERLAPS, ZERO WRONG MOMENTS)
+  if(!G.over&&G.mode!=='net'){
+    if(isHumanMove){
+      if(cid==='burmaldasik'){
+        if(ply===1){
+          lastVoicePly=ply;
+          coachSpeak('burmaldasik','first');
+        }else if(hungCoachPiece&&(ply-lastPoherPly)>=3){
+          lastVoicePly=ply;lastPoherPly=ply;
+          coachSpeak('burmaldasik','poher');
+        }else{
+          const myPly=ply;
+          askWorker('live',{s:sBefore,m}).then(d=>{
+            if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==myPly||G.over||lastVoicePly===myPly)return;
+            if(d.res.bril){
+              lastVoicePly=myPly;
+              triggerBrilliantReport(mvSan);
+            }else if(d.res.blunder){
+              lastVoicePly=myPly;
+              const badKey=['epeny','bot'][coachRot.burmBad++%2];
+              coachSpeak('burmaldasik',badKey);
+            }
+          });
+        }
+      }else if(cid==='tamaev'){
+        if(chkNow){
+          lastVoicePly=ply;
+          coachSpeak('tamaev','shah');
+        }else if(cap){
+          lastVoicePly=ply;
+          coachSpeak('tamaev','shaval');
+        }else{
+          const myPly=ply;
+          askWorker('live',{s:sBefore,m}).then(d=>{
+            if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==myPly||G.over||lastVoicePly===myPly)return;
+            if(d.res.bril){
+              lastVoicePly=myPly;lastGoodCallMove=myPly;
+              triggerBrilliantReport(mvSan);
+            }else if(d.res.blunder){
+              lastVoicePly=myPly;
+              coachSpeak('tamaev','chobylo');
+            }else if(d.res.good&&myPly>=3&&(myPly-lastGoodCallMove)>=4){
+              lastVoicePly=myPly;lastGoodCallMove=myPly;
+              coachSpeak('tamaev','magnus');
+            }
+          });
+        }
       }
-    });
-  }
-
-  // Async background Coach/Bot Blunder detector ("Лан, похер..." when coach blunders!)
-  if(!isHumanMove&&!G.over&&(G.mode==='coach'||G.mode==='ai')&&isBurm){
-    const botMoveId=G.moves.length;
-    askWorker('live',{s:sBefore,m}).then(d=>{
-      if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==botMoveId)return;
-      if(d.res.drop>13){
-        coachSayBurm('coach_blunder');
+    }else if(G.mode==='coach'||G.mode==='ai'){
+      if(cap){
+        lastVoicePly=ply;
+        if(cid==='burmaldasik'){
+          const eatKey=['am','havayu','sebastya'][coachRot.burmEat++%3];
+          coachSpeak('burmaldasik',eatKey);
+        }else if(cid==='tamaev'){
+          coachSpeak('tamaev','papochka');
+        }
+      }else if(cid==='burmaldasik'){
+        const botPly=ply;
+        askWorker('live',{s:sBefore,m}).then(d=>{
+          if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==botPly||G.over||lastVoicePly===botPly)return;
+          if(d.res.drop>15&&(botPly-lastPoherPly)>=3){
+            lastVoicePly=botPly;lastPoherPly=botPly;
+            coachSpeak('burmaldasik','poher');
+          }
+        });
       }
-    });
+    }
   }
 
   ai();
@@ -3342,7 +3173,7 @@ function renderHome(){
 
   const acCoach=curCoach();
   $('homeCoachImg').src=acCoach.card;
-  $('homeCoachImg').style.imageRendering=acCoach.pixel?'pixelated':'auto';
+  $('homeCoachImg').style.imageRendering='pixelated';
   $('homeCoachName').textContent='Тренер '+acCoach.name;
   $('goCoachIco').src=acCoach.ava;
   if(!$('homeBillySub').dataset.touched)$('homeBillySub').textContent=acCoach.greet;
@@ -3360,7 +3191,7 @@ function renderHome(){
   if(lastG&&lastG.mode!=='train'&&lastG.moves.length>0&&!lastG.over){
     rc.classList.add('show');
     const b=BOTS[lastG.level]||BOTS[1];
-    const cObj=COACHES[lastG.coachId||'burmaldosik']||COACHES.burmaldosik;
+    const cObj=COACHES[lastG.coachId||'burmaldasik']||COACHES.burmaldasik;
     $('resumeTitle').textContent=lastG.mode=='coach'?`Тренер ${cObj.name} (${lastG.coachElo||1000})`:lastG.mode=='ai'?`Партия: ${b.name} (${b.elo})`:lastG.mode=='net'?'Сетевая партия':'Партия вдвоём';
     const lastTurn=lastG.hist[lastG.hist.length-1].t;
     $('resumeSub').textContent=`Ход ${Math.ceil(lastG.moves.length/2)} • ${lastTurn=='w'?'ходят белые':'ходят чёрные'}`;
@@ -3581,16 +3412,16 @@ function renderSetup(){
   const acC=curCoach();
   document.querySelectorAll('#coachPickGrid .coach-pick-card').forEach(c=>c.classList.toggle('on',c.dataset.cid===acC.id));
   updateCoachSliderUI(+S.coachElo||1000);
-  $('burmSoundboardCard').style.display=acC.id==='burmaldosik'?'flex':'none';
-  if(acC.id==='burmaldosik'){
-    $('burmSoundboard').innerHTML=BURM_KEYS.map(k=>{
-      const cl=BURM_CLIPS[k];
-      return `<button class="sb-btn" data-sb="${k}"><b>${cl.lbl}</b><span>${cl.when}</span></button>`;
-    }).join('');
-  }
+  $('burmSoundboardCard').style.display='flex';
+  $('sbTitleSetup').textContent=`Фразы: ${acC.name} (проверка)`;
+  $('sbCountSetup').textContent=`${acC.keys.length} фраз`;
+  $('burmSoundboard').innerHTML=acC.keys.map(k=>{
+    const cl=acC.clips[k];
+    return `<button class="sb-btn" data-cid="${acC.id}" data-sb="${k}"><b>${cl.lbl}</b><span>${cl.when}</span></button>`;
+  }).join('');
 
   $('btnStartSetup').textContent=setupTab==='coach'
-    ?`Играть с ${acC.name==='Бурмалдосик'?'Бурмалдосиком':'Билли'} (${+S.coachElo||1000} ELO)`
+    ?`Играть с ${acC.genName} (${+S.coachElo||1000} ELO)`
     :setupTab==='ai'?`Играть с ${curBot.name} (${curBot.elo})`:'Начать партию вдвоём';
   $('bOff').style.display=link?'block':'none';
   if(lastRoomCode&&link){$('roomCodeBox').classList.add('show');$('roomCodeVal').textContent=lastRoomCode;}
@@ -3642,7 +3473,7 @@ function render(anim=null,fullBars=false){
   }
 
   const bot=BOTS[G.level]||BOTS[1];
-  const gCoach=COACHES[G.coachId||S.coachId||'burmaldosik']||COACHES.burmaldosik;
+  const gCoach=COACHES[G.coachId||S.coachId||'burmaldasik']||COACHES.burmaldasik;
   $('gameModeLbl').textContent=isTrain&&activeTrain
     ?(activeTrain.type==='puzzle'?`Задача #${activeTrain.item.id} (${activeTrain.item.elo})`:activeTrain.item.title)
     :(G.mode=='coach'?`Тренер ${gCoach.name} (${G.coachElo||1000})`:G.mode=='ai'?`${bot.name} (${bot.elo})`:G.mode=='net'?'Онлайн с другом':'Партия вдвоём');
@@ -3770,7 +3601,7 @@ function showStatus(){
   if(q)return void($('st').textContent=`${G.san[view-1]}: ${K[q.k][0]}`+(q.k>1?` • Лучше: ${san(G.hist[view-1],q.pick)}`:''));
   $('st').textContent=view!=null?'Просмотр позиции • коснитесь доски, чтобы вернуться'
     :G.over||(G.mode=='net'?(!conn?'Ожидание подключения соперника…':cur().t==G.me?'Ваш ход':'Ход соперника')
-    :busy?`${G.mode==='coach'?(COACHES[G.coachId||'burmaldosik']||COACHES.burmaldosik).name:(BOTS[G.level]||BOTS[1]).name} думает…`
+    :busy?`${G.mode==='coach'?(COACHES[G.coachId||'burmaldasik']||COACHES.burmaldasik).name:(BOTS[G.level]||BOTS[1]).name} думает…`
     :'Ход '+(cur().t=='w'?'белых':'чёрных')+(inCheck(cur())?' — ШАХ!':''));
 }
 
@@ -3891,25 +3722,13 @@ function renderMenu(){
   if(tab===1)renderVoiceStudio();
 }
 function renderVoiceStudio(){
-  document.querySelectorAll('#setCoachPick .coach-pick-card').forEach(c=>c.classList.toggle('on',c.dataset.cid===(S.coachId||'burmaldosik')));
-  $('voicePresetGrid').innerHTML=COACH_VOICES.map(v=>`
-    <button class="vp-card ${S.voiceId===v.id?'on':''}" data-vp="${v.id}">
-      <b>${v.name}</b><span>${v.sub}</span>
-    </button>`).join('');
-  $('rngPitch').value=S.voicePitch;$('valPitch').textContent=Number(S.voicePitch).toFixed(2);
-  $('rngRate').value=S.voiceRate;$('valRate').textContent=Number(S.voiceRate).toFixed(2);
-  const vp=currentVoiceProfile(),pref=vp.useRu?'ru_':'en_';
-  $('voiceClipList').innerHTML=VOICE_SLOTS.map(sl=>{
-    const sk=pref+sl.key,has=!!userVoiceMeta[sk];
-    return `<div class="vclip-row ${has?'has-custom':''}">
-      <div class="vclip-meta">
-        <b>${sl.label}</b>
-        <span>${has?('Свой ('+(vp.useRu?'RU':'EN')+'): '+userVoiceMeta[sk]):('Системный • '+vp.name)}</span>
-      </div>
-      <button class="vmini" data-vplay="${sl.key}" title="Прослушать">▶</button>
-      <button class="vmini up" data-vup="${sk}">Файл</button>
-      ${has?`<button class="vmini del" data-vdel="${sk}" title="Удалить">✕</button>`:''}
-    </div>`;
+  const acC=curCoach();
+  document.querySelectorAll('#setCoachPick .coach-pick-card').forEach(c=>c.classList.toggle('on',c.dataset.cid===acC.id));
+  $('setSbTitle').textContent=`Фразы: ${acC.name}`;
+  $('setSbCount').textContent=`${acC.keys.length} фраз`;
+  $('setSoundboard').innerHTML=acC.keys.map(k=>{
+    const cl=acC.clips[k];
+    return `<button class="sb-btn" data-cid="${acC.id}" data-sb="${k}"><b>${cl.lbl}</b><span>${cl.when}</span></button>`;
   }).join('');
 }
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t!=null){tab=+t;renderMenu()}};
@@ -4013,12 +3832,12 @@ function handleOfferDraw(){
         const botScore=evalW(cur().b)*(G.me==='w'?-1:1);
         if(G.moves.length<16){
           toast('Слишком рано для ничьи! Сыграйте ещё пару ходов.');
-          speakBilly('start','Too early for a draw, buddy! Keep fighting!','«Рано для ничьи, боец! Партия только началась!»');
+          coachShowSubtitle(curCoachId(),'«Рано для ничьи! Партия только началась!»');
         }else if(botScore<=45){
           finishAsDraw('Ничья по соглашению с ботом');
         }else{
           toast('Бот отклонил ничью — он играет на победу!');
-          speakBilly('start','No draw! The bot wants to fight to the end!','«Бот отклонил ничью — он чувствует перевес и хочет играть дальше!»');
+          coachShowSubtitle(curCoachId(),'«Соперник отклонил ничью — он играет на победу!»');
         }
       }
     });
@@ -4052,16 +3871,17 @@ function showEnd(){
     if(id!=tick||!G.over||rev||playCtx!=='game')return;
     const w=winner(),two=G.mode=='two',k=!w?'draw':two||w==G.me?'win':'lose',e=$('end');
     const ic=!w?'icons/draw.png':k=='win'?'icons/victory.png':'icons/defeat.png';
-    const isBurmEnd=(S.coachId==='burmaldosik')||(G.mode==='coach'&&G.coachId==='burmaldosik');
-    if(isBurmEnd&&w){
-      if(k==='win'){
-        if(G.over.startsWith('Мат'))coachSayBurm('mate_loss');
-        else coachSayBurm('loss');
-      }else{
-        coachSayBurm('stupid');
+    const endCid=curCoachId();
+    if(w){
+      if(endCid==='burmaldasik'){
+        if(k==='win'){
+          const loseKey=['net','mashina'][coachRot.burmLose++%2];
+          coachSpeak('burmaldasik',loseKey);
+        }
+      }else if(endCid==='tamaev'){
+        if(k==='lose')coachSpeak('tamaev','zasadil');
+        else if(k==='win')coachSpeak('tamaev','proigral');
       }
-    }else{
-      speakBilly(!w?'draw':k==='win'?'win':'lose');
     }
     e.className=k;
     e.innerHTML=`
@@ -4258,11 +4078,10 @@ $('goLearn').onclick=()=>showScreen('learn');
 $('homeProfile').onclick=()=>showScreen('profile');
 $('homeSettings').onclick=()=>openMenu(0);
 $('btnBillyGreet').onclick=()=>{
-  if(S.coachId==='burmaldosik'){
-    const k=BURM_KEYS[burmCycleIdx%BURM_KEYS.length];burmCycleIdx++;
-    $('homeBillySub').dataset.touched='1';
-    coachSayBurm(k);
-  }else speakBilly('welcome');
+  const co=curCoach();
+  const k=co.keys[coachRot.preview++%co.keys.length];
+  $('homeBillySub').dataset.touched='1';
+  coachSpeak(co.id,k,null,false,true);
 };
 $('btnResume').onclick=()=>{
   const saved=savedNormalG();
@@ -4370,7 +4189,7 @@ $('btnHome').onclick=()=>{
 };
 $('bMenuTop').onclick=()=>openMenu(0);
 $('btnMute').onclick=()=>{S.sound=!S.sound;save();syncSoundIcon();toast(S.sound?'Звук включён':'Звук выключен')};
-$('btnReplayCoach').onclick=()=>{if(S.coachId==='burmaldosik'){playBurmSlice(lastBillyLine.burmKey||'good');}else{playEnglishVoice(lastBillyLine.key,lastBillyLine.en,lastBillyLine.ru);}};
+$('btnReplayCoach').onclick=()=>{const cid=lastCoachLine.cid||curCoachId(),k=lastCoachLine.clipKey||COACHES[cid].keys[0];playCoachClip(cid,k,true);};
 
 // Draw & Resign dock buttons
 $('bDraw').onclick=handleOfferDraw;
@@ -4379,58 +4198,13 @@ $('bResign').onclick=handleResign;
 // Home quick button to Coach Voices tab
 $('btnHomeCoachPlay').onclick=()=>{setupTab='coach';showScreen('setup')};
 
-// Voice Studio wiring
-$('voicePresetGrid').onclick=e=>{
-  const b=e.target.closest('[data-vp]');if(!b)return;
-  const vp=COACH_VOICES.find(x=>x.id===b.dataset.vp);if(!vp)return;
-  S.voiceId=vp.id;S.voicePitch=vp.pitch;S.voiceRate=vp.rate;
-  save();renderVoiceStudio();
-  speakBilly('welcome');
+// Voice Soundboard wiring (Settings -> Голос)
+$('setSoundboard').onclick=e=>{
+  const b=e.target.closest('[data-sb]');if(!b)return;
+  const cid=b.dataset.cid||curCoachId(),k=b.dataset.sb;
+  coachSpeak(cid,k,null,false,true);
+  toast(COACHES[cid].clips[k].ru);
 };
-$('rngPitch').oninput=e=>{S.voicePitch=Number(e.target.value);$('valPitch').textContent=S.voicePitch.toFixed(2);save()};
-$('rngRate').oninput=e=>{S.voiceRate=Number(e.target.value);$('valRate').textContent=S.voiceRate.toFixed(2);save()};
-$('btnTestVoice').onclick=()=>{
-  const prevSnd=S.sound,prevCV=S.coachVoice;
-  S.sound=true;S.coachVoice=true;
-  speakBilly('welcome');
-  S.sound=prevSnd;S.coachVoice=prevCV;
-};
-$('voiceClipList').onclick=async e=>{
-  const pl=e.target.closest('[data-vplay]');
-  if(pl){
-    const k=pl.dataset.vplay;
-    const item=(BILLY_LINES[k]||BILLY_LINES.welcome)[0];
-    playEnglishVoice(k,item.en,item.ru);
-    return;
-  }
-  const up=e.target.closest('[data-vup]');
-  if(up){
-    pendingVoiceKey=up.dataset.vup;
-    const inp=$('voiceFileInput');inp.value='';inp.click();
-    return;
-  }
-  const dl=e.target.closest('[data-vdel]');
-  if(dl){
-    await deleteUserVoiceClip(dl.dataset.vdel);
-    renderVoiceStudio();toast('Озвучка сброшена');
-  }
-};
-$('voiceFileInput').onchange=async e=>{
-  const file=e.target.files&&e.target.files[0];
-  if(!file||!pendingVoiceKey)return;
-  if(file.size>6*1024*1024){toast('Файл слишком большой (макс. 6 МБ)');return;}
-  try{
-    const buf=await file.arrayBuffer();
-    await saveUserVoiceClip(pendingVoiceKey,file.name,buf);
-    renderVoiceStudio();
-    toast('Голос загружен: '+file.name);
-    const baseKey=pendingVoiceKey.replace(/^(en|ru)_/,'');
-    const item=(BILLY_LINES[baseKey]||BILLY_LINES.welcome)[0];
-    playEnglishVoice(baseKey,item.en,item.ru);
-  }catch(err){toast('Не удалось загрузить аудиофайл');}
-  pendingVoiceKey='';
-};
-
 
 $('bNew').onclick=()=>{setupTab=G&&G.mode=='coach'?'coach':G&&G.mode=='two'?'two':G&&G.mode=='net'?'net':'ai';showScreen('setup')};
 $('bUndo').onclick=()=>{
@@ -4443,13 +4217,13 @@ $('bUndo').onclick=()=>{
 };
 $('bHint').onclick=async()=>{
   if(!G||busy||G.over||view!=null||G.mode=='net'||playCtx!=='game')return;
-  const id=tick;$('st').textContent='Билли ищет лучший ход…';
+  const id=tick;$('st').textContent='Ищу лучший ход…';
   const d=await askWorker('best',{s:cur(),lv:5});
   if(id!=tick||!d||!d.m)return;
   hint=d.m;render();
   const sStr=san(cur(),hint);
-  $('st').textContent='Совет Билли: '+sStr;
-  speakBilly('hint',`Look at ${name(hint.f)} to ${name(hint.to)}, buddy! That's the best move!`,`«Посмотри на ход ${sStr} — это сильнейшее продолжение!»`);
+  $('st').textContent='Совет: '+sStr;
+  coachShowSubtitle(curCoachId(),`«Посмотри на ход ${sStr} — это сильнейшее продолжение!»`);
 };
 $('bAn').onclick=analyze;
 
@@ -4464,8 +4238,8 @@ $('bPuzHint').onclick=()=>{
   const uci=activeTrain.item.sol[activeTrain.step];if(!uci)return;
   hint={f:sqFromUci(uci.slice(0,2)),to:sqFromUci(uci.slice(2,4))};
   render();
-  if(activeTrain.type==='puzzle')speakBilly('hint',activeTrain.item.hintEn,`«Подсказка: ${activeTrain.item.hintRu}»`);
-  else{const si=Math.floor(activeTrain.step/2);speakBilly('hint',activeTrain.item.enSteps[si],activeTrain.item.ruSteps[si]);}
+  if(activeTrain.type==='puzzle')coachShowSubtitle(curCoachId(),`«Подсказка: ${activeTrain.item.hintRu}»`);
+  else{const si=Math.floor(activeTrain.step/2);coachShowSubtitle(curCoachId(),activeTrain.item.ruSteps[si]);}
 };
 $('bPuzNext').onclick=()=>{
   if(!activeTrain)return;
@@ -4806,7 +4580,7 @@ $('avaFileInput').onchange=e=>{
 };
 
 
-// V10 Coach Бурмалдосик & Coach Game Slider Wiring
+// V11 Dual Coach (Бурмалдасик & Асхаб Тамаев) + ELO Slider Wiring
 function selectActiveCoach(cid){
   if(!COACHES[cid])return;
   S.coachId=cid;save();
@@ -4814,18 +4588,13 @@ function selectActiveCoach(cid){
   renderHome();
   if(curScreen==='setup')renderSetup();
   if(curScreen==='settings')renderVoiceStudio();
-  if(cid==='burmaldosik'){preloadBurmVoice();coachSayBurm('good',COACHES.burmaldosik.greet);}
-  else speakBilly('welcome');
+  preloadCoachVoice(cid);
+  const sampleKey=cid==='burmaldasik'?'first':'magnus';
+  coachSpeak(cid,sampleKey,COACHES[cid].greet,false,false);
 }
-$('homeCoachSwitch').onclick=e=>{
-  const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);
-};
-$('coachPickGrid').onclick=e=>{
-  const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);
-};
-$('setCoachPick').onclick=e=>{
-  const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);
-};
+$('homeCoachSwitch').onclick=e=>{const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);};
+$('coachPickGrid').onclick=e=>{const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);};
+$('setCoachPick').onclick=e=>{const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);};
 $('goCoachGame').onclick=()=>{setupTab='coach';showScreen('setup')};
 bindSide($('sideRowCoach'));
 bindTime($('timeChipsCoach'));
@@ -4834,24 +4603,21 @@ $('coachEloSlider').oninput=e=>{
   S.coachElo=+e.target.value;
   updateCoachSliderUI(S.coachElo);
   const acC=curCoach();
-  if(setupTab==='coach')$('btnStartSetup').textContent=`Играть с ${acC.name==='Бурмалдосик'?'Бурмалдосиком':'Билли'} (${S.coachElo} ELO)`;
+  if(setupTab==='coach')$('btnStartSetup').textContent=`Играть с ${acC.genName} (${S.coachElo} ELO)`;
   save();
 };
 $('burmSoundboard').onclick=e=>{
   const b=e.target.closest('[data-sb]');if(!b)return;
-  const k=b.dataset.sb;
-  const prevSnd=S.sound,prevCV=S.coachVoice;
-  S.sound=true;S.coachVoice=true;
-  playBurmSlice(k);
-  S.sound=prevSnd;S.coachVoice=prevCV;
-  toast(BURM_CLIPS[k].ru);
+  const cid=b.dataset.cid||curCoachId(),k=b.dataset.sb;
+  coachSpeak(cid,k,null,false,true);
+  toast(COACHES[cid].clips[k].ru);
 };
 
 /* ===== BOOT ===== */
 try{
   const d=JSON.parse(localStorage.getItem('chess_cc_v4')||localStorage.getItem('chess_cc_v3')||'null');
   if(d){
-    S={...DEF,...(d.S||{})};if(S.voiceId!=='ru')S.voiceId='en';if(S.level>3||S.level<0)S.level=Math.min(3,Math.max(0,+S.level||1));
+    S={...DEF,...(d.S||{})};if(!COACHES[S.coachId])S.coachId='burmaldasik';if(S.level>3||S.level<0)S.level=Math.min(3,Math.max(0,+S.level||1));
     P={...DEF_PROF,...(d.P||{})};
     ST={...DEF_ST,...(d.ST||{})};
     G=d.G||null;
