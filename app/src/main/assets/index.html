@@ -446,8 +446,9 @@ button{border:0;cursor:pointer;background:none}
 }
 .sq{
   position:relative;display:flex;align-items:center;justify-content:center;
-  background:var(--l);min-width:0;min-height:0;contain:layout style paint;
+  background:var(--l);min-width:0;min-height:0;contain:layout style;
 }
+.sq.moving{z-index:12}
 .sq.d{background:var(--dk)}
 .sq.last{background:var(--last-l)}
 .sq.d.last{background:var(--last-d)}
@@ -941,6 +942,189 @@ button{border:0;cursor:pointer;background:none}
 .sb-btn b{font-size:12.5px;font-weight:800;color:var(--tx)}
 .sb-btn span{font-size:10.5px;color:var(--tx2)}
 
+
+/* ================= V13: STAFF ROLES, NEWS, FRAMES, PREMOVE, ARROWS, RUSH, VARIANTS, TOP-20 ================= */
+/* Glowing Avatar Frames (60 FPS pure border + box-shadow, zero CSS filter!) */
+.frm-none{border-color:rgba(255,255,255,.16)!important}
+.frm-gold{border:2.5px solid #facc15!important;box-shadow:0 0 10px rgba(250,204,21,.55)}
+.frm-bril{border:2.5px solid #26c2a3!important;box-shadow:0 0 10px rgba(38,194,163,.65)}
+.frm-fire{border:2.5px solid #f97316!important;box-shadow:0 0 11px rgba(249,115,22,.7)}
+.frm-neon{border:2.5px solid #c084fc!important;box-shadow:0 0 11px rgba(192,132,252,.7)}
+.frm-royal{border:2.5px solid #f43f5e!important;box-shadow:0 0 12px rgba(244,63,94,.75),inset 0 0 4px rgba(250,204,21,.5)}
+
+/* Global News Banner on Home */
+.news-banner{
+  display:none;align-items:flex-start;gap:10px;
+  padding:11px 12px;border-radius:13px;
+  background:linear-gradient(135deg,#2b2517,#3b2e16);
+  border:1.5px solid rgba(250,204,21,.55);
+}
+.news-banner.show{display:flex}
+.news-ico{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;
+  background:rgba(250,204,21,.18);color:#facc15;
+  display:grid;place-items:center;font-weight:900;font-size:16px;
+}
+.news-txt{flex:1;min-width:0}
+.news-txt b{display:block;font-size:11.5px;color:#facc15;text-transform:uppercase;letter-spacing:.04em}
+.news-txt p{font-size:13px;color:#fff;margin-top:2px;line-height:1.3;word-break:break-word}
+.news-x{width:26px;height:26px;border-radius:7px;background:rgba(255,255,255,.08);color:var(--tx2);font-weight:900;flex-shrink:0}
+
+/* Staff Entry Button (Distinct Cyan/Indigo from Owner Gold) */
+.staff-entry-btn{
+  display:none;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:11px 14px;border-radius:13px;
+  font-size:14px;font-weight:900;color:#04242b;
+  background:linear-gradient(135deg,#38bdf8,#26c2a3);
+  box-shadow:0 4px 0 #0e7490;
+}
+.staff-entry-btn.show{display:flex}
+.staff-entry-btn:active{transform:translateY(3px)}
+.staff-title-tag{
+  display:inline-flex;align-items:center;
+  font-size:10px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 6px;border-radius:6px;
+  background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;
+  white-space:nowrap;flex-shrink:0;
+}
+.prof-pill.is-staff{border-color:rgba(56,189,248,.55);background:linear-gradient(90deg,#1e313d,#282c30)}
+
+/* 5-tab scrollable Owner/Staff tabs */
+.dev-tabs-v13{
+  display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;
+  padding:9px 10px 8px;background:var(--bg2);border-bottom:1px solid var(--bd-col);flex-shrink:0;
+}
+.dev-tabs-v13::-webkit-scrollbar{display:none}
+.dev-tabs-v13 .dev-tab{flex:1 0 auto;padding:8px 11px;font-size:12px;white-space:nowrap}
+.dev-tabs-v13 .dev-tab.hide{display:none}
+.perm-grid{display:flex;flex-direction:column;gap:4px}
+.perm-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 9px;border-radius:9px;background:var(--bg2);font-size:12.5px;font-weight:700;
+}
+
+/* Board Stage (for Arrows SVG + Online Voice Taunt Pop + Premove + KOTH) */
+.board-stage{
+  position:relative;width:var(--bd);height:var(--bd);flex-shrink:0;
+}
+#arrowSvg{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:15;
+}
+.sq.pm-sq{background:#d94848!important}
+.sq.d.pm-sq{background:#b83232!important}
+.sq.koth-sq{box-shadow:inset 0 0 0 3px rgba(250,204,21,.68)}
+.icon-btn.active-tool{background:var(--ac);border-color:#a8e06c;color:#fff}
+
+/* Online Taunt Popover over board */
+#tauntPop{
+  position:absolute;left:50%;top:10px;transform:translate3d(-50%,-18px,0);
+  opacity:0;pointer-events:none;z-index:22;
+  display:flex;align-items:center;gap:8px;
+  background:rgba(24,23,21,.95);border:2px solid var(--ac);
+  border-radius:14px;padding:7px 12px 7px 8px;max-width:92%;
+  transition:opacity .18s, transform .18s;
+}
+#tauntPop.show{opacity:1;transform:translate3d(-50%,0,0)}
+#tauntPop img{width:34px;height:34px;border-radius:8px;object-fit:cover;image-rendering:pixelated;flex-shrink:0}
+#tauntPop b{display:block;font-size:10.5px;color:#a8e06c}
+#tauntPop span{display:block;font-size:12.5px;font-weight:800;color:#fff}
+
+#tauntModal{
+  position:fixed;inset:0;z-index:38;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,0,0,.78);
+}
+
+/* Puzzle Rush HUD Bar */
+#rushHud{
+  display:none;align-items:center;justify-content:space-between;gap:8px;
+  width:var(--bd);min-width:300px;padding:6px 10px;border-radius:10px;
+  background:linear-gradient(90deg,#3d201a,#262421);
+  border:1.5px solid #f97316;flex-shrink:0;
+}
+#rushHud.show{display:flex}
+.rush-timer{font:900 17px/1 monospace;color:#fdba74}
+.rush-hearts{font-size:16px;letter-spacing:2px;color:#ef4444}
+.rush-score{font-size:13px;font-weight:900;color:#a8e06c}
+
+/* Fun Variants Chips */
+.var-row{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.vchip{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;
+  padding:8px 10px;border-radius:10px;text-align:left;
+  background:var(--card);border:2px solid transparent;
+}
+.vchip.on{border-color:var(--ac);background:rgba(129,182,76,.14)}
+.vchip b{font-size:12.5px;font-weight:800}
+.vchip span{font-size:10.5px;color:var(--tx2)}
+
+/* Bot Victory Crown Badge */
+.bot-crown-win{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:900;padding:1px 6px;border-radius:6px;
+  background:rgba(250,204,21,.2);color:#facc15;margin-left:4px;
+}
+
+/* Achievements & Frames Grids */
+.frame-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.frm-opt{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:8px 5px;border-radius:11px;background:var(--bg2);
+  border:2px solid transparent;font-size:10.5px;font-weight:800;color:var(--tx2);
+}
+.frm-opt.on{border-color:var(--ac);background:rgba(129,182,76,.14);color:#fff}
+.frm-opt.locked{opacity:.48}
+.frm-preview{width:44px;height:44px;border-radius:11px;overflow:hidden;background:var(--card)}
+.frm-preview img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ach-card{
+  padding:9px 10px;border-radius:11px;background:var(--bg2);
+  border:1px solid var(--bd-col);opacity:.55;
+}
+.ach-card.done{opacity:1;border-color:rgba(250,204,21,.5);background:linear-gradient(135deg,#2c291f,#262421)}
+.ach-card b{display:block;font-size:12px;font-weight:800;color:#fff}
+.ach-card.done b{color:#facc15}
+.ach-card span{display:block;font-size:10.5px;color:var(--tx2);margin-top:2px;line-height:1.2}
+
+/* Leaderboard & Archive */
+.lb-row{
+  display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:12px;
+  background:var(--card);border:1px solid var(--bd-col);
+}
+.lb-row.me{border-color:var(--ac);background:rgba(129,182,76,.12)}
+.lb-rank{
+  width:28px;height:28px;border-radius:8px;background:var(--bg2);
+  display:grid;place-items:center;font-size:12.5px;font-weight:900;color:var(--tx2);flex-shrink:0;
+}
+.lb-rank.r1{background:#facc15;color:#1a1000}
+.lb-rank.r2{background:#cbd5e1;color:#0f172a}
+.lb-rank.r3{background:#d97706;color:#fff}
+.lb-ava{width:38px;height:38px;border-radius:10px;overflow:hidden;flex-shrink:0}
+.lb-ava img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.lb-meta{flex:1;min-width:0}
+.lb-meta b{display:flex;align-items:center;gap:4px;font-size:13.5px;font-weight:800;flex-wrap:wrap}
+.lb-meta span{display:block;font-size:11px;color:var(--tx2);margin-top:1px}
+.lb-score{text-align:right;flex-shrink:0}
+.lb-score b{display:block;font-size:15.5px;font-weight:900;color:#a8e06c}
+.lb-score span{font-size:10px;font-weight:800;color:var(--tx2)}
+
+.arch-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--bd-col);
+}
+.arch-meta{flex:1;min-width:0}
+.arch-meta b{display:block;font-size:13.5px;font-weight:800}
+.arch-meta span{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px}
+.arch-res{font-size:11px;font-weight:900;padding:3px 7px;border-radius:7px;margin-right:6px}
+.arch-res.w{background:rgba(129,182,76,.22);color:#a8e06c}
+.arch-res.l{background:rgba(239,68,68,.22);color:#fca5a5}
+.arch-res.d{background:rgba(255,255,255,.1);color:var(--tx2)}
+.ac-crit{
+  display:inline-flex;align-items:center;font-size:10px;font-weight:900;
+  padding:1px 6px;border-radius:6px;background:#dc2626;color:#fff;
+}
+
 /* SETTINGS SHEET */
 .ov{
   position:fixed;inset:0;background:rgba(0,0,0,.72);
@@ -1007,7 +1191,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v11.0</span>
+    <span class="elo-pill">v13.0</span>
   </header>
 
   <div class="scroll-body">
@@ -1085,6 +1269,16 @@ select.inp{appearance:auto}
   </header>
 
   <div class="scroll-body">
+    <!-- Global Announcement Banner from Creator / Staff -->
+    <div class="news-banner" id="homeNewsBanner">
+      <div class="news-ico">📢</div>
+      <div class="news-txt">
+        <b id="homeNewsHead">ОБЪЯВЛЕНИЕ ОТ СОЗДАТЕЛЯ</b>
+        <p id="homeNewsBody"></p>
+      </div>
+      <button class="news-x" id="btnDismissNews" aria-label="Скрыть">✕</button>
+    </div>
+
     <!-- Active Coach Hero Card (Бурмалдасик / Асхаб Тамаев) -->
     <div class="billy-hero">
       <img class="billy-hero-img" id="homeCoachImg" src="coach/burmaldasik_px.jpg" alt="Тренер" style="image-rendering:pixelated">
@@ -1107,10 +1301,10 @@ select.inp{appearance:auto}
     </div>
 
     <div class="stats-row">
-      <div class="stat-box"><b id="stGames">0</b><span>Партий</span></div>
+      <div class="stat-box"><b id="stElo" style="color:#facc15">800</b><span id="stLeague">Новичок</span></div>
       <div class="stat-box"><b id="stWins" style="color:var(--ac)">0</b><span>Побед</span></div>
-      <div class="stat-box"><b id="stBril" style="color:var(--bril)">0</b><span>Бриллиант !!</span></div>
-      <div class="stat-box"><b id="stPuz">800</b><span>Задачи ELO</span></div>
+      <div class="stat-box"><b id="stBril" style="color:var(--bril)">0</b><span>Бриллиант</span></div>
+      <div class="stat-box"><b id="stGames">0</b><span>Партий</span></div>
     </div>
 
     <div class="resume-card" id="resumeCard">
@@ -1124,6 +1318,11 @@ select.inp{appearance:auto}
     <button class="dev-entry-btn" id="homeDevBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
       <span>Панель Создателя (DEV)</span>
+    </button>
+
+    <button class="staff-entry-btn" id="homeStaffBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3.5v6.2c0 5.1-3.4 9.2-8 10.8-4.6-1.6-8-5.7-8-10.8V5.5L12 2z"/></svg>
+      <span id="homeStaffBtnLbl">Панель Админа</span>
     </button>
 
     <button class="btn-3d" id="btnPlayMain">
@@ -1158,6 +1357,24 @@ select.inp{appearance:auto}
         </div>
         <b>Учёба</b>
         <span>Интерактивные уроки</span>
+      </button>
+
+      <button class="quick-card" id="goTop">
+        <div class="quick-top">
+          <img class="ic ic-34" src="icons/victory.png" alt="">
+          <span class="quick-pill" style="color:#facc15">ТОП-20</span>
+        </div>
+        <b>Лидеры</b>
+        <span>Рейтинг ELO, лиги и Штурм</span>
+      </button>
+
+      <button class="quick-card" id="goArchive">
+        <div class="quick-top">
+          <img class="ic ic-34" src="icons/newgame.png" alt="">
+          <span class="quick-pill" id="homeArchCnt">0 игр</span>
+        </div>
+        <b>Архив партий</b>
+        <span>Разбор последних 20 игр</span>
       </button>
     </div>
 
@@ -1236,6 +1453,10 @@ select.inp{appearance:auto}
         <div class="section-ttl" style="margin-bottom:7px">Контроль времени</div>
         <div class="time-chips" id="timeChipsAi"></div>
       </div>
+      <div>
+        <div class="section-ttl" style="margin-bottom:7px">Режим правил (Вариант шахмат)</div>
+        <div class="var-row" id="varRowAi"></div>
+      </div>
       <div class="card-box">
         <div class="toggle-row"><span>Озвучка выбранного тренера</span><input type="checkbox" id="qCoach"></div>
         <div class="toggle-row"><span>Шкала оценки (Eval Bar)</span><input type="checkbox" id="qEval"></div>
@@ -1286,6 +1507,10 @@ select.inp{appearance:auto}
         <div class="section-ttl" style="margin-bottom:7px">Контроль времени</div>
         <div class="time-chips" id="timeChipsCoach"></div>
       </div>
+      <div>
+        <div class="section-ttl" style="margin-bottom:7px">Режим правил</div>
+        <div class="var-row" id="varRowCoach"></div>
+      </div>
 
       <div class="card-box" id="burmSoundboardCard">
         <div style="display:flex;align-items:center;justify-content:space-between">
@@ -1304,6 +1529,10 @@ select.inp{appearance:auto}
       <div>
         <div class="section-ttl" style="margin-bottom:7px">Контроль времени</div>
         <div class="time-chips" id="timeChipsTwo"></div>
+      </div>
+      <div>
+        <div class="section-ttl" style="margin-bottom:7px">Режим правил</div>
+        <div class="var-row" id="varRowTwo"></div>
       </div>
       <div class="card-box">
         <div class="toggle-row"><span>Переворачивать доску после хода</span><input type="checkbox" id="qAuto"></div>
@@ -1324,6 +1553,8 @@ select.inp{appearance:auto}
           <div class="section-ttl" style="margin-bottom:6px">Ваш цвет и время</div>
           <div class="side-row" id="sideRowNet" style="margin-bottom:10px"></div>
           <div class="time-chips" id="timeChipsNet"></div>
+          <div class="section-ttl" style="margin:10px 0 6px">Режим правил комнаты</div>
+          <div class="var-row" id="varRowNet"></div>
         </div>
         <button class="btn-3d" id="bHost">Создать комнату</button>
         <div class="room-code-box" id="roomCodeBox">
@@ -1370,8 +1601,16 @@ select.inp{appearance:auto}
         <p>Решай маты, вилки, связки и бриллиантовые жертвы с тренером.</p>
       </div>
     </div>
-    <button class="btn-3d" id="btnNextUnsolved">Решить следующую задачу</button>
-    <div class="section-ttl">Все задачи (12)</div>
+    <div class="card-box" style="border-color:rgba(249,115,22,.55);background:linear-gradient(135deg,#382316,var(--card))">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <b style="font-size:15.5px;color:#fdba74">🔥 Штурм задач (Puzzle Rush)</b>
+        <span class="elo-pill" style="background:rgba(249,115,22,.22);color:#fdba74">Рекорд: <span id="rushBestBadge">0</span></span>
+      </div>
+      <p style="font-size:12px;color:var(--tx2)">3 минуты и 3 жизни ♥♥♥. Решай задачи подряд на скорость от лёгких матов до бриллиантовых жертв!</p>
+      <button class="btn-3d" id="btnStartRush" style="background:#ea580c;box-shadow:0 4px 0 #9a3412">Начать Штурм задач</button>
+    </div>
+    <button class="btn-3d sec" id="btnNextUnsolved">Решить следующую задачу по порядку</button>
+    <div class="section-ttl">Все задачи (28)</div>
     <div style="display:flex;flex-direction:column;gap:8px" id="puzList"></div>
   </div>
 </section>
@@ -1415,7 +1654,7 @@ select.inp{appearance:auto}
 
   <div class="scroll-body">
     <div class="prof-header-card">
-      <div class="prof-ava-big" style="padding:0;overflow:hidden;position:relative"><img id="profAvaImg" src="avatars/k1.jpg" alt="Аватар" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"><span id="profFlagBig" style="position:absolute;right:2px;bottom:1px;font-size:16px;line-height:1;filter:none">🇷🇺</span></div>
+      <div class="prof-ava-big" id="profAvaFrame" style="padding:0;overflow:hidden;position:relative"><img id="profAvaImg" src="avatars/k1.jpg" alt="Аватар" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"><span id="profFlagBig" style="position:absolute;right:2px;bottom:1px;font-size:16px;line-height:1">🇷🇺</span></div>
       <div class="prof-meta">
         <h2><span id="profBadgesBig" style="display:inline-flex;gap:3px;align-items:center"></span><span id="profNameBig">Игрок</span> <span id="profDevTag" class="dev-title-tag" style="display:none">СОЗДАТЕЛЬ</span> <span id="profVerBadge" class="badge-unver">Не подтверждён</span></h2>
         <p id="profEmailBig">Аккаунт ещё не зарегистрирован</p>
@@ -1425,6 +1664,11 @@ select.inp{appearance:auto}
     <button class="dev-entry-btn" id="profDevBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
       <span>Открыть панель Создателя (DEV)</span>
+    </button>
+
+    <button class="staff-entry-btn" id="profStaffBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3.5v6.2c0 5.1-3.4 9.2-8 10.8-4.6-1.6-8-5.7-8-10.8V5.5L12 2z"/></svg>
+      <span id="profStaffBtnLbl">Открыть панель Админа</span>
     </button>
 
     <div class="stats-row">
@@ -1440,6 +1684,22 @@ select.inp{appearance:auto}
         <span style="font-size:11px;font-weight:700;color:var(--tx2)">5 пиксельных + своё фото</span>
       </div>
       <div class="ava-grid" id="avaPickerGrid"></div>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <b style="font-size:15px">Светящиеся рамки аватара</b>
+        <span style="font-size:11px;font-weight:700;color:var(--tx2)">Открываются за победы</span>
+      </div>
+      <div class="frame-grid" id="framePickerGrid"></div>
+    </div>
+
+    <div class="card-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <b style="font-size:15px">Достижения (Ачивки)</b>
+        <span class="elo-pill" id="achProgBadge">0 / 8</span>
+      </div>
+      <div class="ach-grid" id="achGrid"></div>
     </div>
 
     <div class="card-box">
@@ -1490,6 +1750,12 @@ select.inp{appearance:auto}
     </button>
     <div class="game-title-pill" id="gameModeLbl">Партия с ботом</div>
     <div class="game-top-actions">
+      <button class="icon-btn" id="btnTauntOpen" style="width:34px;height:34px;display:none" aria-label="Фраза другу" title="Отправить фразу сопернику">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#a8e06c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="icon-btn" id="btnArrowMode" style="width:34px;height:34px" aria-label="Стрелки" title="Рисовать стрелки на доске">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
+      </button>
       <button class="icon-btn" id="bNew" style="width:34px;height:34px" aria-label="Новая партия" title="Новая партия">
         <img class="ic ic-24" src="icons/newgame.png" alt="">
       </button>
@@ -1515,9 +1781,21 @@ select.inp{appearance:auto}
       </button>
     </div>
 
+    <div id="rushHud">
+      <span class="rush-timer" id="rushTimer">3:00</span>
+      <span class="rush-hearts" id="rushHearts">♥♥♥</span>
+      <span class="rush-score">Счёт: <b id="rushScore">0</b></span>
+    </div>
     <div id="ev"><i id="evFill"></i><span id="evNum">0.0</span></div>
     <div class="pl" id="p0"></div>
-    <div id="board"></div>
+    <div class="board-stage">
+      <div id="board"></div>
+      <svg id="arrowSvg" viewBox="0 0 800 800"></svg>
+      <div id="tauntPop">
+        <img id="tauntPopImg" src="coach/burmaldasik_px.jpg" alt="">
+        <div><b id="tauntPopFrom">Соперник</b><span id="tauntPopTxt">...</span></div>
+      </div>
+    </div>
     <div class="pl" id="p1"></div>
     <div id="moves"></div>
     <div id="st"></div>
@@ -1549,47 +1827,70 @@ select.inp{appearance:auto}
 </section>
 
 
-<!-- ==================== SCREEN 7: DEVELOPER / CREATOR PANEL ==================== -->
+<!-- ==================== SCREEN 7: OWNER (DEV) & STAFF PANEL ==================== -->
 <section class="screen" id="scr-dev">
   <header class="topbar">
     <button class="back-btn" id="devBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       <span>Назад</span>
     </button>
-    <b style="font-size:15.5px;color:#facc15">Панель Создателя</b>
-    <span class="dev-title-tag">DEV</span>
+    <b id="devScreenTitle" style="font-size:15.5px;color:#facc15">Панель Создателя</b>
+    <span id="devScreenBadge" class="dev-title-tag">OWNER</span>
   </header>
 
-  <div class="dev-tabs" id="devTabs">
-    <button class="dev-tab on" data-dt="style">Эмодзи DEV</button>
-    <button class="dev-tab" data-dt="bans">Бан читеров</button>
+  <div class="dev-tabs-v13" id="devTabs">
+    <button class="dev-tab on" data-dt="style">Стиль</button>
+    <button class="dev-tab" data-dt="team">Команда</button>
+    <button class="dev-tab" data-dt="bans">Игроки</button>
+    <button class="dev-tab" data-dt="news">Новости</button>
     <button class="dev-tab" data-dt="codes">Коды TG</button>
   </div>
 
   <div class="scroll-body">
-    <!-- TAB 1: CUSTOM DEV BADGES & STYLE -->
+    <!-- TAB 1: CUSTOM BADGES, NICK COLOR, TITLE & OWNER ELO -->
     <div class="dev-pane on" id="dp-style">
       <div class="prof-header-card" style="border-color:rgba(250,204,21,.4)">
-        <div class="prof-ava-big" style="padding:0;overflow:hidden;position:relative"><img id="devPrevAvaImg" src="avatars/k1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"><span id="devPrevFlag" style="position:absolute;right:2px;bottom:1px;font-size:15px;line-height:1">🇷🇺</span></div>
+        <div class="prof-ava-big" id="devPrevFrame" style="padding:0;overflow:hidden;position:relative"><img id="devPrevAvaImg" src="avatars/k1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated"><span id="devPrevFlag" style="position:absolute;right:2px;bottom:1px;font-size:15px;line-height:1">🇷🇺</span></div>
         <div class="prof-meta">
           <h2 id="devPrevRow"></h2>
-          <p>Так твой профиль видят в игре и соперники по сети</p>
+          <p id="devPrevSub">Так твой профиль видят все игроки в сети</p>
+        </div>
+      </div>
+
+      <!-- OWNER-ONLY CUSTOM PROFILE ELO -->
+      <div class="card-box" id="ownerEloBox" style="border-color:rgba(250,204,21,.35)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <b style="font-size:14.5px;color:#facc15">Свой рейтинг ELO в профиле</b>
+          <span class="elo-pill" id="devCurEloLbl">800 ELO</span>
+        </div>
+        <p style="font-size:11.5px;color:var(--tx2)">Поставленный ELO сразу виден на главном экране, в профиле, над доской, у соперников и в Топ-20.</p>
+        <div style="display:flex;gap:7px">
+          <input class="inp" id="inpOwnerElo" type="number" min="100" max="9999" placeholder="Например: 2850">
+          <button class="btn-3d" id="btnSetOwnerElo" style="width:auto;padding:10px 16px;font-size:14px">Задать</button>
+        </div>
+        <div class="reason-chips" id="ownerEloPresets">
+          <button class="rchip" data-oelo="1500">1500</button>
+          <button class="rchip" data-oelo="2200">2200</button>
+          <button class="rchip" data-oelo="2850">2850</button>
+          <button class="rchip" data-oelo="3500">3500</button>
+          <button class="rchip" data-oelo="9999">9999</button>
+          <button class="rchip" data-oelo="0">Сбросить (реальный)</button>
         </div>
       </div>
 
       <div class="card-box">
         <button class="btn-3d sec" id="btnDevPickAva" style="margin-bottom:4px">Выбрать / загрузить кастомную аватарку</button>
-        <b style="font-size:14.5px">Кастомные эмодзи-значки (выбери до 2)</b>
+        <b style="font-size:14.5px">Кастомные эмодзи-значки (до 2)</b>
         <div class="badge-picker" id="devBadgePicker"></div>
       </div>
 
       <div class="card-box">
-        <b style="font-size:14.5px">Цвет твоего ника</b>
+        <b style="font-size:14.5px">Цвет ника</b>
         <div class="color-picker-row" id="devColorPicker"></div>
       </div>
 
-      <div class="card-box">
-        <label class="field-lbl" for="inpDevTitle">Статус-плашка (титул создателя)</label>
+      <div class="card-box" id="ownerTitleBox">
+        <label class="field-lbl" for="inpDevTitle">Статус-плашка (титул)</label>
         <input class="inp" id="inpDevTitle" maxlength="14" placeholder="СОЗДАТЕЛЬ">
         <div class="reason-chips" id="devTitlePresets">
           <button class="rchip" data-dtl="СОЗДАТЕЛЬ">СОЗДАТЕЛЬ</button>
@@ -1597,17 +1898,52 @@ select.inp{appearance:auto}
           <button class="rchip" data-dtl="БОСС ДОСКИ">БОСС ДОСКИ</button>
           <button class="rchip" data-dtl="ГЛ. АДМИН">ГЛ. АДМИН</button>
         </div>
-        <button class="btn-3d" id="btnSaveDevStyle" style="margin-top:4px">Применить стиль DEV</button>
+        <button class="btn-3d" id="btnSaveDevStyle" style="margin-top:4px">Применить стиль</button>
       </div>
 
       <button class="btn-3d danger" id="btnExitDev">Выйти из режима DEV</button>
     </div>
 
-    <!-- TAB 2: BAN CHEATERS & ONLINE PLAYERS -->
-    <div class="dev-pane" id="dp-bans">
+    <!-- TAB 2: TEAM & FRIEND ROLES (OWNER ONLY!) -->
+    <div class="dev-pane" id="dp-team">
+      <div class="card-box" style="border-color:rgba(56,189,248,.4)">
+        <b style="font-size:15px;color:#7dd3fc">Выдать должность другу (ограниченная админка)</b>
+        <p style="font-size:12px;color:var(--tx2)">Друг получит только выбранные ниже безопасные права — без бана, разбана, кодов TG и смены ELO.</p>
+        <input class="inp" id="inpRoleNick" maxlength="18" placeholder="Ник друга (как в профиле)">
+        <input class="inp" id="inpRoleTitle" maxlength="14" value="АДМИН" placeholder="Должность (АДМИН, МОДЕР, VIP)">
+        <div class="reason-chips" id="roleTitlePresets">
+          <button class="rchip on" data-rtl="АДМИН">АДМИН</button>
+          <button class="rchip" data-rtl="МОДЕР">МОДЕР</button>
+          <button class="rchip" data-rtl="VIP">VIP</button>
+          <button class="rchip" data-rtl="ТЕСТЕР">ТЕСТЕР</button>
+        </div>
+        <div class="perm-grid">
+          <label class="perm-row"><span>Кастомные значки и цвет ника</span><input type="checkbox" id="pmBadges" checked></label>
+          <label class="perm-row"><span>Все светящиеся рамки аватара</span><input type="checkbox" id="pmFrames" checked></label>
+          <label class="perm-row"><span>Быстрые голосовые реакции (2с)</span><input type="checkbox" id="pmTaunts" checked></label>
+          <label class="perm-row"><span>Публикация объявлений / новостей</span><input type="checkbox" id="pmNews"></label>
+          <label class="perm-row"><span>Просмотр списка игроков (без бана)</span><input type="checkbox" id="pmRadar" checked></label>
+        </div>
+        <button class="btn-3d bril" id="btnGrantRole">Выдать / обновить должность</button>
+        <div id="roleOpStatus" class="field-ok"></div>
+      </div>
+
       <div class="card-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <b style="font-size:14.5px">Все разработчики и админы</b>
+          <button class="resume-btn" id="btnRefreshTeam" style="padding:6px 10px;font-size:11.5px">Обновить</button>
+        </div>
+        <div id="devTeamList" style="display:flex;flex-direction:column;gap:7px">
+          <span style="font-size:12px;color:var(--tx2)">Нажми «Обновить», чтобы увидеть всех назначенных друзей и их права.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: BAN CHEATERS & ANTI-CHEAT 2.0 RADAR (BAN CONTROLS OWNER-ONLY) -->
+    <div class="dev-pane" id="dp-bans">
+      <div class="card-box" id="ownerBanFormBox">
         <b style="font-size:15px;color:#fca5a5">Забанить читера по нику</b>
-        <p style="font-size:12px;color:var(--tx2)">Бан работает глобально по сети и блокирует похожие клоны ника (кириллица/латиница/цифры).</p>
+        <p style="font-size:12px;color:var(--tx2)">Глобальный бан по сети + блокировка похожих клонов ника.</p>
         <input class="inp" id="inpBanNick" maxlength="18" placeholder="Ник нарушителя">
         <div class="reason-chips" id="banReasonPresets">
           <button class="rchip on" data-rsn="Читы / Шахматный движок">Читы / Движок</button>
@@ -1622,15 +1958,15 @@ select.inp{appearance:auto}
 
       <div class="card-box">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-          <b style="font-size:14.5px">Игроки в сети и Античит</b>
+          <b style="font-size:14.5px">Игроки в сети и Античит 2.0</b>
           <button class="resume-btn" id="btnRefreshPlayers" style="padding:6px 10px;font-size:11.5px">Обновить</button>
         </div>
         <div id="devPlayersList" style="display:flex;flex-direction:column;gap:7px">
-          <span style="font-size:12px;color:var(--tx2)">Нажми «Обновить», чтобы загрузить список игроков и счётчик сворачиваний.</span>
+          <span style="font-size:12px;color:var(--tx2)">Нажми «Обновить», чтобы загрузить список игроков и античит-сигналы.</span>
         </div>
       </div>
 
-      <div class="card-box">
+      <div class="card-box" id="ownerBanListBox">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <b style="font-size:14.5px">Список забаненных</b>
           <span class="elo-pill" id="banCountBadge" style="background:rgba(239,68,68,.2);color:#fca5a5">0</span>
@@ -1639,7 +1975,19 @@ select.inp{appearance:auto}
       </div>
     </div>
 
-    <!-- TAB 3: BUILT-IN TELEGRAM CODE GENERATOR -->
+    <!-- TAB 4: GLOBAL NEWS BANNER (OWNER + STAFF WITH NEWS PERM) -->
+    <div class="dev-pane" id="dp-news">
+      <div class="card-box">
+        <b style="font-size:15px;color:#facc15">Глобальное объявление всем игрокам</b>
+        <p style="font-size:12px;color:var(--tx2)">Текст появится ярким баннером на главном экране у всех пользователей приложения (например, анонс турнира или обновления).</p>
+        <textarea id="inpNewsText" maxlength="160" placeholder="Например: Сегодня в 19:00 турнир! Залетайте в подбор катки!"></textarea>
+        <button class="btn-3d" id="btnPublishNews">Опубликовать объявление</button>
+        <button class="btn-3d sec" id="btnClearNews">Убрать объявление у всех</button>
+        <div id="newsOpStatus" class="field-ok"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TELEGRAM CODE GENERATOR (OWNER ONLY) -->
     <div class="dev-pane" id="dp-codes">
       <div class="card-box">
         <b style="font-size:15px">Генератор кодов подтверждения (Telegram)</b>
@@ -1657,6 +2005,58 @@ select.inp{appearance:auto}
     </div>
   </div>
 </section>
+
+<!-- ==================== SCREEN 9: GLOBAL LEADERBOARD (TOP-20) ==================== -->
+<section class="screen" id="scr-top">
+  <header class="topbar">
+    <button class="back-btn" id="topBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Главная</span>
+    </button>
+    <b style="font-size:16px">Топ-20 Игроков</b>
+    <button class="resume-btn" id="btnRefreshTop" style="padding:6px 10px;font-size:11.5px">Обновить</button>
+  </header>
+
+  <div class="set-seg" id="topTabs" style="grid-template-columns:1fr 1fr">
+    <button class="go" data-tt="elo">Рейтинг ELO</button>
+    <button data-tt="rush">Штурм задач</button>
+  </div>
+
+  <div class="scroll-body">
+    <div id="topList" style="display:flex;flex-direction:column;gap:8px">
+      <span style="font-size:13px;color:var(--tx2);text-align:center;padding:24px 0">Загрузка рейтинга…</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 10: GAME ARCHIVE (LAST 20 GAMES) ==================== -->
+<section class="screen" id="scr-archive">
+  <header class="topbar">
+    <button class="back-btn" id="archBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Главная</span>
+    </button>
+    <b style="font-size:16px">Архив партий</b>
+    <span class="elo-pill" id="archCountPill">0 / 20</span>
+  </header>
+  <div class="scroll-body">
+    <div id="archiveList" style="display:flex;flex-direction:column;gap:8px"></div>
+  </div>
+</section>
+
+<!-- ONLINE VOICE TAUNT PICKER MODAL -->
+<div id="tauntModal">
+  <div class="bril-card" style="border-color:var(--ac);max-height:80dvh;overflow-y:auto">
+    <div class="bril-top" style="background:linear-gradient(135deg,#81b64c,#45753c)">
+      <h2 style="font-size:18px;font-weight:900">Кинуть фразу сопернику</h2>
+      <p id="tauntCoolTxt" style="font-size:12px;opacity:.92">Выбери фразу тренера — друг услышит её в онлайне!</p>
+    </div>
+    <div class="bril-body">
+      <div class="sb-grid" id="tauntGrid" style="width:100%"></div>
+      <button class="btn-3d sec" id="btnCloseTaunt">Закрыть</button>
+    </div>
+  </div>
+</div>
 
 <!-- DEV KEY UNLOCK MODAL -->
 <div id="devLoginModal">
@@ -1826,8 +2226,9 @@ const $=i=>document.getElementById(i);
 const ADMIN_CFG={
   TG_ADMIN_USER:'pristmarin',
   SECRET_SALT:'BILLY_CHESS_CLUB_2026_V4',
-  DEV_KEY_SALT:'BILLY_DEV_MASTER_2026_V5',
-  DEV_KEY_HASH:'7d891ef9645702cb2534375ba44ee3245bb9862964cf3d90529fbc097cc5be1b',
+  DEV_KEY_SALT:'PRIST_OWNER_SALT_2026_V13',
+  DEV_KEY_HASH:'0d302526a4e4d7c16a14826f0201125c8f83c35ff87de3e50452fde664beb6a0',
+  DEV_VERSION:13,
   TG_BOT_TOKEN:'',
   TG_CHAT_ID:''
 };
@@ -1927,14 +2328,18 @@ const COACHES={
   }
 };
 
-function curCoachId(){
-  if(G&&G.mode==='coach'&&COACHES[G.coachId])return G.coachId;
+function selectedCoachId(){
   return COACHES[S.coachId]?S.coachId:'burmaldasik';
+}
+function selectedCoach(){return COACHES[selectedCoachId()]||COACHES.burmaldasik;}
+function curCoachId(){
+  if(curScreen==='game'&&playCtx==='game'&&G&&G.mode==='coach'&&COACHES[G.coachId])return G.coachId;
+  return selectedCoachId();
 }
 function curCoach(){return COACHES[curCoachId()]||COACHES.burmaldasik;}
 
 const coachBufs={},coachLoadFlag={};
-let curCoachSrc=null;
+let curCoachSrc=null,voicePlaySeq=0;
 let lastCoachLine={cid:'burmaldasik',clipKey:'first',ru:COACHES.burmaldasik.greet};
 let coachRot={burmEat:0,burmBad:0,burmLose:0,preview:0};
 let lastVoicePly=-1,lastPoherPly=-9,lastGoodCallMove=-9;
@@ -1954,12 +2359,19 @@ function preloadAllCoaches(){
   preloadCoachVoice('tamaev');
 }
 
+function stopCoachAudio(){
+  voicePlaySeq++;
+  if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
+}
 function playCoachClip(cid,clipKey,forceSound=false){
   const co=COACHES[cid];if(!co)return;
   const clip=co.clips[clipKey];if(!clip)return;
   if(!forceSound&&(!S.sound||!S.coachVoice))return;
   const c=ensureAudio();if(!c)return;
+  const mySeq=++voicePlaySeq;
+  if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
   const startNow=buf=>{
+    if(mySeq!==voicePlaySeq)return;
     try{
       if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
       const src=c.createBufferSource();
@@ -2090,8 +2502,39 @@ const PUZZLES=[
    hintEn:'Play Paul Morphy’s immortal queen sacrifice on b8!',hintRu:'Легендарная жертва Пола Морфи (1858)! Отдай ферзя на b8!',
    doneRu:'ЛЕГЕНДА !! Жертва Фb8+!! и мат ладьёй Лd8# — вечная классика!'},
   {id:12,title:'Мат Легаля (Финал)',elo:1500,tag:'Бриллиант !!',bril:true,fen:'r2qkb1r/ppp2ppp/2np4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 7',sol:['c4f7','e8e7','c3d5'],
-   hintEn:'Hit f7 with your bishop, then finish with the knight!',hintRu:'Дай шах слоном на f7, а затем заверши атаку конём на d5!',
-   doneRu:'БРИЛЛИАНТ !! Знаменитый мат Легаля тремя лёгкими фигурами!'}
+   hintRu:'Дай шах слоном на f7, а затем заверши атаку конём на d5!',doneRu:'БРИЛЛИАНТ !! Знаменитый мат Легаля тремя лёгкими фигурами!'},
+  {id:13,title:'Батарея по диагонали',elo:350,tag:'Мат в 1',bril:false,fen:'5rk1/5ppp/8/8/8/2Q5/1B3PPP/6K1 w - - 0 1',sol:['c3g7'],
+   hintRu:'Слон b2 защищает поле g7 — ставь ферзя прямо туда!',doneRu:'Мгновенный мат по большой диагонали!'},
+  {id:14,title:'Лестничный мат',elo:420,tag:'Мат в 1',bril:false,fen:'3k4/R7/8/8/8/8/1R6/6K1 w - - 0 1',sol:['b2b8'],
+   hintRu:'Одна ладья отрезала 7-ю линию — добивай второй по 8-й!',doneRu:'Чистый лестничный мат!'},
+  {id:15,title:'Мат в упор',elo:480,tag:'Мат в 1',bril:false,fen:'4k3/8/4K3/2Q5/8/8/8/8 w - - 0 1',sol:['c5e7'],
+   hintRu:'Король на e6 защищает e7 — ставь ферзя вплотную!',doneRu:'Король + ферзь = классический мат в упор!'},
+  {id:16,title:'Превращение с матом',elo:520,tag:'Мат в 1',bril:false,fen:'6k1/4Pppp/8/8/8/8/5PPP/4R1K1 w - - 0 1',sol:['e7e8q'],
+   hintRu:'Ладья e1 поддерживает пешку e7. Проводи её в ферзи!',doneRu:'Новый ферзь и сразу мат по 8-й линии!'},
+  {id:17,title:'Гвоздь на f6',elo:580,tag:'Мат в 1',bril:false,fen:'5rk1/5p1p/5PpQ/8/8/8/6PP/6K1 w - - 0 1',sol:['h6g7'],
+   hintRu:'Твоя пешка на f6 держит поле g7! Ставь ферзя туда.',doneRu:'Пешка-гвоздь на f6 решила исход партии!'},
+  {id:18,title:'Двойной удар ферзём',elo:620,tag:'Вилка',bril:false,fen:'4k3/ppp2ppp/8/8/1r6/8/PPP2PPP/3Q2K1 w - - 0 1',sol:['d1e1','e8d7','e1b4'],
+   hintRu:'Дай шах ферзём на e1, одновременно атакуя ладью b4!',doneRu:'Чёткая ферзевая вилка — ладья твоя!'},
+  {id:19,title:'Сквозной удар слоном',elo:700,tag:'Рентген',bril:false,fen:'8/7k/8/8/2B5/8/5PKP/1r6 w - - 0 1',sol:['c4d3','h7g7','d3b1'],
+   hintRu:'Король и ладья чёрных на одной диагонали! Ставь слона на d3.',doneRu:'Рентген слоном — ладья падает бесплатно!'},
+  {id:20,title:'Вскрытый шах',elo:780,tag:'Вскрытый удар',bril:false,fen:'4k3/4r3/8/8/4N3/8/4R3/6K1 w - - 0 1',sol:['e4f6','e8f7','e2e7'],
+   hintRu:'Прыгни конём на f6 с шахом — откроется ладья e2!',doneRu:'Мощный вскрытый шах выиграл ладью!'},
+  {id:21,title:'Вскрытие вертикали h',elo:900,tag:'Мат в 2',bril:false,fen:'5r1k/5ppp/7R/7Q/8/8/6PP/6K1 w - - 0 1',sol:['h6h7','h8g8','h7h8'],
+   hintRu:'Пробей пешку h7 ладьёй — король не успеет убежать!',doneRu:'Чистый мат в 2 хода по вертикали h!'},
+  {id:22,title:'Королевская вилка на ферзя',elo:960,tag:'Вилка',bril:false,fen:'4k3/5qpp/8/1N6/8/8/5PPP/6K1 w - - 0 1',sol:['b5d6','e8e7','d6f7'],
+   hintRu:'Найди поле d6, откуда конь бьёт и короля, и ферзя!',doneRu:'Королевская вилка — ферзь падает!'},
+  {id:23,title:'Прорыв по 8-й линии',elo:1050,tag:'Бриллиант !!',bril:true,fen:'3r2k1/5ppp/8/8/8/2Q5/5PPP/2R3K1 w - - 0 1',sol:['c3c8','d8c8','c1c8'],
+   hintRu:'Отдай ферзя на c8, чтобы освободить поле для ладьи!',doneRu:'БРИЛЛИАНТ !! Жертва ферзя и линейный мат!'},
+  {id:24,title:'Отвлечение на e8',elo:1150,tag:'Бриллиант !!',bril:true,fen:'2r3k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1',sol:['e2e8','c8e8','e1e8'],
+   hintRu:'Отдай ферзя на e8 — ладья вынуждена забрать!',doneRu:'БРИЛЛИАНТ !! Ладья ставит чистый мат на e8#.'},
+  {id:25,title:'Жертва ладьи на h8',elo:1280,tag:'Бриллиант !!',bril:true,fen:'5rk1/5p2/5PpR/8/8/8/3Q2P1/6K1 w - - 0 1',sol:['h6h8','g8h8','d2h6','h8g8','h6g7'],
+   hintRu:'Пожертвуй ладью на h8, чтобы затащить короля в угол!',doneRu:'БРИЛЛИАНТ !! Жертва ладьи и мат ферзём на g7#.'},
+  {id:26,title:'Наследие Филидора',elo:1450,tag:'Бриллиант !!',bril:true,fen:'5r1k/6pp/8/6N1/8/1Q6/6PP/6K1 w - - 0 1',sol:['g5f7','h8g8','f7h6','g8h8','b3g8','f8g8','h6f7'],
+   hintRu:'Начни с шаха конём на f7, затем двойной шах на h6!',doneRu:'ШЕДЕВР !! Полная 4-ходовая комбинация Филидора!'},
+  {id:27,title:'Жертва на h7 + Ладья',elo:1600,tag:'Бриллиант !!',bril:true,fen:'5bk1/5ppp/6N1/7Q/8/5R2/6PP/6K1 w - - 0 1',sol:['h5h7','g8h7','f3h3','h7g8','h3h8'],
+   hintRu:'Пожертвуй ферзя на h7 — ладья f3 поставит мат в два хода!',doneRu:'БРИЛЛИАНТ !! Жертва ферзя освободила линию h для ладьи!'},
+  {id:28,title:'Перегрузка ладьи f8',elo:1750,tag:'Бриллиант !!',bril:true,fen:'5r1k/5p1p/5PpQ/8/8/8/6PP/4R1K1 w - - 0 1',sol:['e1e8','f8e8','h6g7'],
+   hintRu:'Ладья f8 сторожит сразу и e8, и g7! Отвлеки её жертвой на e8!',doneRu:'БРИЛЛИАНТ !! Перегрузка ладьи и неотразимый мат на g7#!'}
 ];
 
 /* ===== 6 INTERACTIVE LESSONS WITH COACH BILLY ===== */
@@ -2188,14 +2631,83 @@ addEventListener('pointerdown',()=>{if(S.sound)ensureAudio()},{passive:true});
 
 /* ===== SETTINGS, PROFILE, STATS & UNIQUE NICKNAMES ===== */
 const DEF={
-  mode:'ai',level:1,side:'w',time:'10+0',
+  mode:'ai',level:1,side:'w',time:'10+0',variant:'std',
   coachId:'burmaldasik',coachElo:1000,
   coachVoice:true,coachBar:true,
   coords:true,dots:true,last:true,check:true,threat:false,eval:true,
   confirm:false,autoq:false,ru:true,sound:true,vib:true,drag:true,auto:false,face:false
 };
-const DEF_PROF={nick:'Игрок',nickNorm:'',country:'RU',email:'',passHash:'',verified:false,avaId:'k1',customAva:'',isDev:false,devBadges:['crown','dev'],devColor:'gold',devTitle:'СОЗДАТЕЛЬ'};
-const DEF_ST={played:0,wins:0,draws:0,losses:0,brilliants:0,puzzleElo:800,puzzleStreak:0,solvedPuz:[],doneLes:[]};
+const DEF_PROF={
+  nick:'Игрок',nickNorm:'',country:'RU',email:'',passHash:'',verified:false,
+  avaId:'k1',customAva:'',frame:'none',
+  isDev:false,devVer:0,customElo:0,
+  staffRole:null,
+  devBadges:['crown','dev'],devColor:'gold',devTitle:'СОЗДАТЕЛЬ'
+};
+const DEF_ST={
+  played:0,wins:0,draws:0,losses:0,elo:800,brilliants:0,
+  puzzleElo:800,puzzleStreak:0,rushBest:0,
+  solvedPuz:[],doneLes:[],beatenBots:[],achs:[],archive:[],dismissedNewsTs:0
+};
+
+const VARIANTS=[
+  {id:'std', name:'Классика',   sub:'Обычные правила'},
+  {id:'960', name:'Фишер 960',  sub:'Случайная расстановка'},
+  {id:'3chk',name:'3 шаха',     sub:'Победа за 3 шаха'},
+  {id:'koth',name:'Царь горы',  sub:'Король в центр = победа'}
+];
+const KOTH_SQS=new Set([27,28,35,36]);
+
+const AVA_FRAMES=[
+  {id:'none', name:'Обычная',      cls:'frm-none',  unlock:()=>true, need:'Базовая'},
+  {id:'gold', name:'Золотая',      cls:'frm-gold',  unlock:()=>ST.beatenBots.length>=1||ST.wins>=1, need:'1 победа'},
+  {id:'bril', name:'Алмазная',     cls:'frm-bril',  unlock:()=>ST.brilliants>=3, need:'3 бриллианта !!'},
+  {id:'fire', name:'Огненная',     cls:'frm-fire',  unlock:()=>ST.wins>=5||ST.rushBest>=5, need:'5 побед / Штурм 5+'},
+  {id:'neon', name:'Неоновая',     cls:'frm-neon',  unlock:()=>ST.solvedPuz.length>=10||ST.doneLes.length>=6, need:'10 задач / 6 уроков'},
+  {id:'royal',name:'Император',    cls:'frm-royal', unlock:()=>ST.beatenBots.includes(3), need:'Обыграть Билли'}
+];
+
+const ACHIEVEMENTS=[
+  {id:'first_win',  title:'Первая победа',      desc:'Выиграй первую партию',            check:()=>ST.wins>=1},
+  {id:'bril_1',     title:'Мастер жертвы !!',   desc:'Сделай бриллиантовый ход',         check:()=>ST.brilliants>=1},
+  {id:'bril_5',     title:'Гений тактики !!',   desc:'Сделай 5 бриллиантовых ходов',     check:()=>ST.brilliants>=5},
+  {id:'beat_billy', title:'Босс повержен 👑',   desc:'Обыграй Билли (2100) честно',      check:()=>ST.beatenBots.includes(3)},
+  {id:'all_bots',   title:'Король ботов',       desc:'Победи всех 4 ботов честно',       check:()=>ST.beatenBots.length>=4},
+  {id:'rush_5',     title:'Молния тактики',     desc:'Набери 5+ очков в Штурме задач',   check:()=>ST.rushBest>=5},
+  {id:'lessons_all',title:'Выпускник зала',     desc:'Пройди все 6 уроков',              check:()=>ST.doneLes.length>=6},
+  {id:'fast_win',   title:'Блицкриг',           desc:'Победи за 10 ходов или быстрее',   check:()=>ST.achs.includes('fast_win')}
+];
+
+function isStaffOnly(){return !P.isDev&&!!(P.staffRole&&P.staffRole.active);}
+function hasAdminPanelAccess(){return !!(P.isDev||isStaffOnly());}
+function hasPerm(k){return !!(P.isDev||(isStaffOnly()&&P.staffRole.perms&&P.staffRole.perms[k]));}
+function hasStyleAccess(){return hasPerm('badges');}
+function getDisplayElo(prof=P,st=ST){
+  if(prof&&prof.isDev&&Number(prof.customElo)>=100)return Math.round(Number(prof.customElo));
+  return Math.round((st&&st.elo)||(prof&&prof.elo)||800);
+}
+function leagueForElo(elo){
+  if(elo>=2100)return{name:'Легенда',col:'#facc15'};
+  if(elo>=1700)return{name:'Гроссмейстер',col:'#f97316'};
+  if(elo>=1300)return{name:'Мастер',col:'#26c2a3'};
+  if(elo>=900) return{name:'Боец',col:'#81b64c'};
+  return{name:'Новичок',col:'#bab7b2'};
+}
+function frameClass(id){
+  const f=AVA_FRAMES.find(x=>x.id===id);
+  return f?f.cls:'frm-none';
+}
+function isFrameUnlocked(f){
+  return hasPerm('frames')||f.unlock();
+}
+function checkAchievements(fastWin=false){
+  let newly=[];
+  if(fastWin&&!ST.achs.includes('fast_win')){ST.achs.push('fast_win');newly.push('Блицкриг');}
+  for(const a of ACHIEVEMENTS){
+    if(!ST.achs.includes(a.id)&&a.check()){ST.achs.push(a.id);newly.push(a.title);}
+  }
+  if(newly.length){save();toast('🏆 Ачивка: '+newly[0]);}
+}
 const TIMES={'0':'Без часов','1+0':'1 мин','3+2':'3+2','5+0':'5 мин','10+0':'10 мин','15+10':'15+10','30+0':'30 мин'};
 const SET_GROUPS=[
   {title:'Тренер и Звук',items:[
@@ -2228,7 +2740,9 @@ let takenNicks={}; // local cache of normalized nicks -> ownerId
 let banList={}; // normNick -> {nick, reason, at, by}
 let onlinePlayers={}; // normNick -> {nick, country, verified, games, wins, brilliants, tabSwitches, lastSeen}
 let myBanInfo=null; // {reason, at, by} if current player is banned
-let myTabSwitches=0,oppPeerProf=null,devTab='style',profTapCnt=0,profTapTm=0;
+let myTabSwitches=0,myTopLineStreak=0,myAcFlags=0,oppPeerProf=null,devTab='style',topTab='elo',profTapCnt=0,profTapTm=0;
+let staffRoles={},globalNews=null,premove=null,arrowMode=false,arrowDragFrom=null,arrows=[],lastTauntSent=0;
+let rushState=null; // {active, score, lives, leftSec, idx, queue, timerInt}
 let deviceId='';
 let conn=null,host=false,rev=null,tab=0,sel=null,view=null,hint=null,pend=null,busy=false,tick=0,drag=null;
 let curScreen='home',setupTab='ai',lastRoomCode='';
@@ -2354,14 +2868,172 @@ async function publishPlayerPresence(){
   if(!norm||norm==='игрок'||norm==='igrok')return;
   try{
     const cl=await connectAdminMqtt();if(!cl)return;
+    const styled=hasStyleAccess();
     const payload=JSON.stringify({
-      nick:P.nick,norm,country:P.country,verified:!!P.verified,isDev:!!P.isDev,
+      nick:P.nick,norm,country:P.country,
+      avaId:P.avaId||'k1',frame:P.frame||'none',
+      verified:!!P.verified,isDev:!!P.isDev,
+      staffTitle:isStaffOnly()?(P.staffRole.title||'АДМИН'):'',
+      devBadges:styled?(P.devBadges||[]):[],
+      devColor:styled?(P.devColor||'white'):'white',
+      devTitle:P.isDev?(P.devTitle||'СОЗДАТЕЛЬ'):(isStaffOnly()?(P.staffRole.title||'АДМИН'):''),
+      elo:getDisplayElo(P,ST),rushBest:ST.rushBest||0,
       games:ST.played,wins:ST.wins,brilliants:ST.brilliants,
-      tabSwitches:myTabSwitches,lastSeen:Date.now()
+      tabSwitches:myTabSwitches,acFlags:myAcFlags,lastSeen:Date.now()
     });
     cl.publish('shahkk_players_v5/'+norm,payload,{retain:true,qos:0});
     setTimeout(()=>cl.end(true),700);
   }catch(e){}
+}
+
+/* ===== STAFF ROLES & GLOBAL NEWS SYNC (MQTT) ===== */
+async function syncMyRoleAndNews(){
+  const norm=P.nickNorm||normalizeNick(P.nick);
+  try{
+    const cl=await connectAdminMqtt();if(!cl)return;
+    const roleTopic=norm?('shahkk_roles_v13/'+norm):'';
+    const newsTopic='shahkk_news_v13/banner';
+    await new Promise(res=>{
+      cl.on('message',(t,p)=>{
+        const s=String(p||'').trim();
+        if(roleTopic&&t===roleTopic){
+          if(!s){P.staffRole=null;}
+          else{
+            try{
+              const r=JSON.parse(s);
+              P.staffRole=(r&&r.active)?r:null;
+            }catch(e){}
+          }
+        }else if(t===newsTopic){
+          if(!s){globalNews=null;}
+          else{try{const n=JSON.parse(s);globalNews=(n&&n.text)?n:null;}catch(e){}}
+        }
+      });
+      if(roleTopic)cl.subscribe(roleTopic);
+      cl.subscribe(newsTopic);
+      setTimeout(()=>{cl.end(true);res();},1500);
+    });
+    save();
+    renderHome();
+    if(curScreen==='profile')renderProfile();
+  }catch(e){}
+}
+
+async function ownerGrantRole(rawNick,title,perms){
+  if(!P.isDev)return;
+  const norm=normalizeNick(rawNick);
+  if(!norm||norm.length<2){toast('Введите корректный ник друга');return;}
+  if(norm===P.nickNorm){toast('Ты уже Создатель (полные права)!');return;}
+  const rec={
+    active:true,nick:rawNick.trim(),norm,
+    title:(title||'АДМИН').trim().slice(0,14).toUpperCase(),
+    perms:{badges:!!perms.badges,frames:!!perms.frames,taunts:!!perms.taunts,news:!!perms.news,radar:!!perms.radar},
+    grantedBy:P.nick||'Создатель',at:Date.now()
+  };
+  staffRoles[norm]=rec;save();renderTeamList();
+  $('roleOpStatus').textContent=`Выдаю должность «${rec.title}» игроку ${rec.nick}…`;
+  try{
+    const cl=await connectAdminMqtt();
+    if(cl){
+      await new Promise(res=>{cl.publish('shahkk_roles_v13/'+norm,JSON.stringify(rec),{retain:true,qos:1},()=>res());setTimeout(res,900);});
+      cl.end(true);
+      $('roleOpStatus').textContent=`✓ Должность «${rec.title}» выдана игроку ${rec.nick} (@${norm})!`;
+      toast(`Должность выдана: ${rec.nick}`);
+    }else $('roleOpStatus').textContent='Нет сети для отправки должности';
+  }catch(e){$('roleOpStatus').textContent='Ошибка сети'}
+}
+
+async function ownerRevokeRole(norm){
+  if(!P.isDev)return;
+  const old=staffRoles[norm];
+  delete staffRoles[norm];save();renderTeamList();
+  $('roleOpStatus').textContent=`Снимаю должность с @${norm}…`;
+  try{
+    const cl=await connectAdminMqtt();
+    if(cl){
+      await new Promise(res=>{cl.publish('shahkk_roles_v13/'+norm,JSON.stringify({active:false,norm,at:Date.now()}),{retain:true,qos:1},()=>res());setTimeout(res,900);});
+      cl.end(true);
+      $('roleOpStatus').textContent=`✓ Должность снята с ${old?old.nick:'@'+norm}`;
+      toast('Должность снята');
+    }
+  }catch(e){}
+}
+
+async function refreshTeamRadar(){
+  if(!P.isDev)return;
+  $('devTeamList').innerHTML='<span style="font-size:12px;color:#facc15">Загружаю список разработчиков и админов…</span>';
+  try{
+    const cl=await connectAdminMqtt();
+    if(!cl){$('devTeamList').innerHTML='<span style="font-size:12px;color:#f87171">Нет сети</span>';return;}
+    const freshRoles={};
+    await new Promise(res=>{
+      cl.on('message',(t,p)=>{
+        const s=String(p||'').trim();
+        if(t.startsWith('shahkk_roles_v13/')){
+          const key=t.slice('shahkk_roles_v13/'.length);
+          if(s){try{const r=JSON.parse(s);if(r&&r.active)freshRoles[key]=r;}catch(e){}}
+        }else if(t.startsWith('shahkk_players_v5/')&&s){
+          try{const o=JSON.parse(s);if(o&&o.norm)onlinePlayers[o.norm]=o;}catch(e){}
+        }
+      });
+      cl.subscribe('shahkk_roles_v13/+');
+      cl.subscribe('shahkk_players_v5/+');
+      setTimeout(()=>{cl.end(true);res();},1700);
+    });
+    staffRoles=freshRoles;save();
+    renderTeamList();
+    toast('Список команды обновлён');
+  }catch(e){$('devTeamList').innerHTML='<span style="font-size:12px;color:#f87171">Ошибка загрузки</span>';}
+}
+
+async function publishGlobalNews(text){
+  if(!hasPerm('news'))return;
+  const clean=String(text||'').trim().slice(0,160);
+  $('newsOpStatus').textContent=clean?'Публикую объявление…':'Удаляю объявление…';
+  try{
+    const cl=await connectAdminMqtt();
+    if(!cl){$('newsOpStatus').textContent='Нет подключения к сети';return;}
+    const payload=clean?JSON.stringify({text:clean,by:P.nick||'Создатель',role:P.isDev?(P.devTitle||'СОЗДАТЕЛЬ'):(P.staffRole?.title||'АДМИН'),ts:Date.now()}):'';
+    await new Promise(res=>{cl.publish('shahkk_news_v13/banner',payload,{retain:true,qos:1},()=>res());setTimeout(res,900);});
+    cl.end(true);
+    globalNews=clean?JSON.parse(payload):null;
+    if(globalNews)ST.dismissedNewsTs=0;
+    save();renderHome();
+    $('newsOpStatus').textContent=clean?'✓ Объявление опубликовано для всех игроков!':'✓ Объявление удалено';
+    toast(clean?'Новость опубликована!':'Новость убрана');
+  }catch(e){$('newsOpStatus').textContent='Ошибка сети'}
+}
+
+async function loadLeaderboard(){
+  $('topList').innerHTML='<span style="font-size:13px;color:#facc15;text-align:center;padding:24px 0">Загружаю Топ-20 из сети…</span>';
+  try{
+    const cl=await connectAdminMqtt();
+    if(cl){
+      await new Promise(res=>{
+        cl.on('message',(t,p)=>{
+          const s=String(p||'').trim();
+          if(t.startsWith('shahkk_players_v5/')&&s){
+            try{const o=JSON.parse(s);if(o&&o.norm)onlinePlayers[o.norm]=o;}catch(e){}
+          }
+        });
+        cl.subscribe('shahkk_players_v5/+');
+        setTimeout(()=>{cl.end(true);res();},1600);
+      });
+    }
+  }catch(e){}
+  // Always ensure current player is up-to-date in local map
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  if(myNorm){
+    const styled=hasStyleAccess();
+    onlinePlayers[myNorm]={
+      nick:P.nick,norm:myNorm,country:P.country,avaId:P.avaId||'k1',frame:P.frame||'none',
+      verified:!!P.verified,isDev:!!P.isDev,
+      devBadges:styled?(P.devBadges||[]):[],devColor:styled?(P.devColor||'white'):'white',
+      devTitle:P.isDev?(P.devTitle||'СОЗДАТЕЛЬ'):(isStaffOnly()?(P.staffRole.title||'АДМИН'):''),
+      elo:getDisplayElo(P,ST),rushBest:ST.rushBest||0,games:ST.played,wins:ST.wins,lastSeen:Date.now()
+    };
+  }
+  renderLeaderboard();
 }
 
 // Check if current player is banned (ALWAYS verifies online FIRST so unban works immediately!)
@@ -2459,7 +3131,7 @@ async function adminUnbanPlayer(norm){
 }
 
 async function refreshAdminRadar(){
-  if(!P.isDev)return;
+  if(!hasPerm('radar'))return;
   $('devPlayersList').innerHTML='<span style="font-size:12px;color:#facc15">Сканирую сеть игроков и бан-лист…</span>';
   try{
     const cl=await connectAdminMqtt();
@@ -2820,6 +3492,7 @@ function toast(msg){
 }
 function showScreen(name){
   if(name!=='auth'&&!P.verified&&!P.isDev){name='auth';}
+  if(curScreen!==name)stopCoachAudio();
   curScreen=name;
   document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id==='scr-'+name));
   if(name==='auth')renderAuth();
@@ -2829,12 +3502,15 @@ function showScreen(name){
   if(name==='learn')renderLearnList();
   if(name==='profile')renderProfile();
   if(name==='dev')renderDevPanel();
+  if(name==='top')loadLeaderboard();
+  if(name==='archive')renderArchive();
   if(name==='settings')renderMenu();
   if(name==='game'){render(null,true);if(playCtx==='game'&&G)ai();}
 }
 window.onAndroidBack=function(){
   if($('banModal').style.display==='flex')return 1;
   if($('actModal').style.display==='flex'){closeActModal(true);return 1;}
+  if($('tauntModal').style.display==='flex'){$('tauntModal').style.display='';return 1;}
   if($('devLoginModal').style.display==='flex'){$('devLoginModal').style.display='';return 1;}
   if($('brilModal').style.display==='flex'){$('brilModal').style.display='';return 1;}
   if($('promo').style.display==='flex'){$('promo').style.display='';return 1;}
@@ -2878,7 +3554,26 @@ $('brilModal').onclick=e=>{if(e.target===$('brilModal'))$('brilModal').style.dis
 /* ===== GAME / PUZZLE / LESSON CONTROLLER ===== */
 const cur=()=>G.hist[G.hist.length-1];
 const name=i=>'abcdefgh'[i&7]+(8-(i>>3));
-const startPos=()=>({b:[...'rnbqkbnr','pppppppp',...Array(32).fill(''),...'PPPPPPPP',...'RNBQKBNR'].flatMap(x=>x.length>1?[...x]:x),c:'KQkq',t:'w',e:-1,h:0,n:1});
+function makeChess960Rank(){
+  const r=Array(8).fill('');
+  const ev=[0,2,4,6],od=[1,3,5,7];
+  r[ev[Math.random()*4|0]]='b';
+  r[od[Math.random()*4|0]]='b';
+  const empty=()=>r.map((v,i)=>v===''?i:-1).filter(i=>i>=0);
+  let e=empty();r[e[Math.random()*e.length|0]]='q';
+  e=empty();r[e[Math.random()*e.length|0]]='n';
+  e=empty();r[e[Math.random()*e.length|0]]='n';
+  e=empty();r[e[0]]='r';r[e[1]]='k';r[e[2]]='r';
+  return r;
+}
+function startPos(variant='std'){
+  if(variant==='960'){
+    const br=makeChess960Rank(),wr=br.map(x=>x.toUpperCase());
+    const std=br.join('')==='rnbqkbnr';
+    return{b:[...br,...Array(8).fill('p'),...Array(32).fill(''),...Array(8).fill('P'),...wr],c:std?'KQkq':'',t:'w',e:-1,h:0,n:1};
+  }
+  return{b:[...'rnbqkbnr','pppppppp',...Array(32).fill(''),...'PPPPPPPP',...'RNBQKBNR'].flatMap(x=>x.length>1?[...x]:x),c:'KQkq',t:'w',e:-1,h:0,n:1};
+}
 
 function newGame(s,openScreen=true){
   if(conn&&!host){
@@ -2888,15 +3583,22 @@ function newGame(s,openScreen=true){
   }
   playCtx='game';activeTrain=null;brilSq=-1;drawOfferPending=false;
   const[m,inc]=String(S.time).split('+');
+  if(rushState&&rushState.active)stopPuzzleRush(false);
   lastGoodCallMove=-9;lastVoicePly=-1;lastPoherPly=-9;
+  premove=null;arrows=[];arrowMode=false;myTopLineStreak=0;
+  const vMode=S.variant||'std';
+  const initSt=s||startPos(vMode);
   G={
     id:Math.random().toString(36).slice(2),
     mode:conn?'net':S.mode,
+    variant:vMode,
+    checks:[0,0],
+    cleanWin:true,
     level:+S.level,
     coachId:COACHES[S.coachId]?S.coachId:'burmaldasik',
     coachElo:+S.coachElo||1000,
     me:S.side=='r'?'wb'[Math.random()*2|0]:S.side,
-    hist:[s||startPos()],san:[],moves:[],
+    hist:[initSt],san:[],moves:[],
     t:[m*6e4,m*6e4],inc:(inc||0)*1e3,timed:+m>0,over:'',counted:false
   };
   tick++;busy=false;rev=null;nav(false);$('end').style.display='';
@@ -2944,6 +3646,15 @@ function san(s,m){
 }
 function result(){
   const s=cur();
+  if(G&&G.variant==='koth'){
+    const wk=s.b.indexOf('K'),bk=s.b.indexOf('k');
+    if(KOTH_SQS.has(wk))return'Царь горы! Победили белые';
+    if(KOTH_SQS.has(bk))return'Царь горы! Победили чёрные';
+  }
+  if(G&&G.variant==='3chk'&&G.checks){
+    if(G.checks[0]>=3)return'3 шаха! Победили белые';
+    if(G.checks[1]>=3)return'3 шаха! Победили чёрные';
+  }
   if(!legal(s).length)return inCheck(s)?'Мат! Победили '+(s.t=='w'?'чёрные':'белые'):'Пат. Ничья';
   const key=x=>x.b.join()+x.t+x.c+x.e;
   if(s.h>=100)return'Ничья: правило 50 ходов';
@@ -2952,12 +3663,53 @@ function result(){
   if(!rest.length||rest.length==1&&'nb'.includes(rest[0].toLowerCase()))return'Ничья: недостаточно фигур';
   return'';
 }
+function fenFromState(s){
+  const rows=[];
+  for(let r=0;r<8;r++)rows.push(s.b.slice(r*8,r*8+8).map(p=>p||'1').join('').replace(/1+/g,x=>x.length));
+  return `${rows.join('/')} ${s.t} ${s.c||'-'} ${s.e<0?'-':name(s.e)} ${s.h||0} ${s.n||1}`;
+}
 function recordStats(){
   if(!G||!G.over||G.counted||playCtx!=='game')return;
   G.counted=true;ST.played++;
   const w=winner();
-  if(!w)ST.draws++;else if(G.mode=='two'||w==G.me)ST.wins++;else ST.losses++;
+  const won=(G.mode==='two')||(w&&w===G.me);
+  const lost=(G.mode!=='two')&&(w&&w!==G.me);
+  if(!w)ST.draws++;else if(won)ST.wins++;else ST.losses++;
+
+  // Online / Bot ELO progression
+  if(G.mode==='net'||G.mode==='ai'||G.mode==='coach'){
+    const oppElo=G.mode==='net'?(oppPeerProf?.elo||1000):G.mode==='coach'?(G.coachElo||1000):((BOTS[G.level]||BOTS[1]).elo);
+    const myElo=ST.elo||800;
+    const exp=1/(1+Math.pow(10,(oppElo-myElo)/400));
+    const sc=!w?0.5:won?1:0;
+    const kFactor=G.mode==='net'?32:14;
+    ST.elo=Math.max(200,Math.round(myElo+kFactor*(sc-exp)));
+  }
+
+  // Bot clean-victory crown (no undo, no hint!)
+  if(G.mode==='ai'&&won&&G.cleanWin!==false){
+    if(!ST.beatenBots.includes(G.level))ST.beatenBots.push(G.level);
+  }
+
+  // Save to Game Archive (last 20 games)
+  if(G.moves&&G.moves.length>=2){
+    const bot=BOTS[G.level]||BOTS[1];
+    const gCo=COACHES[G.coachId||'burmaldasik']||COACHES.burmaldasik;
+    const oppLabel=G.mode==='net'?(oppPeerProf?.nick||'Соперник онлайн'):G.mode==='coach'?(`Тренер ${gCo.name} (${G.coachElo||1000})`):G.mode==='two'?'Вдвоём':`${bot.name} (${bot.elo})`;
+    const vObj=VARIANTS.find(x=>x.id===(G.variant||'std'))||VARIANTS[0];
+    const rec={
+      id:G.id,ts:Date.now(),opp:oppLabel,variant:vObj.name,
+      res:!w?'d':won?'w':'l',over:G.over,plies:G.moves.length,
+      me:G.me,startFen:fenFromState(G.hist[0]),
+      san:G.san.slice(),moves:G.moves.map(m=>({f:m.f,to:m.to,p:m.p,x:m.x}))
+    };
+    ST.archive=[rec,...(ST.archive||[]).filter(x=>x.id!==G.id)].slice(0,20);
+  }
+
+  const fastWin=won&&G.mode!=='two'&&Math.ceil(G.moves.length/2)<=10;
   save();
+  checkAchievements(fastWin);
+  publishPlayerPresence();
 }
 
 function handleTrainMove(m,fromDrag){
@@ -2966,10 +3718,17 @@ function handleTrainMove(m,fromDrag){
   const gotUci=name(m.f)+name(m.to)+(m.p||'');
   if(gotUci!==expUci){
     tr.failed=true;
-    if(tr.type==='puzzle'){ST.puzzleStreak=0;ST.puzzleElo=Math.max(400,ST.puzzleElo-8);save();}
     if(S.vib&&navigator.vibrate)navigator.vibrate([40,30,40]);
     sel=null;render();
     speakCoachEvent('puzzle_err');
+    if(rushState&&rushState.active){
+      rushState.lives--;
+      updateRushHud();
+      if(rushState.lives<=0){finishPuzzleRush('Закончились жизни ♥♥♥');return;}
+      toast(`Ошибка! Осталось жизней: ${rushState.lives}`);
+      return;
+    }
+    if(tr.type==='puzzle'){ST.puzzleStreak=0;ST.puzzleElo=Math.max(400,ST.puzzleElo-8);save();}
     toast('Не тот ход — попробуй ещё раз!');
     return;
   }
@@ -2988,15 +3747,29 @@ function handleTrainMove(m,fromDrag){
 
   if(tr.step>=tr.item.sol.length){
     tr.finished=true;
+    if(rushState&&rushState.active){
+      rushState.score++;
+      if(!ST.solvedPuz.includes(tr.item.id))ST.solvedPuz.push(tr.item.id);
+      if(rushState.score>(ST.rushBest||0))ST.rushBest=rushState.score;
+      save();updateRushHud();checkAchievements();
+      toast(`🔥 Решено! Счёт: ${rushState.score}`);
+      setTimeout(()=>{
+        if(!rushState||!rushState.active)return;
+        rushState.idx++;
+        if(rushState.idx>=rushState.queue.length){finishPuzzleRush('Все 28 задач пройдены!!');}
+        else loadRushPuzzle();
+      },480);
+      return;
+    }
     if(tr.type==='puzzle'){
       if(!ST.solvedPuz.includes(tr.item.id))ST.solvedPuz.push(tr.item.id);
       if(!tr.failed){ST.puzzleStreak++;ST.puzzleElo+=15;}
-      save();
+      save();checkAchievements();
       if(!isBrilStep)speakCoachEvent('puzzle_ok',tr.item.doneRu);
       toast('Задача решена! +15 ELO');
     }else{
       if(!ST.doneLes.includes(tr.item.id))ST.doneLes.push(tr.item.id);
-      save();
+      save();checkAchievements();
       if(!isBrilStep)speakCoachEvent('lesson_done',tr.item.doneRu);
       toast('Урок пройден!');
     }
@@ -3023,7 +3796,7 @@ function handleTrainMove(m,fromDrag){
         if(tr.item.ruSteps[idxStep])speakCoachEvent('welcome',tr.item.ruSteps[idxStep]);
       }
     }
-  },420);
+  },650);
 }
 
 function move(m,fromDrag=false){
@@ -3036,9 +3809,14 @@ function move(m,fromDrag=false){
 
   G.san.push(mvSan);G.hist.push(apply(sBefore,m));G.moves.push(m);
   if(G.timed)G.t[sBefore.t=='w'?0:1]+=G.inc;
-  sel=hint=pend=null;G.over=result();
-  if(G.over)recordStats();
   const chkNow=inCheck(cur());
+  if(G.variant==='3chk'&&chkNow){
+    if(!G.checks)G.checks=[0,0];
+    G.checks[sBefore.t==='w'?0:1]++;
+  }
+  sel=hint=pend=null;arrows=[];drawArrows();
+  G.over=result();
+  if(G.over){premove=null;recordStats();}
   snd(chkNow?'check':m.p?'promo':cap?'cap':m.x=='c'?'castle':'move');
   if(S.vib&&navigator.vibrate)navigator.vibrate(G.over?[50,40,90]:cap?28:12);
 
@@ -3119,9 +3897,28 @@ function move(m,fromDrag=false){
     }
   }
 
+  // Anti-Cheat 2.0: track suspicious consecutive exact top-engine moves in online matches
+  if(G.mode==='net'&&isHumanMove&&!G.over&&G.moves.length>=6){
+    askWorker('live',{s:sBefore,m}).then(d=>{
+      if(!d||!d.res)return;
+      if(d.res.drop<=0.35){
+        if(++myTopLineStreak>=5){myAcFlags++;myTopLineStreak=0;publishPlayerPresence();}
+      }else myTopLineStreak=0;
+    });
+  }
+
   ai();
   if(G.over)showEnd();
   if(conn&&sBefore.t==G.me)conn.send({a:'move',id:G.id,i:G.moves.length-1,m,t:G.t});
+
+  // Execute queued Premove immediately when it becomes our turn!
+  if(!G.over&&!isHumanMove&&premove&&cur().t===G.me){
+    const pm=premove;premove=null;
+    const found=legal(cur()).find(x=>x.f===pm.f&&x.to===pm.to&&(!x.p||x.p==='q'));
+    if(found){
+      setTimeout(()=>{if(G&&!G.over&&playCtx==='game'&&cur().t===G.me)move(found,false);},110);
+    }else render();
+  }
 }
 
 async function ai(){
@@ -3137,11 +3934,12 @@ async function ai(){
   }
   const m=d?d.m:legal(cur())[0];
   if(id!=tick||!m){if(id==tick)busy=false;return}
-  const wait=Math.max(0,220-(performance.now()-t0));
+  const targetThink=650+Math.random()*450;
+  const wait=Math.max(0,targetThink-(performance.now()-t0));
   setTimeout(()=>{if(id!=tick)return;busy=false;view=null;move(m,false)},wait);
 }
 
-function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,deviceId}))}catch(e){}}
+function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,deviceId}))}catch(e){}}
 function savedNormalG(){try{const raw=JSON.parse(localStorage.getItem('chess_cc_v4')||'{}');return raw.G||null}catch(e){return null}}
 function syncSoundIcon(){$('imgMute').src=S.sound?'icons/sound.png':'icons/mute.png'}
 
@@ -3161,17 +3959,31 @@ function renderAuth(){
 function renderHome(){
   syncSoundIcon();
   const co=countryByCode(P.country);
-  $('homeAvaImg').src=getAvatarSrc(P);
+  const styled=hasStyleAccess();
+  const ha=$('homeAvaImg');
+  ha.src=getAvatarSrc(P);
+  ha.className='home-ava-mini '+frameClass(P.frame);
   $('homeFlag').textContent=co.flag;
-  $('homeBadges').innerHTML=P.isDev?renderBadgesHTML(P.devBadges):'';
+  $('homeBadges').innerHTML=styled?renderBadgesHTML(P.devBadges):'';
   const hn=$('homeNick');
   hn.textContent=P.nick||'Игрок';
-  hn.className='pn '+(P.isDev?nickColorCls(P.devColor):'');
+  hn.className='pn '+(styled?nickColorCls(P.devColor):'');
   $('homeVer').style.display=(P.verified||P.isDev)?'inline-grid':'none';
   $('homeProfile').classList.toggle('is-dev',!!P.isDev);
+  $('homeProfile').classList.toggle('is-staff',isStaffOnly());
   $('homeDevBtn').classList.toggle('show',!!P.isDev);
+  $('homeStaffBtn').classList.toggle('show',isStaffOnly());
+  if(isStaffOnly())$('homeStaffBtnLbl').textContent=`Панель (${P.staffRole.title||'АДМИН'})`;
 
-  const acCoach=curCoach();
+  // Global News Banner
+  const nb=$('homeNewsBanner');
+  if(globalNews&&globalNews.text&&(globalNews.ts||0)>(ST.dismissedNewsTs||0)){
+    $('homeNewsHead').textContent=`${globalNews.role||'СОЗДАТЕЛЬ'} • ${globalNews.by||'Объявление'}`;
+    $('homeNewsBody').textContent=globalNews.text;
+    nb.classList.add('show');
+  }else nb.classList.remove('show');
+
+  const acCoach=selectedCoach();
   $('homeCoachImg').src=acCoach.card;
   $('homeCoachImg').style.imageRendering='pixelated';
   $('homeCoachName').textContent='Тренер '+acCoach.name;
@@ -3179,12 +3991,16 @@ function renderHome(){
   if(!$('homeBillySub').dataset.touched)$('homeBillySub').textContent=acCoach.greet;
   document.querySelectorAll('#homeCoachSwitch .coach-sw-btn').forEach(b=>b.classList.toggle('on',b.dataset.cid===acCoach.id));
 
+  const dElo=getDisplayElo(P,ST),lg=leagueForElo(dElo);
+  $('stElo').textContent=dElo;
+  $('stLeague').textContent=lg.name;
+  $('stLeague').style.color=lg.col;
   $('stGames').textContent=ST.played;
   $('stWins').textContent=ST.wins;
   $('stBril').textContent=ST.brilliants;
-  $('stPuz').textContent=ST.puzzleElo;
   $('homePuzProg').textContent=`${ST.solvedPuz.length} / ${PUZZLES.length}`;
   $('homeLesProg').textContent=`${ST.doneLes.length} / ${LESSONS.length}`;
+  $('homeArchCnt').textContent=`${(ST.archive||[]).length} игр`;
 
   const rc=$('resumeCard');
   const lastG=playCtx==='game'?G:savedNormalG();
@@ -3202,6 +4018,7 @@ function renderHome(){
 function renderPuzzlesList(){
   $('puzEloBadge').textContent=`${ST.puzzleElo} ELO`;
   $('puzStreak').textContent=ST.puzzleStreak;
+  if($('rushBestBadge'))$('rushBestBadge').textContent=ST.rushBest||0;
   $('puzList').innerHTML=PUZZLES.map((p,i)=>{
     const done=ST.solvedPuz.includes(p.id);
     return `<button class="list-card ${done?'done':''}" data-puz="${i}">
@@ -3230,18 +4047,28 @@ function renderProfile(){
     selC.innerHTML=COUNTRIES.map(c=>`<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
   }
   const co=countryByCode(P.country);
+  const styled=hasStyleAccess();
   $('profAvaImg').src=getAvatarSrc(P);
+  $('profAvaFrame').className='prof-ava-big '+frameClass(P.frame);
   $('profFlagBig').textContent=co.flag;
   renderAvatarPicker();
-  $('profBadgesBig').innerHTML=P.isDev?renderBadgesHTML(P.devBadges):'';
+  renderFramePicker();
+  renderAchievements();
+  $('profBadgesBig').innerHTML=styled?renderBadgesHTML(P.devBadges):'';
   const pnb=$('profNameBig');
   pnb.textContent=P.nick||'Игрок';
-  pnb.className=P.isDev?nickColorCls(P.devColor):'';
+  pnb.className=styled?nickColorCls(P.devColor):'';
   const pdt=$('profDevTag');
-  pdt.style.display=P.isDev?'inline-flex':'none';
-  pdt.textContent=P.devTitle||'СОЗДАТЕЛЬ';
+  if(P.isDev){
+    pdt.style.display='inline-flex';pdt.className='dev-title-tag';pdt.textContent=P.devTitle||'СОЗДАТЕЛЬ';
+  }else if(isStaffOnly()){
+    pdt.style.display='inline-flex';pdt.className='staff-title-tag';pdt.textContent=P.staffRole.title||'АДМИН';
+  }else pdt.style.display='none';
   $('profDevBtn').classList.toggle('show',!!P.isDev);
-  $('profEmailBig').textContent=P.isDev?'Статус: Аккаунт Создателя (DEV) • Иммунитет и модерация':(P.email?`Почта: ${P.email}`:'Аккаунт не привязан — введите код из Telegram');
+  $('profStaffBtn').classList.toggle('show',isStaffOnly());
+  if(isStaffOnly())$('profStaffBtnLbl').textContent=`Открыть панель (${P.staffRole.title||'АДМИН'})`;
+  const dElo=getDisplayElo(P,ST),lg=leagueForElo(dElo);
+  $('profEmailBig').textContent=P.isDev?`Создатель • ${dElo} ELO (${lg.name}) • Полный доступ`:isStaffOnly()?`Должность: ${P.staffRole.title} • ${dElo} ELO (${lg.name})`:`${dElo} ELO • Лига: ${lg.name}`+(P.email?` • ${P.email}`:'');
   const vb=$('profVerBadge');
   vb.className=(P.verified||P.isDev)?'badge-ver':'badge-unver';
   vb.textContent=(P.verified||P.isDev)?'✓ Подтверждён':'Не подтверждён';
@@ -3283,16 +4110,154 @@ function renderAvatarPicker(){
   grid.innerHTML=presets+customTile;
 }
 
+function renderFramePicker(){
+  const g=$('framePickerGrid');if(!g)return;
+  const src=getAvatarSrc(P);
+  g.innerHTML=AVA_FRAMES.map(f=>{
+    const ok=isFrameUnlocked(f),on=(P.frame||'none')===f.id;
+    return `<button class="frm-opt ${on?'on':''} ${ok?'':'locked'}" data-frm="${f.id}">
+      <div class="frm-preview ${f.cls}"><img src="${src}" alt=""></div>
+      <span>${ok?f.name:'🔒 '+f.need}</span>
+    </button>`;
+  }).join('');
+}
+
+function renderAchievements(){
+  const g=$('achGrid');if(!g)return;
+  let unlocked=0;
+  g.innerHTML=ACHIEVEMENTS.map(a=>{
+    const done=ST.achs.includes(a.id)||a.check();
+    if(done)unlocked++;
+    return `<div class="ach-card ${done?'done':''}">
+      <b>${done?'🏆 ':'🔒 '}${a.title}</b>
+      <span>${a.desc}</span>
+    </div>`;
+  }).join('');
+  $('achProgBadge').textContent=`${unlocked} / ${ACHIEVEMENTS.length}`;
+}
+
+function renderLeaderboard(){
+  document.querySelectorAll('#topTabs button').forEach(b=>b.classList.toggle('go',b.dataset.tt===topTab));
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  const arr=Object.values(onlinePlayers).filter(u=>u&&u.nick);
+  arr.sort((a,b)=>topTab==='rush'?((b.rushBest||0)-(a.rushBest||0)):((b.elo||800)-(a.elo||800)));
+  const top20=arr.slice(0,20);
+  if(!top20.length){
+    $('topList').innerHTML='<span style="font-size:13px;color:var(--tx2);text-align:center;padding:24px 0">Пока нет игроков в сети. Сыграй партию, чтобы попасть первым!</span>';
+    return;
+  }
+  $('topList').innerHTML=top20.map((u,idx)=>{
+    const co=countryByCode(u.country);
+    const rk=idx+1;
+    const rCls=rk===1?'r1':rk===2?'r2':rk===3?'r3':'';
+    const elo=Math.round(u.elo||800),lg=leagueForElo(elo);
+    const bdg=(u.devBadges&&u.devBadges.length)?renderBadgesHTML(u.devBadges):'';
+    const nCls=u.devColor?nickColorCls(u.devColor):'';
+    const tag=u.isDev?`<span class="dev-title-tag">${u.devTitle||'DEV'}</span>`:u.staffTitle?`<span class="staff-title-tag">${u.staffTitle}</span>`:'';
+    const avaSrc=getAvatarSrc(u);
+    return `<div class="lb-row ${u.norm===myNorm?'me':''}">
+      <div class="lb-rank ${rCls}">${rk}</div>
+      <div class="lb-ava ${frameClass(u.frame)}"><img src="${avaSrc}" alt=""></div>
+      <div class="lb-meta">
+        <b>${co.flag} ${bdg}<span class="${nCls}">${String(u.nick).replace(/[<>]/g,'')}</span>${u.verified?'<span class="v-chk">✓</span>':''}${tag}</b>
+        <span style="color:${lg.col}">${lg.name} • Побед: ${u.wins||0}</span>
+      </div>
+      <div class="lb-score">
+        <b>${topTab==='rush'?(u.rushBest||0):elo}</b>
+        <span>${topTab==='rush'?'Штурм':'ELO'}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderArchive(){
+  const list=ST.archive||[];
+  $('archCountPill').textContent=`${list.length} / 20`;
+  if(!list.length){
+    $('archiveList').innerHTML='<div class="card-box" style="text-align:center"><b style="font-size:14.5px">Архив пока пуст</b><p style="font-size:12.5px;color:var(--tx2)">Сыграй любую партию до конца — она автоматически сохранится здесь для разбора с анализом.</p></div>';
+    return;
+  }
+  $('archiveList').innerHTML=list.map((g,i)=>{
+    const dt=new Date(g.ts||Date.now());
+    const dStr=dt.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'})+' '+dt.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+    const rTxt=g.res==='w'?'ПОБЕДА':g.res==='l'?'ПОРАЖ.':'НИЧЬЯ';
+    return `<div class="arch-row">
+      <div class="arch-meta">
+        <b><span class="arch-res ${g.res}">${rTxt}</span>${String(g.opp||'Партия').replace(/[<>]/g,'')}</b>
+        <span>${g.variant||'Классика'} • ${Math.ceil((g.plies||0)/2)} ходов • ${dStr}</span>
+      </div>
+      <button class="resume-btn" data-arch="${i}" style="padding:7px 11px;font-size:12px">Анализ</button>
+    </div>`;
+  }).join('');
+}
+
+function renderTeamList(){
+  const g=$('devTeamList');if(!g)return;
+  const entries=Object.values(staffRoles).filter(r=>r&&r.active);
+  if(!entries.length){
+    g.innerHTML='<span style="font-size:12px;color:var(--tx2)">Назначенных админов/друзей пока нет. Выдай первую должность выше!</span>';
+    return;
+  }
+  const pLabels={badges:'Значки',frames:'Рамки',taunts:'Фразы 2с',news:'Новости',radar:'Игроки'};
+  g.innerHTML=entries.map(r=>{
+    const ps=Object.entries(r.perms||{}).filter(([,v])=>v).map(([k])=>pLabels[k]||k).join(', ')||'Только титул';
+    return `<div class="adm-row">
+      <div class="adm-row-info">
+        <b>${String(r.nick||r.norm).replace(/[<>]/g,'')} <span class="staff-title-tag">${r.title||'АДМИН'}</span></b>
+        <span>Права: ${ps}</span>
+      </div>
+      <button class="adm-btn ban" data-revrole="${r.norm}">Снять</button>
+    </div>`;
+  }).join('');
+}
+
 function renderDevPanel(){
-  if(!P.isDev){showScreen('home');return;}
-  document.querySelectorAll('.dev-tab').forEach(b=>b.classList.toggle('on',b.dataset.dt===devTab));
+  if(!hasAdminPanelAccess()){showScreen('home');return;}
+  const owner=!!P.isDev;
+  $('devScreenTitle').textContent=owner?'Панель Создателя':`Панель (${P.staffRole.title||'АДМИН'})`;
+  $('devScreenTitle').style.color=owner?'#facc15':'#38bdf8';
+  const bdg=$('devScreenBadge');
+  bdg.className=owner?'dev-title-tag':'staff-title-tag';
+  bdg.textContent=owner?'OWNER':(P.staffRole.title||'STAFF');
+
+  // Show ONLY tabs allowed for this user!
+  const allowedTabs=[];
+  if(hasPerm('badges'))allowedTabs.push('style');
+  if(owner)allowedTabs.push('team');
+  if(hasPerm('radar'))allowedTabs.push('bans');
+  if(hasPerm('news'))allowedTabs.push('news');
+  if(owner)allowedTabs.push('codes');
+  if(!allowedTabs.length)allowedTabs.push('style');
+  if(!allowedTabs.includes(devTab))devTab=allowedTabs[0];
+
+  document.querySelectorAll('#devTabs .dev-tab').forEach(b=>{
+    const t=b.dataset.dt,ok=allowedTabs.includes(t);
+    b.classList.toggle('hide',!ok);
+    b.classList.toggle('on',t===devTab);
+  });
   document.querySelectorAll('.dev-pane').forEach(p=>p.classList.toggle('on',p.id==='dp-'+devTab));
+
+  // Owner-only blocks inside tabs
+  $('ownerEloBox').style.display=owner?'flex':'none';
+  $('ownerTitleBox').style.display=owner?'flex':'none';
+  $('btnExitDev').style.display=owner?'flex':'none';
+  $('ownerBanFormBox').style.display=owner?'flex':'none';
+  $('ownerBanListBox').style.display=owner?'flex':'none';
 
   const co=countryByCode(P.country);
   $('devPrevAvaImg').src=getAvatarSrc(P);
+  $('devPrevFrame').className='prof-ava-big '+frameClass(P.frame);
   $('devPrevFlag').textContent=co.flag;
   const clr=nickColorCls(P.devColor);
-  $('devPrevRow').innerHTML=`${renderBadgesHTML(P.devBadges)}<span class="${clr}">${P.nick||'Создатель'}</span> <span class="dev-title-tag">${P.devTitle||'СОЗДАТЕЛЬ'}</span>`;
+  const tagHTML=owner?`<span class="dev-title-tag">${P.devTitle||'СОЗДАТЕЛЬ'}</span>`:`<span class="staff-title-tag">${P.staffRole?.title||'АДМИН'}</span>`;
+  $('devPrevRow').innerHTML=`${renderBadgesHTML(P.devBadges)}<span class="${clr}">${P.nick||'Игрок'}</span> ${tagHTML}`;
+  $('devPrevSub').textContent=`ELO: ${getDisplayElo(P,ST)} (${leagueForElo(getDisplayElo(P,ST)).name})`;
+
+  if(owner){
+    $('devCurEloLbl').textContent=`${getDisplayElo(P,ST)} ELO`;
+    $('inpOwnerElo').value=P.customElo||'';
+    $('inpDevTitle').value=P.devTitle||'СОЗДАТЕЛЬ';
+  }
 
   $('devBadgePicker').innerHTML=Object.entries(DEV_BADGES).map(([k,b])=>{
     const on=(P.devBadges||[]).includes(k);
@@ -3302,8 +4267,7 @@ function renderDevPanel(){
   $('devColorPicker').innerHTML=DEV_COLORS.map(c=>`
     <button class="cp-chip ${P.devColor===c.id?'on':''} ${c.cls}" data-dc="${c.id}">${c.name}</button>`).join('');
 
-  $('inpDevTitle').value=P.devTitle||'СОЗДАТЕЛЬ';
-  renderDevBans();
+  if(owner){renderDevBans();renderTeamList();}
   renderDevPlayers();
 }
 
@@ -3327,18 +4291,27 @@ function renderDevBans(){
 function renderDevPlayers(){
   const list=Object.values(onlinePlayers).sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
   if(!list.length)return;
+  const owner=!!P.isDev;
   $('devPlayersList').innerHTML=list.map(u=>{
     const co=countryByCode(u.country);
     const isBanned=!!banList[u.norm];
     const isMe=u.norm===P.nickNorm;
-    const warn=u.tabSwitches>=2?`<span class="ac-warn">⚠ Сворачиваний: ${u.tabSwitches}</span>`:'';
-    const actBtn=isMe?'<span class="dev-title-tag">ЭТО ТЫ</span>':(isBanned
-      ?`<button class="adm-btn unban" data-unban="${u.norm}">Разбан</button>`
-      :`<button class="adm-btn ban" data-qban="${u.nick}">Бан</button>`);
+    const isCrit=(u.acFlags>=1)||(u.tabSwitches>=3);
+    const warn=isCrit?`<span class="ac-crit">🚨 ЧИТ-РИСК (${u.tabSwitches||0} / ${u.acFlags||0})</span>`
+      :(u.tabSwitches>=2?`<span class="ac-warn">⚠ Сворачиваний: ${u.tabSwitches}</span>`:'');
+    const rolePill=u.isDev?'<span class="dev-title-tag">OWNER</span>':(u.staffTitle?`<span class="staff-title-tag">${u.staffTitle}</span>`:'');
+    let actBtn='';
+    if(isMe)actBtn='<span class="dev-title-tag">ЭТО ТЫ</span>';
+    else if(owner){
+      actBtn=isBanned?`<button class="adm-btn unban" data-unban="${u.norm}">Разбан</button>`
+        :`<button class="adm-btn ban" data-qban="${u.nick}">Бан</button>`;
+    }else{
+      actBtn=`<span class="elo-pill">${Math.round(u.elo||800)}</span>`;
+    }
     return `<div class="adm-row">
       <div class="adm-row-info">
-        <b>${co.flag} ${u.nick} ${u.verified?'<span class="v-chk">✓</span>':''} ${warn}</b>
-        <span>Партий: ${u.games||0} • Побед: ${u.wins||0} • Бриллиант: ${u.brilliants||0}</span>
+        <b>${co.flag} ${u.nick} ${u.verified?'<span class="v-chk">✓</span>':''} ${rolePill} ${warn}</b>
+        <span>${Math.round(u.elo||800)} ELO • Игр: ${u.games||0} • Побед: ${u.wins||0} • !!: ${u.brilliants||0}</span>
       </div>
       ${actBtn}
     </div>`;
@@ -3382,15 +4355,17 @@ function renderSetup(){
       <div class="bot-quote">${curBot.quote}</div>
     </div>`;
 
-  $('botList').innerHTML=BOTS.map(b=>`
-    <button class="bot-item ${+S.level===b.lv?'on':''}" data-lv="${b.lv}">
+  $('botList').innerHTML=BOTS.map(b=>{
+    const crown=ST.beatenBots.includes(b.lv)?'<span class="bot-crown-win">👑 ПОБЕЖДЁН</span>':'';
+    return `<button class="bot-item ${+S.level===b.lv?'on':''}" data-lv="${b.lv}">
       <div class="bot-ava-sm"><img src="${b.img}" alt="${b.name}"></div>
       <div class="bot-item-meta">
-        <b>${b.name}</b> <span style="font-size:12px;color:var(--tx2);font-weight:700">(${b.elo})</span>
+        <b>${b.name}</b> <span style="font-size:12px;color:var(--tx2);font-weight:700">(${b.elo})</span>${crown}
         <span class="sub">${b.quote.replace(/[«»]/g,'')}</span>
       </div>
       <span class="diff-tag">${b.tag}</span>
-    </button>`).join('');
+    </button>`;
+  }).join('');
 
   const sideHTML=[
     ['w','Белые',`<img src="${PIECE_SRC.K}" alt="">`],
@@ -3404,12 +4379,14 @@ function renderSetup(){
 
   const timeHTML=Object.entries(TIMES).map(([k,lbl])=>`<button class="tchip ${String(S.time)===k?'on':''}" data-tm="${k}">${lbl}</button>`).join('');
   $('timeChipsAi').innerHTML=timeHTML;$('timeChipsCoach').innerHTML=timeHTML;$('timeChipsTwo').innerHTML=timeHTML;$('timeChipsNet').innerHTML=timeHTML;
+  const varHTML=VARIANTS.map(v=>`<button class="vchip ${(S.variant||'std')===v.id?'on':''}" data-vr="${v.id}"><b>${v.name}</b><span>${v.sub}</span></button>`).join('');
+  $('varRowAi').innerHTML=varHTML;$('varRowCoach').innerHTML=varHTML;$('varRowTwo').innerHTML=varHTML;$('varRowNet').innerHTML=varHTML;
 
   $('qCoach').checked=S.coachVoice;$('qEval').checked=S.eval;$('qDots').checked=S.dots;$('qThreat').checked=S.threat;
   $('qAuto').checked=S.auto;$('qFace').checked=S.face;
 
   // Coach pane sync
-  const acC=curCoach();
+  const acC=selectedCoach();
   document.querySelectorAll('#coachPickGrid .coach-pick-card').forEach(c=>c.classList.toggle('on',c.dataset.cid===acC.id));
   updateCoachSliderUI(+S.coachElo||1000);
   $('burmSoundboardCard').style.display='flex';
@@ -3455,8 +4432,11 @@ function render(anim=null,fullBars=false){
   board.classList.toggle('show-co',!!S.coords);
   board.classList.toggle('face',!!(S.face&&G.mode=='two'));
 
-  // Toggle Coach Bar & Bottom Docks for Game vs Puzzle/Lesson
+  // Toggle Coach Bar, Rush HUD, Taunt Button, Arrow Mode & Bottom Docks
   const isTrain=playCtx!=='game';
+  $('rushHud').classList.toggle('show',!!(rushState&&rushState.active));
+  $('btnTauntOpen').style.display=(!isTrain&&G.mode==='net'&&conn)?'grid':'none';
+  $('btnArrowMode').classList.toggle('active-tool',!!arrowMode);
   $('coachBar').classList.toggle('hidden',!isTrain&&!S.coachBar);
   $('btnHomeLbl').textContent=playCtx==='puzzle'?'Задачи':playCtx==='lesson'?'Учёба':'Главная';
   if(!rev){
@@ -3495,6 +4475,8 @@ function render(anim=null,fullBars=false){
     if(S.threat&&p&&white(p)==(my=='w')&&att(s.b,i,other(my)))cls+=' thr';
     if(hint&&(hint.f==i||hint.to==i))cls+=' hint';
     if(pend===i)cls+=' pend';
+    if(premove&&(premove.f===i||premove.to===i))cls+=' pm-sq';
+    if(G.variant==='koth'&&KOTH_SQS.has(i))cls+=' koth-sq';
     if(S.dots&&targets.has(i))cls+=p?' tk':' mv';
     if(node.cls!==cls){node.el.className=cls;node.cls=cls;}
 
@@ -3523,11 +4505,26 @@ function render(anim=null,fullBars=false){
   }
 
   if(anim){
-    const v=fl?63-anim.to:anim.to,u=fl?63-anim.f:anim.f;
-    const img=cellNodes[v].img,sz=board.offsetWidth/8;
-    const dx=((u&7)-(v&7))*sz,dy=((u>>3)-(v>>3))*sz;
-    const rot=(S.face&&G.mode=='two'&&!white(s.b[anim.to]))?' rotate(180deg)':'';
-    img.animate([{transform:`translate3d(${dx}px,${dy}px,0)${rot}`},{transform:`translate3d(0,0,0)${rot}`}],{duration:165,easing:'cubic-bezier(.22,1,.36,1)'});
+    const sz=board.offsetWidth/8;
+    const glideSq=(fromIdx,toIdx)=>{
+      const v=fl?63-toIdx:toIdx,u=fl?63-fromIdx:fromIdx;
+      const cell=cellNodes[v].el,img=cellNodes[v].img;
+      if(!img||!img.classList.contains('vis'))return;
+      const dx=((u&7)-(v&7))*sz,dy=((u>>3)-(v>>3))*sz;
+      const rot=(S.face&&G.mode=='two'&&s.b[toIdx]&&!white(s.b[toIdx]))?' rotate(180deg)':'';
+      if(img.getAnimations)img.getAnimations().forEach(a=>a.cancel());
+      cell.classList.add('moving');
+      const wa=img.animate([
+        {transform:`translate3d(${dx}px,${dy}px,0)${rot}`},
+        {transform:`translate3d(0,0,0)${rot}`}
+      ],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
+      wa.onfinish=wa.oncancel=()=>cell.classList.remove('moving');
+    };
+    glideSq(anim.f,anim.to);
+    if(anim.x==='c'){
+      const lng=anim.to<anim.f;
+      glideSq(lng?anim.f-4:anim.f+3,lng?anim.f-1:anim.f+1);
+    }
   }
 
   const evEl=$('ev');
@@ -3541,17 +4538,19 @@ function render(anim=null,fullBars=false){
   if(fullBars||lastSanLen!==G.san.length||lastViewIdx!==i0){
     lastSanLen=G.san.length;lastViewIdx=i0;
     const co=countryByCode(P.country);
-    const fmtPlayer=(pr,fallback)=>{
+    const fmtPlayer=(pr,fallback,eloNum)=>{
       const pc=countryByCode(pr.country||'RU');
-      const bdg=pr.isDev?renderBadgesHTML(pr.devBadges):'';
-      const cls=pr.isDev?nickColorCls(pr.devColor):'';
-      const ttl=pr.isDev?`<span class="dev-title-tag">${pr.devTitle||'DEV'}</span>`:'';
+      const hasSt=pr.isDev||!!pr.staffTitle||(pr===P&&hasStyleAccess());
+      const bdg=hasSt?renderBadgesHTML(pr.devBadges):'';
+      const cls=hasSt?nickColorCls(pr.devColor):'';
+      const ttl=pr.isDev?`<span class="dev-title-tag">${pr.devTitle||'DEV'}</span>`:(pr.staffTitle||(pr===P&&isStaffOnly()?P.staffRole.title:''))?`<span class="staff-title-tag">${pr.staffTitle||P.staffRole.title}</span>`:'';
       const v=(pr.verified||pr.isDev)?'<span class="v-chk">✓</span>':'';
       const nm=String(pr.nick||fallback).replace(/[<>]/g,'');
-      return `${pc.flag} ${bdg}<b class="${cls}">${nm}</b>${v}${ttl}`;
+      const ep=eloNum?`<span class="pl-elo">${eloNum}</span>`:'';
+      return `${pc.flag} ${bdg}<b class="${cls}">${nm}</b>${v}${ttl}${ep}`;
     };
-    const myRich=fmtPlayer(P,'Вы');
-    const oppNetRich=oppPeerProf?fmtPlayer(oppPeerProf,'Друг')+(P.isDev&&oppPeerProf.tabs>=2?`<span class="ac-warn">⚠ ${oppPeerProf.tabs}</span>`:''):'<b>Друг</b>';
+    const myRich=fmtPlayer(P,'Вы',getDisplayElo(P,ST));
+    const oppNetRich=oppPeerProf?fmtPlayer(oppPeerProf,'Друг',oppPeerProf.elo)+(P.isDev&&oppPeerProf.tabs>=2?`<span class="ac-warn">⚠ ${oppPeerProf.tabs}</span>`:''):'<b>Друг</b>';
     [fl?'w':'b',fl?'b':'w'].forEach((c,k)=>{
       const count=(t,col)=>s.b.filter(p=>p==(col=='w'?t.toUpperCase():t)).length;
       let taken='',diff=0;
@@ -3568,7 +4567,7 @@ function render(anim=null,fullBars=false){
       const eloBadge=isCoachMatchSide?`<span class="pl-elo">${G.coachElo||1000}</span>`:isBotSide?`<span class="pl-elo">${bot.elo}</span>`:isCoachOpp?`<span class="pl-elo">COACH</span>`:'';
       const ava=isCoachMatchSide?`<img src="${gCoach.ava}" alt="${gCoach.name}">`:isCoachOpp?`<img src="${actC.ava}" alt="${actC.name}">`:isBotSide?`<img src="${bot.img}" alt="${bot.name}" style="image-rendering:pixelated">`:isOppNet?(oppPeerProf?getAvatarHTML(oppPeerProf):OPP_AVA):getAvatarHTML(P);
       $('p'+k).innerHTML=`
-        <div class="pl-ava">${ava}</div>
+        <div class="pl-ava ${c===G.me?frameClass(P.frame):(isOppNet&&oppPeerProf?frameClass(oppPeerProf.frame):'')}">${ava}</div>
         <div class="pl-info">
           <div class="pl-name-row">${whoHTML}${eloBadge}</div>
           <div class="cap">${taken}${diff>0?`<span class="adv">+${Math.round(diff)}</span>`:''}</div>
@@ -3602,7 +4601,7 @@ function showStatus(){
   $('st').textContent=view!=null?'Просмотр позиции • коснитесь доски, чтобы вернуться'
     :G.over||(G.mode=='net'?(!conn?'Ожидание подключения соперника…':cur().t==G.me?'Ваш ход':'Ход соперника')
     :busy?`${G.mode==='coach'?(COACHES[G.coachId||'burmaldasik']||COACHES.burmaldasik).name:(BOTS[G.level]||BOTS[1]).name} думает…`
-    :'Ход '+(cur().t=='w'?'белых':'чёрных')+(inCheck(cur())?' — ШАХ!':''));
+    :'Ход '+(cur().t=='w'?'белых':'чёрных')+(inCheck(cur())?' — ШАХ!':'')+(G.variant==='3chk'&&G.checks?` • Шахи: ${G.checks[0]}/3 — ${G.checks[1]}/3`:G.variant==='koth'?' • Царь горы':''));
 }
 
 function clocks(){
@@ -3656,11 +4655,42 @@ function paintGhost(){
   ghostRaf=0;if(!drag||!drag.on)return;
   $('ghost').style.transform=`translate3d(${ghostX-ghostHalf}px,${ghostY-ghostHalf*1.45}px,0) scale(1.22)`;
 }
+function drawArrows(){
+  const svg=$('arrowSvg');if(!svg)return;
+  if(!arrows.length||!G){svg.innerHTML='';return;}
+  const fl=flipped();
+  const pt=sq=>{const v=fl?63-sq:sq;return[((v&7)+0.5)*100,((v>>3)+0.5)*100]};
+  svg.innerHTML='<defs><marker id="ah" markerWidth="4" markerHeight="4" refX="2.5" refY="2" orient="auto"><polygon points="0 0, 4 2, 0 4" fill="rgba(245,158,11,.88)"/></marker></defs>'
+    +arrows.map(a=>{
+      const[x1,y1]=pt(a.f),[x2,y2]=pt(a.to);
+      const ang=Math.atan2(y2-y1,x2-x1),ex=x2-Math.cos(ang)*22,ey=y2-Math.sin(ang)*22;
+      return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="rgba(245,158,11,.85)" stroke-width="18" stroke-linecap="round" marker-end="url(#ah)"/>`;
+    }).join('');
+}
+
 board.onpointerdown=e=>{
   const el=e.target.closest('.sq');if(!el||!G||rev)return;
   if(view!=null){view=null;return render(null,true)}
-  if(busy||G.over||(activeTrain&&activeTrain.finished))return;
-  const i=+el.dataset.i;hint=null;
+  const i=+el.dataset.i;
+  if(arrowMode){
+    arrowDragFrom={sq:i,rect:board.getBoundingClientRect()};
+    return;
+  }
+  if(G.over||(activeTrain&&activeTrain.finished))return;
+
+  // PREMOVE support when waiting for opponent's move!
+  const isOppTurn=(playCtx==='game'&&G.mode!=='two'&&cur().t!==G.me);
+  if(isOppTurn||busy){
+    const pc=cur().b[i];
+    const isMyPc=pc&&(white(pc)===(G.me==='w'));
+    if(sel!=null&&sel!==i){
+      premove={f:sel,to:i};sel=null;render();toast('Премув готов');return;
+    }
+    if(isMyPc){sel=i;premove=null;render();return;}
+    sel=null;premove=null;render();return;
+  }
+
+  premove=null;hint=null;
   if(sel!=null&&tryMove(i,false))return;
   pend=null;sel=mine(i)?i:null;render();
   if(sel!=null&&S.drag)drag={x:e.clientX,y:e.clientY,on:false,rect:board.getBoundingClientRect()};
@@ -3686,7 +4716,23 @@ function endDrag(clientX,clientY,commit){
   const r=d.rect,c=Math.floor((clientX-r.left)/(r.width/8)),row=Math.floor((clientY-ghostHalf*0.4-r.top)/(r.height/8));
   if(c>=0&&c<8&&row>=0&&row<8){const v=row*8+c,target=flipped()?63-v:v;if(target!==sel)tryMove(target,true);}
 }
-addEventListener('pointerup',e=>endDrag(e.clientX,e.clientY,true),{passive:true});
+addEventListener('pointerup',e=>{
+  if(arrowDragFrom){
+    const r=arrowDragFrom.rect,fromSq=arrowDragFrom.sq;arrowDragFrom=null;
+    const c=Math.floor((e.clientX-r.left)/(r.width/8)),row=Math.floor((e.clientY-r.top)/(r.height/8));
+    if(c>=0&&c<8&&row>=0&&row<8){
+      const v=row*8+c,toSq=flipped()?63-v:v;
+      if(toSq===fromSq){arrows=[];drawArrows();}
+      else{
+        const idx=arrows.findIndex(a=>a.f===fromSq&&a.to===toSq);
+        if(idx>=0)arrows.splice(idx,1);else arrows.push({f:fromSq,to:toSq});
+        drawArrows();
+      }
+    }
+    return;
+  }
+  endDrag(e.clientX,e.clientY,true);
+},{passive:true});
 addEventListener('pointercancel',()=>endDrag(0,0,false),{passive:true});
 
 $('moves').onclick=e=>{
@@ -3722,7 +4768,7 @@ function renderMenu(){
   if(tab===1)renderVoiceStudio();
 }
 function renderVoiceStudio(){
-  const acC=curCoach();
+  const acC=selectedCoach();
   document.querySelectorAll('#setCoachPick .coach-pick-card').forEach(c=>c.classList.toggle('on',c.dataset.cid===acC.id));
   $('setSbTitle').textContent=`Фразы: ${acC.name}`;
   $('setSbCount').textContent=`${acC.keys.length} фраз`;
@@ -4019,6 +5065,9 @@ function onData(d){
     drawOfferPending=false;render();
     toast('Соперник отклонил предложение ничьи');
   }
+  if(d.a=='taunt'&&COACHES[d.cid]&&COACHES[d.cid].clips[d.k]){
+    showBoardTaunt(d.cid,d.k,d.from||(oppPeerProf?.nick||'Соперник'));
+  }
   if(d.a=='again'&&host&&G&&G.over)newGame(null,true);
 }
 async function online(code,asHost){
@@ -4058,7 +5107,7 @@ async function online(code,asHost){
   note(host?`Комната создана! Ждём друга по коду ${room}`:`Ищу комнату ${room}…`);
 }
 function publicPeerProf(){
-  return{nick:P.nick||'Игрок',country:P.country,avaId:P.avaId||'k1',customAva:(P.avaId==='custom'&&P.customAva&&P.customAva.length<18000)?P.customAva:'',verified:!!P.verified,isDev:!!P.isDev,devBadges:P.isDev?P.devBadges:[],devColor:P.isDev?P.devColor:'white',devTitle:P.isDev?P.devTitle:'',tabs:myTabSwitches};
+  const st=hasStyleAccess();return{nick:P.nick||'Игрок',country:P.country,avaId:P.avaId||'k1',frame:P.frame||'none',elo:getDisplayElo(P,ST),customAva:(P.avaId==='custom'&&P.customAva&&P.customAva.length<18000)?P.customAva:'',verified:!!P.verified,isDev:!!P.isDev,staffTitle:isStaffOnly()?(P.staffRole.title||'АДМИН'):'',devBadges:st?P.devBadges:[],devColor:st?P.devColor:'white',devTitle:P.isDev?(P.devTitle||'DEV'):(isStaffOnly()?(P.staffRole.title||'АДМИН'):''),tabs:myTabSwitches};
 }
 function ping(){link?.send({a:'ping',id:G?G.id:'',n:G?G.moves.length:0,o:!!(G&&G.over),prof:publicPeerProf()})}
 setInterval(()=>{
@@ -4078,7 +5127,7 @@ $('goLearn').onclick=()=>showScreen('learn');
 $('homeProfile').onclick=()=>showScreen('profile');
 $('homeSettings').onclick=()=>openMenu(0);
 $('btnBillyGreet').onclick=()=>{
-  const co=curCoach();
+  const co=selectedCoach();
   const k=co.keys[coachRot.preview++%co.keys.length];
   $('homeBillySub').dataset.touched='1';
   coachSpeak(co.id,k,null,false,true);
@@ -4183,6 +5232,7 @@ $('btnRegister').onclick=async()=>{
 
 // Game Screen
 $('btnHome').onclick=()=>{
+  if(rushState&&rushState.active)stopPuzzleRush(false);
   if(playCtx==='puzzle')showScreen('puzzles');
   else if(playCtx==='lesson')showScreen('learn');
   else showScreen('home');
@@ -4213,14 +5263,14 @@ $('bUndo').onclick=()=>{
   if(G.hist.length<2)return;
   tick++;busy=false;brilSq=-1;
   do{G.hist.pop();G.san.pop();G.moves.pop()}while((G.mode=='ai'||G.mode=='coach')&&cur().t!=G.me&&G.hist.length>1);
-  G.over='';sel=view=hint=pend=null;save();render(null,true);ai();
+  G.cleanWin=false;premove=null;G.over='';sel=view=hint=pend=null;save();render(null,true);ai();
 };
 $('bHint').onclick=async()=>{
   if(!G||busy||G.over||view!=null||G.mode=='net'||playCtx!=='game')return;
   const id=tick;$('st').textContent='Ищу лучший ход…';
   const d=await askWorker('best',{s:cur(),lv:5});
   if(id!=tick||!d||!d.m)return;
-  hint=d.m;render();
+  G.cleanWin=false;hint=d.m;render();
   const sStr=san(cur(),hint);
   $('st').textContent='Совет: '+sStr;
   coachShowSubtitle(curCoachId(),`«Посмотри на ход ${sStr} — это сильнейшее продолжение!»`);
@@ -4286,7 +5336,7 @@ $('btnUnlockDev').onclick=async()=>{
     $('devLoginErr').textContent='Неверный ключ разработчика!';
     return;
   }
-  P.isDev=true;P.verified=true;
+  P.isDev=true;P.devVer=ADMIN_CFG.DEV_VERSION;P.verified=true;
   if(!P.devBadges||!P.devBadges.length)P.devBadges=['crown','dev'];
   if(!P.devColor)P.devColor='gold';
   if(!P.devTitle)P.devTitle='СОЗДАТЕЛЬ';
@@ -4325,7 +5375,7 @@ $('btnSaveDevStyle').onclick=()=>{
   toast('Стиль Создателя сохранён!');
 };
 $('btnExitDev').onclick=()=>{
-  P.isDev=false;save();
+  P.isDev=false;P.devVer=0;save();
   if(!P.verified){showScreen('auth');toast('Режим DEV выключен');}
   else{renderHome();showScreen('profile');toast('Режим DEV выключен');}
 };
@@ -4583,11 +5633,17 @@ $('avaFileInput').onchange=e=>{
 // V11 Dual Coach (Бурмалдасик & Асхаб Тамаев) + ELO Slider Wiring
 function selectActiveCoach(cid){
   if(!COACHES[cid])return;
-  S.coachId=cid;save();
+  const changed=S.coachId!==cid;
+  S.coachId=cid;
+  stopCoachAudio();
   if($('homeBillySub'))delete $('homeBillySub').dataset.touched;
-  renderHome();
-  if(curScreen==='setup')renderSetup();
-  if(curScreen==='settings')renderVoiceStudio();
+  // Immediate visual sync across all coach pickers
+  document.querySelectorAll('#homeCoachSwitch .coach-sw-btn,#coachPickGrid .coach-pick-card,#setCoachPick .coach-pick-card')
+    .forEach(el=>el.classList.toggle('on',el.dataset.cid===cid));
+  if(curScreen==='home')renderHome();
+  else if(curScreen==='setup')renderSetup();
+  else if(curScreen==='settings')renderVoiceStudio();
+  if(changed)save();
   preloadCoachVoice(cid);
   const sampleKey=cid==='burmaldasik'?'first':'magnus';
   coachSpeak(cid,sampleKey,COACHES[cid].greet,false,false);
@@ -4602,7 +5658,7 @@ bindTime($('timeChipsCoach'));
 $('coachEloSlider').oninput=e=>{
   S.coachElo=+e.target.value;
   updateCoachSliderUI(S.coachElo);
-  const acC=curCoach();
+  const acC=selectedCoach();
   if(setupTab==='coach')$('btnStartSetup').textContent=`Играть с ${acC.genName} (${S.coachElo} ELO)`;
   save();
 };
@@ -4612,6 +5668,193 @@ $('burmSoundboard').onclick=e=>{
   coachSpeak(cid,k,null,false,true);
   toast(COACHES[cid].clips[k].ru);
 };
+
+
+/* ===== V13 FEATURES WIRING (STAFF, ELO, NEWS, TAUNTS, ARROWS, RUSH, TOP-20, ARCHIVE, FRAMES, VARIANTS) ===== */
+// Staff entry buttons + News dismiss + Top-20 & Archive navigation
+$('homeStaffBtn').onclick=()=>showScreen('dev');
+$('profStaffBtn').onclick=()=>showScreen('dev');
+$('btnDismissNews').onclick=()=>{
+  if(globalNews&&globalNews.ts){ST.dismissedNewsTs=globalNews.ts;save();}
+  $('homeNewsBanner').classList.remove('show');
+};
+$('goTop').onclick=()=>showScreen('top');
+$('topBack').onclick=()=>showScreen('home');
+$('btnRefreshTop').onclick=loadLeaderboard;
+$('topTabs').onclick=e=>{const b=e.target.closest('[data-tt]');if(b){topTab=b.dataset.tt;renderLeaderboard();}};
+
+$('goArchive').onclick=()=>showScreen('archive');
+$('archBack').onclick=()=>showScreen('home');
+$('archiveList').onclick=e=>{
+  const b=e.target.closest('[data-arch]');if(!b)return;
+  const rec=(ST.archive||[])[+b.dataset.arch];if(!rec)return;
+  if(conn)drop();
+  playCtx='game';activeTrain=null;brilSq=-1;premove=null;arrows=[];
+  const st0=parseFenStr(rec.startFen);
+  const hist=[st0];
+  let st=st0;
+  for(const m of rec.moves){st=apply(st,m);hist.push(st);}
+  G={
+    id:rec.id,mode:'two',variant:'std',me:rec.me||'w',
+    hist,san:rec.san.slice(),moves:rec.moves.slice(),
+    t:[0,0],inc:0,timed:false,over:rec.over||'Завершена',counted:true
+  };
+  showScreen('game');
+  setTimeout(()=>analyze(),180);
+};
+
+// Variant Chips wiring
+const bindVariant=el=>el.onclick=e=>{
+  const b=e.target.closest('[data-vr]');if(!b)return;
+  S.variant=b.dataset.vr;save();renderSetup();
+};
+bindVariant($('varRowAi'));bindVariant($('varRowCoach'));bindVariant($('varRowTwo'));bindVariant($('varRowNet'));
+
+// Avatar Frame Picker
+$('framePickerGrid').onclick=e=>{
+  const b=e.target.closest('[data-frm]');if(!b)return;
+  const f=AVA_FRAMES.find(x=>x.id===b.dataset.frm);if(!f)return;
+  if(!isFrameUnlocked(f)){toast('Чтобы открыть: '+f.need);return;}
+  P.frame=f.id;save();
+  renderProfile();renderHome();if(curScreen==='dev')renderDevPanel();
+  publishPlayerPresence();toast('Рамка установлена: '+f.name);
+};
+
+// Arrow Mode toggle
+$('btnArrowMode').onclick=()=>{
+  arrowMode=!arrowMode;
+  if(!arrowMode){arrows=[];drawArrows();}
+  $('btnArrowMode').classList.toggle('active-tool',arrowMode);
+  toast(arrowMode?'Режим стрелок: проведи по доске':'Стрелки выключены');
+};
+
+// Online Voice Taunts
+function showBoardTaunt(cid,clipKey,fromName){
+  const co=COACHES[cid];if(!co||!co.clips[clipKey])return;
+  const cl=co.clips[clipKey];
+  $('tauntPopImg').src=co.ava;
+  $('tauntPopFrom').textContent=fromName+' ('+co.name+')';
+  $('tauntPopTxt').textContent=cl.ru;
+  const pop=$('tauntPop');pop.classList.add('show');
+  clearTimeout(pop._tm);pop._tm=setTimeout(()=>pop.classList.remove('show'),2600);
+  playCoachClip(cid,clipKey,true);
+}
+$('btnTauntOpen').onclick=()=>{
+  const list=[
+    ['burmaldasik','epeny'],['burmaldasik','am'],['burmaldasik','bot'],['burmaldasik','havayu'],['burmaldasik','sebastya'],['burmaldasik','poher'],
+    ['tamaev','shaval'],['tamaev','papochka'],['tamaev','magnus'],['tamaev','chobylo'],['tamaev','shah'],['tamaev','zasadil']
+  ];
+  const cd=hasPerm('taunts')?2:5;
+  $('tauntCoolTxt').textContent=`Кулдаун отправки: ${cd} сек • Соперник услышит фразу!`;
+  $('tauntGrid').innerHTML=list.map(([cid,k])=>{
+    const cl=COACHES[cid].clips[k];
+    return `<button class="sb-btn" data-tcid="${cid}" data-tk="${k}"><b>${cl.lbl}</b><span>${COACHES[cid].name}</span></button>`;
+  }).join('');
+  $('tauntModal').style.display='flex';
+};
+$('btnCloseTaunt').onclick=()=>{$('tauntModal').style.display=''};
+$('tauntModal').onclick=e=>{if(e.target===$('tauntModal'))$('tauntModal').style.display=''};
+$('tauntGrid').onclick=e=>{
+  const b=e.target.closest('[data-tk]');if(!b)return;
+  const cdMs=(hasPerm('taunts')?2:5)*1000;
+  const left=Math.ceil((cdMs-(Date.now()-lastTauntSent))/1000);
+  if(left>0){toast(`Подожди ещё ${left} сек`);return;}
+  lastTauntSent=Date.now();
+  const cid=b.dataset.tcid,k=b.dataset.tk;
+  $('tauntModal').style.display='';
+  conn?.send({a:'taunt',cid,k,from:P.nick||'Соперник'});
+  showBoardTaunt(cid,k,'Вы');
+};
+
+// Puzzle Rush (3 minutes / 3 lives)
+function updateRushHud(){
+  if(!rushState)return;
+  const m=rushState.leftSec/60|0,s=rushState.leftSec%60;
+  $('rushTimer').textContent=m+':'+String(s).padStart(2,'0');
+  $('rushHearts').textContent='♥'.repeat(Math.max(0,rushState.lives))+'♡'.repeat(Math.max(0,3-rushState.lives));
+  $('rushScore').textContent=rushState.score;
+}
+function stopPuzzleRush(showToastMsg=false){
+  if(rushState){clearInterval(rushState.timerInt);rushState=null;}
+  $('rushHud').classList.remove('show');
+  if(showToastMsg)toast('Штурм задач остановлен');
+}
+function loadRushPuzzle(){
+  if(!rushState||!rushState.active)return;
+  const pIdx=rushState.queue[rushState.idx];
+  startPuzzle(pIdx);
+  updateRushHud();
+}
+function finishPuzzleRush(reason){
+  const sc=rushState?rushState.score:0;
+  const best=Math.max(sc,ST.rushBest||0);
+  ST.rushBest=best;save();checkAchievements();publishPlayerPresence();
+  stopPuzzleRush(false);
+  const e=$('end');e.className='win';
+  e.innerHTML=`
+    <div class="end-card">
+      <div class="end-banner" style="background:linear-gradient(135deg,#ea580c,#9a3412)">
+        <img class="ic ic-56" src="icons/victory.png" alt="">
+        <h2>Штурм завершён!</h2>
+        <p>${reason}</p>
+      </div>
+      <div class="end-body">
+        <div class="acc"><span>Решено<b>${sc}</b></span><span>Твой рекорд<b>${best}</b></span></div>
+        <button class="btn-3d" id="btnRushAgain" style="background:#ea580c;box-shadow:0 4px 0 #9a3412">Ещё раз!</button>
+        <button class="btn-3d sec" data-a="home">На главную</button>
+      </div>
+    </div>`;
+  e.style.display='flex';
+  snd('brilliant');
+  const ra=$('btnRushAgain');if(ra)ra.onclick=()=>{$('end').style.display='';startPuzzleRush();};
+}
+function startPuzzleRush(){
+  stopPuzzleRush(false);
+  const sortedIdx=PUZZLES.map((p,i)=>({i,elo:p.elo})).sort((a,b)=>a.elo-b.elo).map(x=>x.i);
+  rushState={active:true,score:0,lives:3,leftSec:180,idx:0,queue:sortedIdx,timerInt:null};
+  rushState.timerInt=setInterval(()=>{
+    if(!rushState||!rushState.active)return;
+    rushState.leftSec--;
+    updateRushHud();
+    if(rushState.leftSec<=0)finishPuzzleRush('Время вышло (3:00)!');
+  },1000);
+  loadRushPuzzle();
+}
+$('btnStartRush').onclick=startPuzzleRush;
+
+// Owner Custom ELO + Team Roles + Global News wiring
+$('btnSetOwnerElo').onclick=()=>{
+  if(!P.isDev)return;
+  const v=Math.round(Number($('inpOwnerElo').value)||0);
+  if(v<100||v>9999){toast('Укажи ELO от 100 до 9999');return;}
+  P.customElo=v;save();renderDevPanel();renderHome();renderProfile();publishPlayerPresence();
+  toast(`Твой ELO установлен: ${v}`);
+};
+$('ownerEloPresets').onclick=e=>{
+  const b=e.target.closest('[data-oelo]');if(!b||!P.isDev)return;
+  const v=+b.dataset.oelo;
+  P.customElo=v;save();renderDevPanel();renderHome();renderProfile();publishPlayerPresence();
+  toast(v?`Твой ELO: ${v}`:'Возвращён реальный ELO');
+};
+
+$('roleTitlePresets').onclick=e=>{
+  const b=e.target.closest('[data-rtl]');if(!b)return;
+  document.querySelectorAll('#roleTitlePresets .rchip').forEach(x=>x.classList.toggle('on',x===b));
+  $('inpRoleTitle').value=b.dataset.rtl;
+};
+$('btnGrantRole').onclick=()=>{
+  ownerGrantRole($('inpRoleNick').value,$('inpRoleTitle').value,{
+    badges:$('pmBadges').checked,frames:$('pmFrames').checked,
+    taunts:$('pmTaunts').checked,news:$('pmNews').checked,radar:$('pmRadar').checked
+  });
+};
+$('btnRefreshTeam').onclick=refreshTeamRadar;
+$('devTeamList').onclick=e=>{
+  const b=e.target.closest('[data-revrole]');
+  if(b)ownerRevokeRole(b.dataset.revrole);
+};
+$('btnPublishNews').onclick=()=>publishGlobalNews($('inpNewsText').value);
+$('btnClearNews').onclick=()=>publishGlobalNews('');
 
 /* ===== BOOT ===== */
 try{
@@ -4623,12 +5866,16 @@ try{
     G=d.G||null;
     takenNicks=d.takenNicks||{};
     banList=d.banList||{};
+    staffRoles=d.staffRoles||{};
+    globalNews=d.globalNews||null;
     deviceId=d.deviceId||'';
   }
 }catch(e){}
+// Security reset: revoke old pre-v13 DEV key sessions automatically!
+if(P.isDev&&P.devVer!==ADMIN_CFG.DEV_VERSION){P.isDev=false;P.devVer=0;save();}
 if(!deviceId){deviceId='dev_'+Math.random().toString(36).slice(2)+Date.now().toString(36);save();}
 showScreen((P.verified||P.isDev)?'home':'auth');
-setTimeout(()=>{checkMyBanStatus();publishPlayerPresence();},1200);
+setTimeout(()=>{checkMyBanStatus();syncMyRoleAndNews();publishPlayerPresence();},1200);
 try{const R=JSON.parse(localStorage.getItem('chessroom'));if(R&&G&&G.mode=='net')online(R.c,R.h)}catch(e){}
 </script>
 </body>
