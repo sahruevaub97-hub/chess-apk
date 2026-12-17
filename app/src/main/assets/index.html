@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#262421">
-<title>Шахматы</title>
+<title>Шахматы • Тренер Билли</title>
 <style>
 :root{
   --bg:#302e2b;
@@ -16,14 +16,16 @@
   --tx2:#bab7b2;
   --ac:#81b64c;
   --ac2:#45753c;
+  --bril:#26c2a3;
+  --bril2:#16806b;
   --l:#ebecd0;
   --dk:#739552;
   --last-l:#f5f682;
   --last-d:#b9ca43;
   --sel-l:#f6f669;
   --sel-d:#bbcb2b;
-  --bd:min(100vw - 12px, 100vh - 296px, 540px);
-  --bd:min(100vw - 12px, 100dvh - 296px, 540px);
+  --bd:min(100vw - 12px, 100vh - 344px, 520px);
+  --bd:min(100vw - 12px, 100dvh - 344px, 520px);
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{
@@ -48,9 +50,9 @@ html,body{
 button,select,textarea,input{font:inherit;color:inherit}
 button{border:0;cursor:pointer;background:none}
 .btn-3d{
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  width:100%;padding:14px 18px;border-radius:12px;
-  font-size:17px;font-weight:800;letter-spacing:.01em;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  width:100%;padding:13px 16px;border-radius:12px;
+  font-size:16px;font-weight:800;letter-spacing:.01em;
   background:var(--ac);color:#fff;
   box-shadow:0 4px 0 var(--ac2);
   text-shadow:0 1px 1px rgba(0,0,0,.22);
@@ -60,238 +62,328 @@ button{border:0;cursor:pointer;background:none}
 .btn-3d.sec{
   background:var(--card2);color:var(--tx);
   box-shadow:0 3px 0 rgba(0,0,0,.32);
-  text-shadow:none;font-size:15px;padding:12px 16px;
+  text-shadow:none;font-size:14.5px;padding:11px 14px;
 }
 .btn-3d.sec:active{transform:translateY(2px)}
+.btn-3d.bril{background:var(--bril);box-shadow:0 4px 0 var(--bril2)}
+.btn-3d.tg{background:#229ed9;box-shadow:0 4px 0 #166c96}
 .btn-3d.danger{background:#c93b3b;box-shadow:0 3px 0 #7f1d1d}
 
-/* BESPOKE ICON IMG HELPERS */
+/* BESPOKE ICONS */
 .ic{display:block;object-fit:contain;pointer-events:none}
+.ic-18{width:18px;height:18px}
 .ic-20{width:20px;height:20px}
 .ic-24{width:24px;height:24px}
 .ic-28{width:28px;height:28px}
-.ic-36{width:36px;height:36px}
-.ic-64{width:64px;height:64px}
+.ic-34{width:34px;height:34px}
+.ic-56{width:56px;height:56px}
 
-/* TOP BAR */
+/* TOPBAR */
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  height:52px;padding:0 14px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  height:52px;padding:0 12px;flex-shrink:0;
   background:var(--bg2);border-bottom:1px solid var(--bd-col);
 }
-.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.brand{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;letter-spacing:-.02em}
 .brand-logo{
-  width:32px;height:32px;border-radius:8px;
+  width:30px;height:30px;border-radius:8px;
   background:linear-gradient(145deg,#8fc556,#5c8d32);
-  display:grid;place-items:center;
-  box-shadow:0 2px 0 #3f6621;
+  display:grid;place-items:center;box-shadow:0 2px 0 #3f6621;flex-shrink:0;
 }
-.brand-logo svg{width:20px;height:20px}
-.icon-btn{
-  width:38px;height:38px;border-radius:10px;
+.brand-logo svg{width:18px;height:18px}
+.top-right{display:flex;align-items:center;gap:7px}
+.prof-pill{
+  display:flex;align-items:center;gap:6px;
+  padding:5px 10px 5px 7px;border-radius:10px;
   background:var(--card);border:1px solid var(--bd-col);
-  display:grid;place-items:center;
+  max-width:165px;font-size:13px;font-weight:800;
+}
+.prof-pill:active{background:var(--card2)}
+.prof-pill .pn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v-chk{
+  display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;
+  background:var(--bril);color:#06231e;font-size:10px;font-weight:900;flex-shrink:0;
+}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--card);border:1px solid var(--bd-col);
+  display:grid;place-items:center;flex-shrink:0;
 }
 .icon-btn:active{transform:scale(.92);background:var(--card2)}
 .back-btn{
-  display:flex;align-items:center;gap:6px;
-  padding:7px 12px;border-radius:10px;
+  display:flex;align-items:center;gap:5px;
+  padding:7px 11px;border-radius:10px;
   background:var(--card);border:1px solid var(--bd-col);
-  font-size:14px;font-weight:700;
+  font-size:13.5px;font-weight:700;flex-shrink:0;
 }
 .back-btn:active{transform:scale(.95)}
 
-/* ================= SCREEN 1: HOME LOBBY ================= */
-.home-scroll{
+/* SCROLL CONTAINER */
+.scroll-body{
   flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:16px 14px 24px;
-  display:flex;flex-direction:column;gap:14px;
+  padding:14px 14px 24px;
+  display:flex;flex-direction:column;gap:12px;
   max-width:540px;width:100%;margin:0 auto;
 }
-.hero-card{
-  border-radius:16px;padding:18px 16px;
-  background:linear-gradient(135deg,#262421 0%,#35322d 60%,#2c3b22 100%);
-  border:1px solid var(--bd-col);
-  display:flex;align-items:center;gap:14px;
-}
-.hero-board{
-  width:84px;height:84px;border-radius:10px;overflow:hidden;flex-shrink:0;
-  display:grid;grid-template:repeat(4,1fr)/repeat(4,1fr);
-  border:2px solid rgba(255,255,255,.14);
-}
-.hero-board div{display:grid;place-items:center}
-.hero-board img{width:88%;height:88%;object-fit:contain;display:block}
-.hero-txt{flex:1;min-width:0}
-.hero-tag{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;
-  color:#a8e06c;background:rgba(129,182,76,.16);
-  padding:3px 8px;border-radius:99px;margin-bottom:6px;
-}
-.hero-txt h1{font-size:20px;font-weight:900;line-height:1.15;margin-bottom:4px;color:#fff}
-.hero-txt p{font-size:12.5px;color:#c9c6c0}
 
-.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat-box{
-  background:var(--bg2);border:1px solid var(--bd-col);border-radius:12px;
-  padding:10px 8px;text-align:center;
+/* ================= COACH BILLY CARDS & SPEECH BAR ================= */
+.billy-hero{
+  border-radius:16px;padding:12px;
+  background:linear-gradient(135deg,#262421 0%,#33302b 58%,#273c26 100%);
+  border:1px solid rgba(129,182,76,.35);
+  display:flex;align-items:center;gap:12px;
 }
-.stat-box b{display:block;font-size:20px;font-weight:900;color:var(--tx)}
-.stat-box span{font-size:11px;font-weight:600;color:var(--tx2)}
+.billy-hero-img{
+  width:84px;height:84px;border-radius:12px;object-fit:cover;flex-shrink:0;
+  border:2px solid var(--ac);image-rendering:pixelated;
+}
+.billy-hero-txt{flex:1;min-width:0}
+.billy-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;
+  color:#a8e06c;background:rgba(129,182,76,.18);
+  padding:2px 8px;border-radius:99px;margin-bottom:5px;
+}
+.billy-hero-txt h2{font-size:16.5px;font-weight:900;line-height:1.2;margin-bottom:4px}
+.billy-hero-txt p{font-size:12.5px;color:#d6d3cd;line-height:1.3}
+.billy-speak-mini{
+  margin-top:6px;display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:8px;font-size:11.5px;font-weight:800;
+  background:rgba(255,255,255,.1);color:#fff;
+}
+.billy-speak-mini:active{background:rgba(255,255,255,.2)}
+
+/* In-Game Coach Billy Live Subtitle Bar */
+.coach-bar{
+  width:var(--bd);min-width:300px;
+  display:flex;align-items:center;gap:9px;
+  background:var(--bg2);border:1px solid var(--bd-col);
+  border-radius:11px;padding:5px 8px;flex-shrink:0;min-height:46px;
+}
+.coach-bar.bril-glow{border-color:var(--bril);background:#1b2e2a}
+.coach-bar.hidden{display:none}
+.coach-ava{
+  width:36px;height:36px;border-radius:9px;object-fit:cover;flex-shrink:0;
+  border:1.5px solid var(--ac);image-rendering:pixelated;
+}
+.coach-bar.bril-glow .coach-ava{border-color:var(--bril)}
+.coach-sub-wrap{flex:1;min-width:0}
+.coach-sub-head{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;color:var(--ac)}
+.coach-bar.bril-glow .coach-sub-head{color:var(--bril)}
+.coach-sub-ru{
+  font-size:12px;font-weight:700;color:var(--tx);
+  line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+}
+.coach-replay{
+  width:30px;height:30px;border-radius:8px;background:var(--card);
+  display:grid;place-items:center;flex-shrink:0;
+}
+.coach-replay:active{transform:scale(.9)}
+
+/* HOME STATS & MODES */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.stat-box{
+  background:var(--bg2);border:1px solid var(--bd-col);border-radius:11px;
+  padding:8px 4px;text-align:center;
+}
+.stat-box b{display:block;font-size:17px;font-weight:900;color:var(--tx)}
+.stat-box span{font-size:10px;font-weight:700;color:var(--tx2)}
 
 .resume-card{
-  display:none;align-items:center;justify-content:space-between;gap:12px;
-  padding:12px 14px;border-radius:14px;
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 13px;border-radius:13px;
   background:linear-gradient(90deg,rgba(129,182,76,.18),var(--card));
   border:1px solid rgba(129,182,76,.45);
 }
 .resume-card.show{display:flex}
-.resume-info b{display:block;font-size:14px;font-weight:800}
-.resume-info span{font-size:12px;color:var(--tx2)}
+.resume-info b{display:block;font-size:13.5px;font-weight:800}
+.resume-info span{font-size:11.5px;color:var(--tx2)}
 .resume-btn{
-  padding:9px 14px;border-radius:10px;font-size:13px;font-weight:800;
+  padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:800;
   background:var(--ac);color:#fff;box-shadow:0 3px 0 var(--ac2);white-space:nowrap;
 }
 .resume-btn:active{transform:translateY(2px)}
 
 .section-ttl{
-  font-size:12px;font-weight:800;text-transform:uppercase;
+  font-size:11.5px;font-weight:800;text-transform:uppercase;
   letter-spacing:.06em;color:var(--tx2);margin-top:2px;
 }
-.mode-list{display:flex;flex-direction:column;gap:9px}
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quick-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  padding:12px;border-radius:14px;text-align:left;
+  background:var(--card);border:1px solid var(--bd-col);
+  box-shadow:0 3px 0 rgba(0,0,0,.22);
+}
+.quick-card:active{transform:translateY(2px);background:var(--card2)}
+.quick-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.quick-pill{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:99px;background:var(--bg2);color:var(--ac)}
+.quick-card b{font-size:14.5px;font-weight:800}
+.quick-card span{font-size:11.5px;color:var(--tx2)}
+
+.mode-list{display:flex;flex-direction:column;gap:8px}
 .mode-card{
-  display:flex;align-items:center;gap:13px;
-  padding:13px 14px;border-radius:14px;text-align:left;
+  display:flex;align-items:center;gap:12px;
+  padding:11px 13px;border-radius:14px;text-align:left;
   background:var(--card);border:1px solid var(--bd-col);
   box-shadow:0 3px 0 rgba(0,0,0,.22);
 }
 .mode-card:active{transform:translateY(2px);background:var(--card2)}
 .mode-ico{
-  width:48px;height:48px;border-radius:12px;flex-shrink:0;
-  display:grid;place-items:center;
-  background:var(--bg2);border:1px solid var(--bd-col);
+  width:44px;height:44px;border-radius:11px;flex-shrink:0;
+  display:grid;place-items:center;background:var(--bg2);border:1px solid var(--bd-col);
 }
 .mode-meta{flex:1;min-width:0}
-.mode-meta b{display:block;font-size:15.5px;font-weight:800;margin-bottom:2px}
-.mode-meta span{display:block;font-size:12.5px;color:var(--tx2)}
-.mode-arr{width:18px;height:18px;color:var(--tx2);flex-shrink:0}
+.mode-meta b{display:block;font-size:15px;font-weight:800;margin-bottom:1px}
+.mode-meta span{display:block;font-size:12px;color:var(--tx2)}
+.mode-arr{width:17px;height:17px;color:var(--tx2);flex-shrink:0}
 
-/* ================= SCREEN 2: SETUP / BOTS ================= */
+/* ================= SETUP SCREEN ================= */
 .setup-tabs{
   display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-  padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid var(--bd-col);
-  flex-shrink:0;
+  padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid var(--bd-col);flex-shrink:0;
 }
 .setup-tab{
   display:flex;align-items:center;justify-content:center;gap:6px;
   padding:9px 6px;border-radius:10px;font-size:13px;font-weight:800;
-  background:var(--card);color:var(--tx2);border:1px solid transparent;
+  background:var(--card);color:var(--tx2);
 }
 .setup-tab.on{background:var(--ac);color:#fff;box-shadow:0 2px 0 var(--ac2)}
-
-.setup-scroll{
-  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:14px 14px 18px;
-  display:flex;flex-direction:column;gap:14px;
-  max-width:540px;width:100%;margin:0 auto;
-}
-.setup-pane{display:none;flex-direction:column;gap:14px}
+.setup-pane{display:none;flex-direction:column;gap:12px}
 .setup-pane.on{display:flex}
 
 .bot-spotlight{
-  display:flex;align-items:center;gap:14px;
-  padding:14px;border-radius:16px;
+  display:flex;align-items:center;gap:12px;padding:12px;border-radius:15px;
   background:var(--bg2);border:1px solid var(--bd-col);
 }
-.bot-ava-lg{
-  width:64px;height:64px;border-radius:14px;flex-shrink:0;
-  overflow:hidden;border:2px solid var(--ac);background:var(--card);
-}
+.bot-ava-lg{width:60px;height:60px;border-radius:13px;flex-shrink:0;overflow:hidden;border:2px solid var(--ac);background:var(--card)}
 .bot-ava-lg svg{width:100%;height:100%;display:block}
 .bot-spot-info{flex:1;min-width:0}
 .bot-spot-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.bot-spot-top b{font-size:18px;font-weight:900}
-.elo-pill{
-  font-size:12px;font-weight:800;padding:2px 8px;border-radius:7px;
-  background:rgba(129,182,76,.2);color:#a8e06c;
-}
-.bot-quote{
-  font-size:12.5px;color:var(--tx2);font-style:italic;
-  background:var(--card);padding:6px 10px;border-radius:10px;
-}
+.bot-spot-top b{font-size:17px;font-weight:900}
+.elo-pill{font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:7px;background:rgba(129,182,76,.2);color:#a8e06c}
+.bot-quote{font-size:12px;color:var(--tx2);font-style:italic;background:var(--card);padding:6px 9px;border-radius:9px}
 
-.bot-list{display:flex;flex-direction:column;gap:8px}
+.bot-list{display:flex;flex-direction:column;gap:7px}
 .bot-item{
-  display:flex;align-items:center;gap:12px;
-  padding:10px 12px;border-radius:13px;text-align:left;
+  display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:12px;text-align:left;
   background:var(--card);border:2px solid transparent;
 }
 .bot-item.on{border-color:var(--ac);background:rgba(129,182,76,.12)}
-.bot-ava-sm{width:44px;height:44px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg2)}
+.bot-ava-sm{width:42px;height:42px;border-radius:10px;overflow:hidden;flex-shrink:0;background:var(--bg2)}
 .bot-ava-sm svg{width:100%;height:100%;display:block}
 .bot-item-meta{flex:1;min-width:0}
-.bot-item-meta b{font-size:15px;font-weight:800}
-.bot-item-meta .sub{display:block;font-size:12px;color:var(--tx2);margin-top:1px}
-.diff-tag{
-  font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;
-  background:var(--bg2);color:var(--tx2);white-space:nowrap;
-}
+.bot-item-meta b{font-size:14.5px;font-weight:800}
+.bot-item-meta .sub{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px}
+.diff-tag{font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;background:var(--bg2);color:var(--tx2);white-space:nowrap}
 .bot-item.on .diff-tag{background:var(--ac);color:#fff}
 
 .side-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .side-btn{
-  display:flex;flex-direction:column;align-items:center;gap:5px;
-  padding:11px 6px;border-radius:12px;
-  background:var(--card);border:2px solid transparent;font-size:13px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;
+  background:var(--card);border:2px solid transparent;font-size:12.5px;font-weight:700;
 }
 .side-btn.on{border-color:var(--ac);background:rgba(129,182,76,.14)}
-.side-ico{width:32px;height:32px;display:grid;place-items:center}
-.side-ico img,.side-ico svg{width:30px;height:30px;display:block;object-fit:contain}
+.side-ico{width:30px;height:30px;display:grid;place-items:center}
+.side-ico img,.side-ico svg{width:28px;height:28px;display:block;object-fit:contain}
 
 .time-chips{display:flex;flex-wrap:wrap;gap:7px}
 .tchip{
-  flex:1 1 28%;padding:9px 8px;border-radius:10px;text-align:center;
-  background:var(--card);border:2px solid transparent;font-size:13px;font-weight:700;
+  flex:1 1 28%;padding:8px 6px;border-radius:10px;text-align:center;
+  background:var(--card);border:2px solid transparent;font-size:12.5px;font-weight:700;
 }
 .tchip.on{border-color:var(--ac);background:rgba(129,182,76,.14);color:var(--tx)}
 
-.setup-footer{
-  padding:10px 14px 14px;background:var(--bg2);
-  border-top:1px solid var(--bd-col);flex-shrink:0;
-}
+.setup-footer{padding:10px 14px 14px;background:var(--bg2);border-top:1px solid var(--bd-col);flex-shrink:0}
 .setup-footer-in{max-width:540px;margin:0 auto}
 
 .card-box{
-  background:var(--card);border:1px solid var(--bd-col);border-radius:14px;padding:14px;
+  background:var(--card);border:1px solid var(--bd-col);border-radius:14px;padding:13px;
   display:flex;flex-direction:column;gap:10px;
 }
 .card-head-row{display:flex;align-items:center;gap:10px}
 .toggle-row{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:8px 0;border-bottom:1px solid var(--bd-col);font-size:14px;font-weight:600;
+  padding:7px 0;border-bottom:1px solid var(--bd-col);font-size:13.5px;font-weight:600;
 }
 .toggle-row:last-child{border-bottom:0;padding-bottom:2px}
 
 .room-code-box{
   display:none;align-items:center;justify-content:space-between;gap:10px;
-  background:var(--bg2);border:1px dashed var(--ac);border-radius:12px;padding:12px 14px;
+  background:var(--bg2);border:1px dashed var(--ac);border-radius:12px;padding:11px 13px;
 }
 .room-code-box.show{display:flex}
-.room-code-val{font:900 24px/1 monospace;letter-spacing:.14em;color:#a8e06c;user-select:text;-webkit-user-select:text}
+.room-code-val{font:900 22px/1 monospace;letter-spacing:.14em;color:#a8e06c;user-select:text;-webkit-user-select:text}
+.inp{
+  width:100%;padding:11px 12px;border-radius:10px;
+  background:var(--bg2);border:1px solid var(--bd-col);
+  color:var(--tx);font-size:14.5px;font-weight:600;
+  user-select:text;-webkit-user-select:text;
+}
+.inp:focus{outline:none;border-color:var(--ac)}
 .inp-code{
-  flex:1;min-width:0;padding:12px;border-radius:11px;
+  flex:1;min-width:0;padding:11px;border-radius:10px;
   background:var(--bg2);border:1px solid var(--bd-col);
   color:var(--tx);font-weight:800;font-size:16px;
   text-transform:uppercase;text-align:center;letter-spacing:.12em;
   user-select:text;-webkit-user-select:text;
 }
-.net-msg{font-size:13.5px;color:#a8e06c;text-align:center;min-height:20px;font-weight:600;user-select:text;-webkit-user-select:text}
+.net-msg{font-size:13px;color:#a8e06c;text-align:center;min-height:18px;font-weight:600;user-select:text;-webkit-user-select:text}
 
-/* ================= SCREEN 3: GAME SCREEN (60 FPS) ================= */
+/* ================= PROFILE & VERIFICATION SCREEN ================= */
+.prof-header-card{
+  border-radius:16px;padding:16px;
+  background:linear-gradient(135deg,#262421,#36332e);
+  border:1px solid var(--bd-col);
+  display:flex;align-items:center;gap:13px;
+}
+.prof-ava-big{
+  width:58px;height:58px;border-radius:14px;background:var(--card);
+  border:2px solid var(--ac);display:grid;place-items:center;font-size:28px;flex-shrink:0;
+}
+.prof-meta{flex:1;min-width:0}
+.prof-meta h2{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:900;flex-wrap:wrap}
+.prof-meta p{font-size:12.5px;color:var(--tx2);margin-top:2px}
+.badge-ver{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;
+  background:rgba(38,194,163,.2);color:var(--bril);
+}
+.badge-unver{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;
+  background:rgba(255,255,255,.08);color:var(--tx2);
+}
+.field-lbl{font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:4px;display:block}
+.field-err{font-size:12px;font-weight:700;color:#f87171;min-height:16px}
+.field-ok{font-size:12px;font-weight:700;color:var(--bril);min-height:16px}
+
+/* ================= PUZZLES & LESSONS LIST ================= */
+.list-card{
+  display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:13px;
+  text-align:left;background:var(--card);border:1px solid var(--bd-col);
+}
+.list-card:active{background:var(--card2)}
+.list-card.done{border-color:rgba(129,182,76,.45)}
+.list-num{
+  width:38px;height:38px;border-radius:10px;background:var(--bg2);
+  display:grid;place-items:center;font-size:15px;font-weight:900;color:var(--tx2);flex-shrink:0;
+}
+.list-card.done .list-num{background:var(--ac);color:#fff}
+.list-meta{flex:1;min-width:0}
+.list-meta b{display:block;font-size:14.5px;font-weight:800}
+.list-meta span{display:block;font-size:12px;color:var(--tx2);margin-top:1px}
+.tag-pill{
+  font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;
+  background:var(--bg2);color:var(--tx2);white-space:nowrap;
+}
+.tag-pill.bril{background:rgba(38,194,163,.2);color:var(--bril)}
+
+/* ================= GAME SCREEN (60 FPS) ================= */
 .game-wrap{
   flex:1;display:flex;flex-direction:column;align-items:center;
   justify-content:space-between;
-  padding:6px 0 8px;gap:5px;min-height:0;
+  padding:5px 0 7px;gap:4px;min-height:0;
 }
 .game-top-bar{
   width:100%;height:46px;padding:0 10px;
@@ -299,75 +391,71 @@ button{border:0;cursor:pointer;background:none}
   background:var(--bg2);border-bottom:1px solid var(--bd-col);flex-shrink:0;
 }
 .game-title-pill{
-  font-size:13.5px;font-weight:800;color:var(--tx2);
+  font-size:13px;font-weight:800;color:var(--tx2);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .game-top-actions{display:flex;gap:6px}
 
-.pl,#moves,#st,#bar,#ev,#nav{width:var(--bd);min-width:300px}
+.pl,#moves,#st,#bar,#ev,#nav,#puzBar{width:var(--bd);min-width:300px}
 
-/* Eval Bar (GPU scaleX transform) */
 #ev{
-  height:14px;background:#1f1d1b;border-radius:5px;overflow:hidden;
+  height:13px;background:#1f1d1b;border-radius:5px;overflow:hidden;
   position:relative;border:1px solid var(--bd-col);flex-shrink:0;
 }
 #ev i{
   display:block;width:100%;height:100%;background:#ecebe8;
   transform-origin:left center;transform:scaleX(.5);
-  transition:transform .28s ease-out;
-  will-change:transform;
+  transition:transform .28s ease-out;will-change:transform;
 }
 #ev span{
   position:absolute;right:6px;top:50%;transform:translateY(-50%);
-  font:800 10px/1 system-ui;color:#81b64c;
-  text-shadow:0 1px 2px #000;
+  font:800 10px/1 system-ui;color:#81b64c;text-shadow:0 1px 2px #000;
 }
 
-/* Player Strip */
 .pl{
-  display:flex;align-items:center;gap:9px;height:44px;flex-shrink:0;
-  padding:4px 6px;border-radius:10px;
+  display:flex;align-items:center;gap:8px;height:40px;flex-shrink:0;
+  padding:3px 5px;border-radius:9px;
 }
 .pl-ava{
-  width:36px;height:36px;border-radius:8px;overflow:hidden;flex-shrink:0;
+  width:34px;height:34px;border-radius:8px;overflow:hidden;flex-shrink:0;
   background:var(--card);border:1px solid var(--bd-col);display:grid;place-items:center;
 }
-.pl-ava svg{width:100%;height:100%;display:block}
+.pl-ava svg,.pl-ava img{width:100%;height:100%;display:block;object-fit:cover}
 .pl-info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.pl-name-row{display:flex;align-items:center;gap:6px}
-.pl-name-row b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pl-elo{font-size:11px;font-weight:700;color:var(--tx2);background:var(--bg2);padding:1px 5px;border-radius:5px}
+.pl-name-row{display:flex;align-items:center;gap:5px}
+.pl-name-row b{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-elo{font-size:10.5px;font-weight:700;color:var(--tx2);background:var(--bg2);padding:1px 5px;border-radius:5px}
 .cap{
-  font-size:12.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;
-  text-overflow:ellipsis;min-height:16px;display:flex;align-items:center;gap:2px;
+  font-size:12px;color:var(--tx2);white-space:nowrap;overflow:hidden;
+  text-overflow:ellipsis;min-height:15px;display:flex;align-items:center;gap:2px;
 }
-.cap .adv{font-size:11.5px;font-weight:800;color:var(--ac);margin-left:3px}
+.cap .adv{font-size:11px;font-weight:800;color:var(--ac);margin-left:3px}
 .clk{
-  font:800 18px/1 system-ui;font-variant-numeric:tabular-nums;
-  padding:8px 11px;border-radius:8px;min-width:74px;text-align:center;
+  font:800 17px/1 system-ui;font-variant-numeric:tabular-nums;
+  padding:7px 10px;border-radius:8px;min-width:70px;text-align:center;
   background:var(--bg2);color:var(--tx2);border:1px solid var(--bd-col);
 }
 .clk.on{background:#fff;color:#1b1a18;border-color:transparent}
 .clk.low{background:#d93636;color:#fff}
 
-/* HIGH-FPS CHESSBOARD */
+/* 60 FPS BOARD */
 #board{
   width:var(--bd);height:var(--bd);
   display:grid;grid-template:repeat(8,1fr)/repeat(8,1fr);
-  border-radius:6px;overflow:hidden;
-  touch-action:none;flex-shrink:0;
+  border-radius:6px;overflow:hidden;touch-action:none;flex-shrink:0;
   contain:strict;
 }
 .sq{
   position:relative;display:flex;align-items:center;justify-content:center;
-  background:var(--l);min-width:0;min-height:0;
-  contain:layout style paint;
+  background:var(--l);min-width:0;min-height:0;contain:layout style paint;
 }
 .sq.d{background:var(--dk)}
 .sq.last{background:var(--last-l)}
 .sq.d.last{background:var(--last-d)}
 .sq.sel{background:var(--sel-l)}
 .sq.d.sel{background:var(--sel-d)}
+.sq.bril-sq{background:#52d1ba}
+.sq.d.bril-sq{background:#239c86}
 .sq.chk{background:radial-gradient(circle,#ff3b3b 18%,rgba(220,38,38,.82) 60%,transparent 86%),var(--dk)}
 .sq.thr{outline:3px solid #e5484d;outline-offset:-3px}
 .sq.hint,.sq.pend{outline:4px solid var(--ac);outline-offset:-4px}
@@ -377,69 +465,84 @@ button{border:0;cursor:pointer;background:none}
 .sq .co.f{left:auto;top:auto;right:3px;bottom:2px}
 #board.show-co .sq .co.vis{display:block}
 
-/* Move hint dot / capture ring */
-.dot{
-  position:absolute;pointer-events:none;display:none;border-radius:50%;z-index:2;
-}
+.dot{position:absolute;pointer-events:none;display:none;border-radius:50%;z-index:2}
 .sq.mv .dot{display:block;width:30%;height:30%;background:rgba(0,0,0,.20)}
 .sq.tk .dot{display:block;inset:5%;border:4.5px solid rgba(0,0,0,.20)}
 
-/* Pre-rendered PNG Pieces */
-.pc-img{
-  width:90%;height:90%;object-fit:contain;display:none;
-  pointer-events:none;z-index:1;
-  will-change:transform;
-}
+.pc-img{width:90%;height:90%;object-fit:contain;display:none;pointer-events:none;z-index:1;will-change:transform}
 .pc-img.vis{display:block}
 #board.face .pc-img.b-rot{transform:rotate(180deg)}
 
-/* GPU-composited Drag Ghost */
-#ghost{
-  position:fixed;left:0;top:0;z-index:30;display:none;
-  pointer-events:none;object-fit:contain;
-  will-change:transform;
-}
+#ghost{position:fixed;left:0;top:0;z-index:30;display:none;pointer-events:none;object-fit:contain;will-change:transform}
 
-/* Badge (review / checkmate) */
 .badge{
-  position:absolute;right:2px;top:2px;width:40%;height:40%;border-radius:50%;
+  position:absolute;right:1px;top:1px;width:42%;height:42%;border-radius:50%;
   display:none;align-items:center;justify-content:center;
   font:900 11px/1 system-ui;color:#fff;z-index:3;pointer-events:none;
 }
 .badge.vis{display:flex}
 
-/* Move history strip */
 #moves{
-  display:flex;align-items:center;gap:4px;overflow-x:auto;height:30px;
+  display:flex;align-items:center;gap:4px;overflow-x:auto;height:28px;
   white-space:nowrap;scrollbar-width:none;
   background:var(--bg2);border-radius:8px;padding:3px 6px;
   border:1px solid var(--bd-col);flex-shrink:0;
 }
 #moves::-webkit-scrollbar{display:none}
-#moves span{padding:3px 7px;border-radius:6px;font-size:12.5px;font-weight:700;color:var(--tx2);cursor:pointer}
+#moves span{padding:2px 6px;border-radius:6px;font-size:12px;font-weight:700;color:var(--tx2);cursor:pointer}
 #moves .cur{background:var(--ac);color:#fff}
+#moves .op-tag{color:#a8e06c;font-size:11px;margin-right:4px;padding:2px 5px;background:rgba(129,182,76,.14)}
 
-#st{text-align:center;min-height:18px;font-size:12.5px;font-weight:700;color:var(--tx2);flex-shrink:0}
+#st{text-align:center;min-height:17px;font-size:12px;font-weight:700;color:var(--tx2);flex-shrink:0}
 
-/* CLEAN 4-BUTTON BOTTOM DOCK */
-#bar{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;flex-shrink:0;
-}
-#bar button{
-  padding:7px 4px;border-radius:11px;
+#bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;flex-shrink:0}
+#bar button.dim{opacity:.42}
+#bar button span{font-size:10px}
+#bar button,#puzBar button{
+  padding:6px 4px;border-radius:11px;
   background:var(--bg2);border:1px solid var(--bd-col);
   color:var(--tx2);font-size:11px;font-weight:700;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
 }
-#bar button:active{transform:scale(.94);background:var(--card);color:var(--tx)}
+#bar button:active,#puzBar button:active{transform:scale(.94);background:var(--card);color:var(--tx)}
+
+#puzBar{display:none;grid-template-columns:repeat(3,1fr);gap:7px;flex-shrink:0}
+#puzBar button.next-on{background:var(--ac);color:#fff;border-color:transparent}
 
 #nav{display:none;grid-template-columns:repeat(4,1fr);gap:6px;flex-shrink:0}
 #nav button{
-  padding:10px 4px;border-radius:10px;background:var(--card);
+  padding:9px 4px;border-radius:10px;background:var(--card);
   border:1px solid var(--bd-col);font-size:13px;font-weight:800;
   display:flex;align-items:center;justify-content:center;gap:5px;
 }
-#nav button:active{transform:scale(.95)}
+
+/* BRILLIANT MOVE REPORT POPUP */
+#brilModal{
+  position:fixed;inset:0;z-index:28;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,0,0,.74);
+}
+.bril-card{
+  width:min(340px,100%);background:var(--bg2);border-radius:18px;
+  border:2px solid var(--bril);overflow:hidden;text-align:center;
+}
+.bril-top{
+  background:linear-gradient(135deg,#26c2a3,#136f5d);
+  padding:16px 14px 12px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.bril-badge-lg{
+  width:56px;height:56px;border-radius:50%;background:#fff;color:#12806a;
+  display:grid;place-items:center;font:900 28px/1 system-ui;
+}
+.bril-body{padding:14px;display:flex;flex-direction:column;gap:11px;align-items:center}
+.bril-billy-row{
+  display:flex;align-items:center;gap:10px;text-align:left;width:100%;
+  background:var(--card);padding:10px;border-radius:12px;
+}
+.bril-billy-row img{width:50px;height:50px;border-radius:10px;object-fit:cover;border:1.5px solid var(--bril);flex-shrink:0}
+.bril-billy-row b{display:block;font-size:12px;color:var(--bril);margin-bottom:2px}
+.bril-billy-row span{font-size:12.5px;color:var(--tx);line-height:1.25}
 
 /* GAME OVER & REVIEW MODAL */
 #end{
@@ -449,38 +552,195 @@ button{border:0;cursor:pointer;background:none}
 }
 .end-card{
   width:min(360px,100%);max-height:88dvh;overflow-y:auto;
-  background:var(--bg2);border-radius:18px;
-  border:1px solid var(--bd-col);
-  display:flex;flex-direction:column;align-items:center;text-align:center;
-  overflow-x:hidden;
+  background:var(--bg2);border-radius:18px;border:1px solid var(--bd-col);
+  display:flex;flex-direction:column;align-items:center;text-align:center;overflow-x:hidden;
 }
 .end-banner{
-  width:100%;padding:18px 16px 14px;
-  display:flex;flex-direction:column;align-items:center;gap:6px;
+  width:100%;padding:16px 14px 12px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
 }
 #end.win .end-banner{background:linear-gradient(135deg,#81b64c,#4f7d28);color:#fff}
 #end.lose .end-banner{background:linear-gradient(135deg,#c93b3b,#7c1f1f);color:#fff}
 #end.draw .end-banner{background:linear-gradient(135deg,#56534e,#34322e);color:#fff}
-.end-banner h2{font-size:24px;font-weight:900}
-.end-banner p{font-size:13px;opacity:.92}
-.end-body{
-  width:100%;padding:16px;display:flex;flex-direction:column;align-items:center;gap:11px;
-}
+.end-banner h2{font-size:23px;font-weight:900}
+.end-banner p{font-size:12.5px;opacity:.92}
+.end-body{width:100%;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .acc{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
-.acc span{
-  background:var(--card);border-radius:12px;padding:10px;
-  font-size:12px;color:var(--tx2);font-weight:700;
-}
-.acc b{display:block;font-size:26px;font-weight:900;color:var(--tx);margin-top:2px}
-.end-body svg{width:100%;height:84px;border-radius:10px;border:1px solid var(--bd-col)}
-.end-body table{width:100%;font-size:13px;border-collapse:collapse}
-.end-body td{padding:4px 8px;border-bottom:1px solid var(--bd-col)}
+.acc span{background:var(--card);border-radius:12px;padding:9px;font-size:12px;color:var(--tx2);font-weight:700}
+.acc b{display:block;font-size:25px;font-weight:900;color:var(--tx);margin-top:2px}
+.end-body svg{width:100%;height:80px;border-radius:10px;border:1px solid var(--bd-col)}
+.end-body table{width:100%;font-size:12.5px;border-collapse:collapse}
+.end-body td{padding:3.5px 8px;border-bottom:1px solid var(--bd-col)}
 .end-body td:first-child{text-align:left;font-weight:800}
 .end-body td:last-child{text-align:right;font-weight:800}
 
-/* SETTINGS BOTTOM SHEET */
+
+/* ================= DEV ACCOUNT, CUSTOM BADGES & ADMIN PANEL ================= */
+.dev-badge-inline{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:18px;height:18px;vertical-align:middle;flex-shrink:0;
+}
+.dev-badge-inline svg{width:100%;height:100%;display:block}
+.dev-title-tag{
+  display:inline-flex;align-items:center;
+  font-size:10px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;
+  padding:2px 6px;border-radius:6px;
+  background:linear-gradient(135deg,#f59e0b,#d97706);color:#1a1000;
+  white-space:nowrap;flex-shrink:0;
+}
+.nc-gold{color:#facc15!important}
+.nc-bril{color:#26c2a3!important}
+.nc-em{color:#81b64c!important}
+.nc-ruby{color:#f87171!important}
+.nc-neon{color:#c084fc!important}
+.nc-grad{
+  background:linear-gradient(90deg,#facc15,#26c2a3,#81b64c);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.prof-pill.is-dev{border-color:rgba(250,204,21,.55);background:linear-gradient(90deg,#3a3425,#2c2a26)}
+.dev-entry-btn{
+  display:none;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:12px 14px;border-radius:13px;
+  font-size:14.5px;font-weight:900;color:#1a1200;
+  background:linear-gradient(135deg,#facc15,#f59e0b);
+  box-shadow:0 4px 0 #b45309;
+}
+.dev-entry-btn.show{display:flex}
+.dev-entry-btn:active{transform:translateY(3px)}
+
+/* DEV Panel Tabs & Cards */
+.dev-tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  padding:10px 14px 8px;background:var(--bg2);border-bottom:1px solid var(--bd-col);flex-shrink:0;
+}
+.dev-tab{
+  padding:9px 6px;border-radius:10px;font-size:12.5px;font-weight:800;
+  background:var(--card);color:var(--tx2);
+}
+.dev-tab.on{background:#f59e0b;color:#1a1000;box-shadow:0 2px 0 #b45309}
+.dev-pane{display:none;flex-direction:column;gap:12px}
+.dev-pane.on{display:flex}
+
+.badge-picker{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.bp-item{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:8px 4px;border-radius:11px;background:var(--bg2);
+  border:2px solid transparent;font-size:10px;font-weight:700;color:var(--tx2);
+}
+.bp-item.on{border-color:#facc15;background:rgba(250,204,21,.14);color:#fff}
+.bp-item svg{width:28px;height:28px;display:block}
+
+.color-picker-row{display:flex;flex-wrap:wrap;gap:7px}
+.cp-chip{
+  flex:1 1 28%;padding:8px 6px;border-radius:10px;text-align:center;
+  background:var(--bg2);border:2px solid transparent;font-size:12px;font-weight:800;
+}
+.cp-chip.on{border-color:#facc15;background:rgba(250,204,21,.14)}
+
+.reason-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rchip{
+  padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:700;
+  background:var(--bg2);border:1px solid var(--bd-col);color:var(--tx2);
+}
+.rchip.on{border-color:#ef4444;background:rgba(239,68,68,.18);color:#fca5a5}
+
+.adm-row{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 11px;border-radius:11px;background:var(--bg2);border:1px solid var(--bd-col);
+}
+.adm-row-info{flex:1;min-width:0}
+.adm-row-info b{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:800;flex-wrap:wrap}
+.adm-row-info span{display:block;font-size:11.5px;color:var(--tx2);margin-top:2px}
+.adm-btn{
+  padding:7px 11px;border-radius:9px;font-size:12px;font-weight:800;flex-shrink:0;
+}
+.adm-btn.ban{background:#dc2626;color:#fff}
+.adm-btn.unban{background:#22c55e;color:#052e16}
+.ac-warn{
+  display:inline-flex;align-items:center;font-size:10px;font-weight:800;
+  padding:1px 6px;border-radius:6px;background:rgba(239,68,68,.2);color:#fca5a5;
+}
+
+/* DEV Unlock Modal & Full-Screen Ban Lockout */
+#devLoginModal,#banModal{
+  position:fixed;inset:0;z-index:40;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,0,0,.84);
+}
+#banModal{z-index:60}
+.ban-card{
+  width:min(360px,100%);background:var(--bg2);border-radius:18px;
+  border:2px solid #dc2626;overflow:hidden;text-align:center;
+}
+.ban-top{
+  background:linear-gradient(135deg,#dc2626,#7f1d1d);
+  padding:18px 16px 14px;color:#fff;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.ban-body{padding:16px;display:flex;flex-direction:column;gap:11px}
+.ban-reason-box{
+  background:var(--card);border:1px solid rgba(239,68,68,.35);
+  border-radius:12px;padding:11px;font-size:13.5px;font-weight:700;color:#fca5a5;
+}
+
+
+/* ================= DRAW / RESIGN MODAL & COACH VOICE STUDIO ================= */
+#actModal{
+  position:fixed;inset:0;z-index:35;display:none;
+  align-items:center;justify-content:center;padding:18px;
+  background:rgba(0,0,0,.78);
+}
+.act-card{
+  width:min(340px,100%);background:var(--bg2);border-radius:18px;
+  border:2px solid var(--ac);overflow:hidden;text-align:center;
+}
+.act-card.danger-card{border-color:#dc2626}
+.act-top{
+  padding:16px 14px 12px;color:#fff;
+  background:linear-gradient(135deg,#81b64c,#45753c);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.act-card.danger-card .act-top{background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+.act-body{padding:14px;display:flex;flex-direction:column;gap:9px}
+
+.voice-preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:6px}
+.vp-card{
+  display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:11px;
+  background:var(--card);border:2px solid transparent;text-align:left;
+}
+.vp-card.on{border-color:var(--ac);background:rgba(129,182,76,.14)}
+.vp-card b{font-size:13px;font-weight:800}
+.vp-card span{font-size:11px;color:var(--tx2)}
+
+.slider-box{
+  display:flex;flex-direction:column;gap:5px;
+  padding:9px 11px;border-radius:11px;background:var(--card);
+}
+.slider-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700}
+.slider-box input[type=range]{width:100%;accent-color:var(--ac)}
+
+.vclip-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.vclip-row{
+  display:flex;align-items:center;gap:7px;
+  padding:8px 10px;border-radius:10px;background:var(--card);
+  border:1px solid var(--bd-col);
+}
+.vclip-row.has-custom{border-color:rgba(38,194,163,.5)}
+.vclip-meta{flex:1;min-width:0}
+.vclip-meta b{display:block;font-size:12.5px;font-weight:800}
+.vclip-meta span{display:block;font-size:10.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vclip-row.has-custom .vclip-meta span{color:var(--bril)}
+.vmini{
+  padding:6px 9px;border-radius:8px;font-size:11.5px;font-weight:800;
+  background:var(--bg2);color:var(--tx);border:1px solid var(--bd-col);flex-shrink:0;
+}
+.vmini:active{transform:scale(.94)}
+.vmini.up{background:var(--ac);color:#fff;border-color:transparent}
+.vmini.del{background:#991b1b;color:#fff;border-color:transparent}
+
+/* SETTINGS SHEET */
 .ov{
-  position:fixed;inset:0;background:rgba(0,0,0,.70);
+  position:fixed;inset:0;background:rgba(0,0,0,.72);
   display:none;align-items:flex-end;justify-content:center;z-index:20;
 }
 .sheet{
@@ -495,15 +755,9 @@ button{border:0;cursor:pointer;background:none}
   border-bottom:1px solid var(--bd-col);
 }
 #tabs{display:flex;flex:1;gap:6px}
-#tabs button{
-  flex:1;font-size:13px;font-weight:800;padding:9px 8px;border-radius:9px;
-  background:var(--card);color:var(--tx2);
-}
+#tabs button{flex:1;font-size:13px;font-weight:800;padding:9px 8px;border-radius:9px;background:var(--card);color:var(--tx2)}
 #tabs button.go{background:var(--ac);color:#fff}
-#bClose{
-  width:36px;height:36px;border-radius:10px;background:var(--card);
-  display:grid;place-items:center;flex-shrink:0;
-}
+#bClose{width:36px;height:36px;border-radius:10px;background:var(--card);display:grid;place-items:center;flex-shrink:0}
 h3{margin:14px 0 6px;font-size:13.5px;font-weight:800;color:var(--ac)}
 label.opt-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -517,32 +771,24 @@ input[type=checkbox]{
 }
 input[type=checkbox]:checked{background-position:right;background-color:var(--ac)}
 textarea{
-  width:100%;height:78px;margin-top:8px;border-radius:10px;padding:10px;
+  width:100%;height:76px;margin-top:8px;border-radius:10px;padding:10px;
   background:var(--bg);border:1px solid var(--bd-col);color:var(--tx);
   font-family:monospace;font-size:12px;user-select:text;-webkit-user-select:text;
 }
+select.inp{appearance:auto}
 .wide{width:100%;margin-top:8px}
 
-/* Promotion Modal */
 #promo{align-items:center}
-#promo div{
-  display:flex;gap:10px;background:var(--bg2);padding:14px;
-  border-radius:16px;border:1px solid var(--bd-col);
-}
-#promo button{
-  width:66px;height:66px;border-radius:12px;background:var(--card);
-  display:grid;place-items:center;padding:5px;
-}
+#promo div{display:flex;gap:10px;background:var(--bg2);padding:14px;border-radius:16px;border:1px solid var(--bd-col)}
+#promo button{width:64px;height:64px;border-radius:12px;background:var(--card);display:grid;place-items:center;padding:5px}
 #promo button img{width:100%;height:100%;object-fit:contain}
 
-/* Toast */
 #toast{
   position:fixed;top:calc(12px + env(safe-area-inset-top));left:50%;
   transform:translate3d(-50%,-80px,0);
   background:#1c1b19;color:#fff;border:1px solid var(--ac);
   padding:8px 16px;border-radius:99px;font-size:13px;font-weight:700;
-  z-index:50;transition:transform .2s ease-out;white-space:nowrap;
-  will-change:transform;
+  z-index:50;transition:transform .2s ease-out;white-space:nowrap;will-change:transform;
 }
 #toast.show{transform:translate3d(-50%,0,0)}
 </style>
@@ -558,25 +804,43 @@ textarea{
       </div>
       <span>Шахматы</span>
     </div>
-    <button class="icon-btn" id="homeSettings" aria-label="Настройки">
-      <img class="ic ic-24" src="icons/settings.png" alt="">
-    </button>
+    <div class="top-right">
+      <button class="prof-pill" id="homeProfile">
+        <span id="homeFlag">🇷🇺</span>
+        <span id="homeBadges" style="display:inline-flex;gap:2px;align-items:center"></span>
+        <span class="pn" id="homeNick">Игрок</span>
+        <span class="v-chk" id="homeVer" style="display:none">✓</span>
+      </button>
+      <button class="icon-btn" id="homeSettings" aria-label="Настройки">
+        <img class="ic ic-24" src="icons/settings.png" alt="">
+      </button>
+    </div>
   </header>
 
-  <div class="home-scroll">
-    <div class="hero-card">
-      <div class="hero-board" id="heroBoard"></div>
-      <div class="hero-txt">
-        <div class="hero-tag">CHESS CLUB</div>
-        <h1>Готов к новой партии?</h1>
-        <p>Выбирай уровень бота, играй вдвоём или по сети с другом.</p>
+  <div class="scroll-body">
+    <!-- Coach Billy Hero Card -->
+    <div class="billy-hero">
+      <img class="billy-hero-img" src="coach/billy_card.jpg" alt="Тренер Билли">
+      <div class="billy-hero-txt">
+        <div class="billy-tag">COACH BILLY • EN + RU</div>
+        <h2>Тренер Билли на связи</h2>
+        <p id="homeBillySub">«Добро пожаловать в зал, боец! Время качать шахматный рейтинг.»</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="billy-speak-mini" id="btnBillyGreet" style="margin-top:0">
+            <img class="ic ic-18" src="icons/sound.png" alt=""><span>Послушать</span>
+          </button>
+          <button class="billy-speak-mini" id="btnOpenVoices" style="margin-top:0;background:rgba(129,182,76,.22);color:#c3f093">
+            <span>Голоса тренера</span>
+          </button>
+        </div>
       </div>
     </div>
 
     <div class="stats-row">
       <div class="stat-box"><b id="stGames">0</b><span>Партий</span></div>
       <div class="stat-box"><b id="stWins" style="color:var(--ac)">0</b><span>Побед</span></div>
-      <div class="stat-box"><b id="stRate">0%</b><span>Винрейт</span></div>
+      <div class="stat-box"><b id="stBril" style="color:var(--bril)">0</b><span>Бриллиант !!</span></div>
+      <div class="stat-box"><b id="stPuz">800</b><span>Задачи ELO</span></div>
     </div>
 
     <div class="resume-card" id="resumeCard">
@@ -587,15 +851,41 @@ textarea{
       <button class="resume-btn" id="btnResume">Продолжить</button>
     </div>
 
+    <button class="dev-entry-btn" id="homeDevBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+      <span>Панель Создателя (DEV)</span>
+    </button>
+
     <button class="btn-3d" id="btnPlayMain">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
       <span>Сыграть</span>
     </button>
 
+    <div class="section-ttl">Тренировка с Билли</div>
+    <div class="quick-grid">
+      <button class="quick-card" id="goPuzzles">
+        <div class="quick-top">
+          <img class="ic ic-34" src="icons/hint.png" alt="">
+          <span class="quick-pill" id="homePuzProg">0 / 12</span>
+        </div>
+        <b>Задачи</b>
+        <span>Тактика, маты и жертвы !!</span>
+      </button>
+
+      <button class="quick-card" id="goLearn">
+        <div class="quick-top">
+          <img class="ic ic-34" src="icons/analysis.png" alt="">
+          <span class="quick-pill" id="homeLesProg">0 / 6</span>
+        </div>
+        <b>Учёба</b>
+        <span>Уроки с тренером Билли</span>
+      </button>
+    </div>
+
     <div class="section-ttl">Режимы игры</div>
     <div class="mode-list">
       <button class="mode-card" id="goBots">
-        <div class="mode-ico"><img class="ic ic-36" src="icons/bots.png" alt=""></div>
+        <div class="mode-ico"><img class="ic ic-34" src="icons/bots.png" alt=""></div>
         <div class="mode-meta">
           <b>Играть с ботами</b>
           <span>5 уровней сложности • от 250 до 2100 ELO</span>
@@ -604,7 +894,7 @@ textarea{
       </button>
 
       <button class="mode-card" id="goTwo">
-        <div class="mode-ico"><img class="ic ic-36" src="icons/two.png" alt=""></div>
+        <div class="mode-ico"><img class="ic ic-34" src="icons/two.png" alt=""></div>
         <div class="mode-meta">
           <b>Вдвоём на одном телефоне</b>
           <span>Часы, авто-переворот и режим лицом к лицу</span>
@@ -613,7 +903,7 @@ textarea{
       </button>
 
       <button class="mode-card" id="goOnline">
-        <div class="mode-ico"><img class="ic ic-36" src="icons/online.png" alt=""></div>
+        <div class="mode-ico"><img class="ic ic-34" src="icons/online.png" alt=""></div>
         <div class="mode-meta">
           <b>Играть с другом по сети</b>
           <span>Создай комнату и отправь код другу</span>
@@ -643,81 +933,54 @@ textarea{
     <button class="setup-tab" data-st="net"><img class="ic ic-20" src="icons/online.png" alt=""><span>Онлайн</span></button>
   </div>
 
-  <div class="setup-scroll">
-    <!-- PANE: BOTS -->
+  <div class="scroll-body">
     <div class="setup-pane on" id="pane-ai">
       <div class="bot-spotlight" id="botSpotlight"></div>
-
       <div>
-        <div class="section-ttl" style="margin-bottom:8px">Выбери сложность</div>
+        <div class="section-ttl" style="margin-bottom:7px">Выбери сложность</div>
         <div class="bot-list" id="botList"></div>
       </div>
-
       <div>
-        <div class="section-ttl" style="margin-bottom:8px">Я играю за</div>
+        <div class="section-ttl" style="margin-bottom:7px">Я играю за</div>
         <div class="side-row" id="sideRow"></div>
       </div>
-
       <div>
-        <div class="section-ttl" style="margin-bottom:8px">Контроль времени</div>
+        <div class="section-ttl" style="margin-bottom:7px">Контроль времени</div>
         <div class="time-chips" id="timeChipsAi"></div>
       </div>
-
       <div class="card-box">
-        <div class="toggle-row">
-          <span>Шкала оценки (Eval Bar)</span>
-          <input type="checkbox" id="qEval">
-        </div>
-        <div class="toggle-row">
-          <span>Подсвечивать возможные ходы</span>
-          <input type="checkbox" id="qDots">
-        </div>
-        <div class="toggle-row">
-          <span>Подсвечивать фигуры под боем</span>
-          <input type="checkbox" id="qThreat">
-        </div>
+        <div class="toggle-row"><span>Тренер Билли (EN голос + RU субтитры)</span><input type="checkbox" id="qCoach"></div>
+        <div class="toggle-row"><span>Шкала оценки (Eval Bar)</span><input type="checkbox" id="qEval"></div>
+        <div class="toggle-row"><span>Подсвечивать возможные ходы</span><input type="checkbox" id="qDots"></div>
+        <div class="toggle-row"><span>Подсвечивать фигуры под боем</span><input type="checkbox" id="qThreat"></div>
       </div>
     </div>
 
-    <!-- PANE: TWO PLAYERS -->
     <div class="setup-pane" id="pane-two">
       <div class="card-box">
-        <div class="card-head-row">
-          <img class="ic ic-28" src="icons/two.png" alt="">
-          <b style="font-size:16px">Игра на одном экране</b>
-        </div>
+        <div class="card-head-row"><img class="ic ic-28" src="icons/two.png" alt=""><b style="font-size:16px">Игра на одном экране</b></div>
         <p style="font-size:13px;color:var(--tx2)">Для партии с другом за одним столом. Выберите время и удобный режим отображения фигур.</p>
       </div>
       <div>
-        <div class="section-ttl" style="margin-bottom:8px">Контроль времени</div>
+        <div class="section-ttl" style="margin-bottom:7px">Контроль времени</div>
         <div class="time-chips" id="timeChipsTwo"></div>
       </div>
       <div class="card-box">
-        <div class="toggle-row">
-          <span>Переворачивать доску после хода</span>
-          <input type="checkbox" id="qAuto">
-        </div>
-        <div class="toggle-row">
-          <span>Чёрные лицом к сопернику (180°)</span>
-          <input type="checkbox" id="qFace">
-        </div>
+        <div class="toggle-row"><span>Переворачивать доску после хода</span><input type="checkbox" id="qAuto"></div>
+        <div class="toggle-row"><span>Чёрные лицом к сопернику (180°)</span><input type="checkbox" id="qFace"></div>
       </div>
     </div>
 
-    <!-- PANE: ONLINE -->
     <div class="setup-pane" id="pane-net">
       <div class="card-box">
-        <div class="card-head-row">
-          <img class="ic ic-28" src="icons/online.png" alt="">
-          <b style="font-size:16px">Создать свою комнату</b>
-        </div>
+        <div class="card-head-row"><img class="ic ic-28" src="icons/online.png" alt=""><b style="font-size:16px">Создать свою комнату</b></div>
         <p style="font-size:13px;color:var(--tx2)">Нажмите кнопку ниже — получите короткий код и отправьте его другу.</p>
-        <div style="margin-top:4px">
+        <div>
           <div class="section-ttl" style="margin-bottom:6px">Ваш цвет и время</div>
           <div class="side-row" id="sideRowNet" style="margin-bottom:10px"></div>
           <div class="time-chips" id="timeChipsNet"></div>
         </div>
-        <button class="btn-3d" id="bHost" style="margin-top:6px">Создать комнату</button>
+        <button class="btn-3d" id="bHost">Создать комнату</button>
         <div class="room-code-box" id="roomCodeBox">
           <div>
             <div style="font-size:11px;color:var(--tx2);font-weight:700">КОД КОМНАТЫ</div>
@@ -726,12 +989,11 @@ textarea{
           <button class="resume-btn" id="bCopyRoom">Копировать</button>
         </div>
       </div>
-
       <div class="card-box">
         <b style="font-size:16px">Войти в комнату друга</b>
         <div style="display:flex;gap:8px">
           <input class="inp-code" id="code" maxlength="5" placeholder="КОД" autocapitalize="characters" autocomplete="off">
-          <button class="btn-3d" id="bJoin" style="width:auto;padding:12px 20px;font-size:15px">Войти</button>
+          <button class="btn-3d" id="bJoin" style="width:auto;padding:11px 20px;font-size:15px">Войти</button>
         </div>
         <button class="btn-3d sec" id="bOff" style="display:none">Отключиться от комнаты</button>
         <div class="net-msg" id="ns"></div>
@@ -740,21 +1002,142 @@ textarea{
   </div>
 
   <div class="setup-footer" id="setupFooter">
-    <div class="setup-footer-in">
-      <button class="btn-3d" id="btnStartSetup">Играть</button>
+    <div class="setup-footer-in"><button class="btn-3d" id="btnStartSetup">Играть</button></div>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 3: PUZZLES LIST ==================== -->
+<section class="screen" id="scr-puzzles">
+  <header class="topbar">
+    <button class="back-btn" id="puzBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Главная</span>
+    </button>
+    <b style="font-size:16px">Задачи</b>
+    <span class="elo-pill" id="puzEloBadge">800 ELO</span>
+  </header>
+  <div class="scroll-body">
+    <div class="billy-hero">
+      <img class="billy-hero-img" src="coach/billy_ava.jpg" alt="Билли" style="width:68px;height:68px">
+      <div class="billy-hero-txt">
+        <div class="billy-tag">ТАКТИКА • СЕРИЯ: <span id="puzStreak">0</span></div>
+        <h2>Прокачай зрение на доске</h2>
+        <p>Решай маты, вилки, связки и бриллиантовые жертвы с Билли.</p>
+      </div>
+    </div>
+    <button class="btn-3d" id="btnNextUnsolved">Решить следующую задачу</button>
+    <div class="section-ttl">Все задачи (12)</div>
+    <div style="display:flex;flex-direction:column;gap:8px" id="puzList"></div>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 4: LEARN / LESSONS ==================== -->
+<section class="screen" id="scr-learn">
+  <header class="topbar">
+    <button class="back-btn" id="learnBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Главная</span>
+    </button>
+    <b style="font-size:16px">Учёба с Билли</b>
+    <span class="elo-pill" id="learnProgBadge">0 / 6</span>
+  </header>
+  <div class="scroll-body">
+    <div class="billy-hero">
+      <img class="billy-hero-img" src="coach/billy_card.jpg" alt="Билли" style="width:76px;height:76px">
+      <div class="billy-hero-txt">
+        <div class="billy-tag">АКАДЕМИЯ ТРЕНЕРА БИЛЛИ</div>
+        <h2>Интерактивные уроки</h2>
+        <p>Билли объясняет на английском с русскими субтитрами прямо по ходу на доске.</p>
+      </div>
+    </div>
+    <div class="section-ttl">Курс из 6 уроков</div>
+    <div style="display:flex;flex-direction:column;gap:8px" id="learnList"></div>
+  </div>
+</section>
+
+<!-- ==================== SCREEN 5: PROFILE & TELEGRAM VERIFICATION ==================== -->
+<section class="screen" id="scr-profile">
+  <header class="topbar">
+    <button class="back-btn" id="profBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Главная</span>
+    </button>
+    <b id="profTitleTap" style="font-size:16px;cursor:pointer">Профиль и Аккаунт</b>
+    <button class="icon-btn" id="btnDevKeyIcon" aria-label="DEV" title="Аккаунт Создателя">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+    </button>
+  </header>
+
+  <div class="scroll-body">
+    <div class="prof-header-card">
+      <div class="prof-ava-big" id="profFlagBig">🇷🇺</div>
+      <div class="prof-meta">
+        <h2><span id="profBadgesBig" style="display:inline-flex;gap:3px;align-items:center"></span><span id="profNameBig">Игрок</span> <span id="profDevTag" class="dev-title-tag" style="display:none">СОЗДАТЕЛЬ</span> <span id="profVerBadge" class="badge-unver">Не подтверждён</span></h2>
+        <p id="profEmailBig">Аккаунт ещё не зарегистрирован</p>
+      </div>
+    </div>
+
+    <button class="dev-entry-btn" id="profDevBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+      <span>Открыть панель Создателя (DEV)</span>
+    </button>
+
+    <div class="stats-row">
+      <div class="stat-box"><b id="pStGames">0</b><span>Партий</span></div>
+      <div class="stat-box"><b id="pStWins" style="color:var(--ac)">0</b><span>Побед</span></div>
+      <div class="stat-box"><b id="pStBril" style="color:var(--bril)">0</b><span>Бриллиант</span></div>
+      <div class="stat-box"><b id="pStLes">0/6</b><span>Уроки</span></div>
+    </div>
+
+    <div class="card-box">
+      <b style="font-size:15.5px">Личные данные</b>
+      <div>
+        <label class="field-lbl" for="inpNick">Уникальный ник (без похожих копий)</label>
+        <input class="inp" id="inpNick" maxlength="18" placeholder="Например: GrandKing" autocomplete="off">
+        <div id="nickStatus" class="field-ok" style="margin-top:4px"></div>
+      </div>
+      <div>
+        <label class="field-lbl" for="selCountry">Страна</label>
+        <select class="inp" id="selCountry"></select>
+      </div>
+      <button class="btn-3d sec" id="btnSaveProf">Сохранить профиль</button>
+    </div>
+
+    <div class="card-box" id="regCard">
+      <b style="font-size:15.5px">Регистрация и Верификация через Telegram</b>
+      <p style="font-size:12.5px;color:var(--tx2)">Чтобы подтвердить аккаунт и закрепить свой уникальный ник: напишите администратору в Telegram, получите персональный код для своей почты и введите его ниже. Пароль надёжно хешируется (SHA-256) локально на вашем устройстве.</p>
+
+      <div>
+        <label class="field-lbl" for="inpEmail">Электронная почта (Email)</label>
+        <input class="inp" id="inpEmail" type="email" placeholder="example@mail.com" autocomplete="email">
+      </div>
+      <div>
+        <label class="field-lbl" for="inpPass">Придумайте пароль (от 6 символов)</label>
+        <input class="inp" id="inpPass" type="password" placeholder="••••••" autocomplete="new-password">
+      </div>
+      <button class="btn-3d tg" id="btnAskTg">Написать @pristmarin в Telegram за кодом</button>
+      <div>
+        <label class="field-lbl" for="inpVerCode">Код подтверждения из Telegram</label>
+        <input class="inp-code" id="inpVerCode" maxlength="10" placeholder="CH-XXXXXX" autocapitalize="characters" autocomplete="off" style="width:100%">
+      </div>
+      <div id="regMsg" class="field-err"></div>
+      <button class="btn-3d bril" id="btnRegister">Подтвердить и зарегистрировать</button>
     </div>
   </div>
 </section>
 
-<!-- ==================== SCREEN 3: GAME SCREEN ==================== -->
+<!-- ==================== SCREEN 6: GAME / PUZZLE / LESSON BOARD ==================== -->
 <section class="screen" id="scr-game">
   <header class="game-top-bar">
     <button class="back-btn" id="btnHome" style="padding:6px 10px;font-size:13px">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-      <span>Главная</span>
+      <span id="btnHomeLbl">Главная</span>
     </button>
     <div class="game-title-pill" id="gameModeLbl">Партия с ботом</div>
     <div class="game-top-actions">
+      <button class="icon-btn" id="bNew" style="width:34px;height:34px" aria-label="Новая партия" title="Новая партия">
+        <img class="ic ic-24" src="icons/newgame.png" alt="">
+      </button>
       <button class="icon-btn" id="btnMute" style="width:34px;height:34px" aria-label="Звук">
         <img class="ic ic-24" id="imgMute" src="icons/sound.png" alt="">
       </button>
@@ -765,18 +1148,42 @@ textarea{
   </header>
 
   <div class="game-wrap">
+    <!-- Coach Billy Live Subtitle Banner -->
+    <div class="coach-bar" id="coachBar">
+      <img class="coach-ava" src="coach/billy_ava.jpg" alt="Билли">
+      <div class="coach-sub-wrap">
+        <div class="coach-sub-head"><span id="coachTitle">ТРЕНЕР БИЛЛИ</span><span id="coachLangTag">• EN</span></div>
+        <div class="coach-sub-ru" id="coachSubRu">«Покажи им силу, боец! Уверенно в центр.»</div>
+      </div>
+      <button class="coach-replay" id="btnReplayCoach" aria-label="Повторить">
+        <img class="ic ic-18" src="icons/sound.png" alt="">
+      </button>
+    </div>
+
     <div id="ev"><i id="evFill"></i><span id="evNum">0.0</span></div>
     <div class="pl" id="p0"></div>
     <div id="board"></div>
     <div class="pl" id="p1"></div>
     <div id="moves"></div>
     <div id="st"></div>
+
+    <!-- Normal Game 5-Button Dock (Draw, Resign, Undo, Hint, Analysis) -->
     <div id="bar">
-      <button id="bNew"><img class="ic ic-28" src="icons/newgame.png" alt=""><span>Новая</span></button>
-      <button id="bUndo"><img class="ic ic-28" src="icons/undo.png" alt=""><span>Назад</span></button>
-      <button id="bHint"><img class="ic ic-28" src="icons/hint.png" alt=""><span>Совет</span></button>
-      <button id="bAn"><img class="ic ic-28" src="icons/analysis.png" alt=""><span>Анализ</span></button>
+      <button id="bDraw"><img class="ic ic-24" src="icons/draw.png" alt=""><span>Ничья</span></button>
+      <button id="bResign"><img class="ic ic-24" src="icons/defeat.png" alt=""><span>Сдаться</span></button>
+      <button id="bUndo"><img class="ic ic-24" src="icons/undo.png" alt=""><span>Назад</span></button>
+      <button id="bHint"><img class="ic ic-24" src="icons/hint.png" alt=""><span>Совет</span></button>
+      <button id="bAn"><img class="ic ic-24" src="icons/analysis.png" alt=""><span>Анализ</span></button>
     </div>
+
+    <!-- Puzzle / Lesson Dock -->
+    <div id="puzBar">
+      <button id="bPuzRetry"><img class="ic ic-24" src="icons/undo.png" alt=""><span>Заново</span></button>
+      <button id="bPuzHint"><img class="ic ic-24" src="icons/hint.png" alt=""><span>Подсказка</span></button>
+      <button id="bPuzNext"><img class="ic ic-24" src="icons/newgame.png" alt=""><span id="bPuzNextLbl">Дальше</span></button>
+    </div>
+
+    <!-- Post-game Review Nav -->
     <div id="nav">
       <button data-g="x">Выйти</button>
       <button data-g="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M15 19l-7-7 7-7v14z"/></svg></button>
@@ -786,11 +1193,192 @@ textarea{
   </div>
 </section>
 
-<!-- MODALS & OVERLAYS -->
+
+<!-- ==================== SCREEN 7: DEVELOPER / CREATOR PANEL ==================== -->
+<section class="screen" id="scr-dev">
+  <header class="topbar">
+    <button class="back-btn" id="devBack">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>Назад</span>
+    </button>
+    <b style="font-size:15.5px;color:#facc15">Панель Создателя</b>
+    <span class="dev-title-tag">DEV</span>
+  </header>
+
+  <div class="dev-tabs" id="devTabs">
+    <button class="dev-tab on" data-dt="style">Эмодзи DEV</button>
+    <button class="dev-tab" data-dt="bans">Бан читеров</button>
+    <button class="dev-tab" data-dt="codes">Коды TG</button>
+  </div>
+
+  <div class="scroll-body">
+    <!-- TAB 1: CUSTOM DEV BADGES & STYLE -->
+    <div class="dev-pane on" id="dp-style">
+      <div class="prof-header-card" style="border-color:rgba(250,204,21,.4)">
+        <div class="prof-ava-big" id="devPrevFlag">🇷🇺</div>
+        <div class="prof-meta">
+          <h2 id="devPrevRow"></h2>
+          <p>Так твой профиль видят в игре и соперники по сети</p>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <b style="font-size:14.5px">Кастомные эмодзи-значки (выбери до 2)</b>
+        <div class="badge-picker" id="devBadgePicker"></div>
+      </div>
+
+      <div class="card-box">
+        <b style="font-size:14.5px">Цвет твоего ника</b>
+        <div class="color-picker-row" id="devColorPicker"></div>
+      </div>
+
+      <div class="card-box">
+        <label class="field-lbl" for="inpDevTitle">Статус-плашка (титул создателя)</label>
+        <input class="inp" id="inpDevTitle" maxlength="14" placeholder="СОЗДАТЕЛЬ">
+        <div class="reason-chips" id="devTitlePresets">
+          <button class="rchip" data-dtl="СОЗДАТЕЛЬ">СОЗДАТЕЛЬ</button>
+          <button class="rchip" data-dtl="DEV">DEV</button>
+          <button class="rchip" data-dtl="БОСС ДОСКИ">БОСС ДОСКИ</button>
+          <button class="rchip" data-dtl="ГЛ. АДМИН">ГЛ. АДМИН</button>
+        </div>
+        <button class="btn-3d" id="btnSaveDevStyle" style="margin-top:4px">Применить стиль DEV</button>
+      </div>
+
+      <button class="btn-3d danger" id="btnExitDev">Выйти из режима DEV</button>
+    </div>
+
+    <!-- TAB 2: BAN CHEATERS & ONLINE PLAYERS -->
+    <div class="dev-pane" id="dp-bans">
+      <div class="card-box">
+        <b style="font-size:15px;color:#fca5a5">Забанить читера по нику</b>
+        <p style="font-size:12px;color:var(--tx2)">Бан работает глобально по сети и блокирует похожие клоны ника (кириллица/латиница/цифры).</p>
+        <input class="inp" id="inpBanNick" maxlength="18" placeholder="Ник нарушителя">
+        <div class="reason-chips" id="banReasonPresets">
+          <button class="rchip on" data-rsn="Читы / Шахматный движок">Читы / Движок</button>
+          <button class="rchip" data-rsn="Подсказки во время партии">Подсказки</button>
+          <button class="rchip" data-rsn="Оскорбления в игре">Оскорбления</button>
+          <button class="rchip" data-rsn="Фейк / Клон аккаунта">Фейк</button>
+        </div>
+        <input class="inp" id="inpBanReason" maxlength="60" value="Читы / Шахматный движок" placeholder="Причина бана">
+        <button class="btn-3d danger" id="btnDoBan">Забанить игрока</button>
+        <div id="banOpStatus" class="field-ok"></div>
+      </div>
+
+      <div class="card-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <b style="font-size:14.5px">Игроки в сети и Античит</b>
+          <button class="resume-btn" id="btnRefreshPlayers" style="padding:6px 10px;font-size:11.5px">Обновить</button>
+        </div>
+        <div id="devPlayersList" style="display:flex;flex-direction:column;gap:7px">
+          <span style="font-size:12px;color:var(--tx2)">Нажми «Обновить», чтобы загрузить список игроков и счётчик сворачиваний.</span>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <b style="font-size:14.5px">Список забаненных</b>
+          <span class="elo-pill" id="banCountBadge" style="background:rgba(239,68,68,.2);color:#fca5a5">0</span>
+        </div>
+        <div id="devBanList" style="display:flex;flex-direction:column;gap:7px"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: BUILT-IN TELEGRAM CODE GENERATOR -->
+    <div class="dev-pane" id="dp-codes">
+      <div class="card-box">
+        <b style="font-size:15px">Генератор кодов подтверждения (Telegram)</b>
+        <p style="font-size:12.5px;color:var(--tx2)">Когда игрок напишет тебе в Telegram и пришлёт свою почту — вставь её сюда, получи код и отправь ему обратно.</p>
+        <input class="inp" id="inpGenMail" type="email" placeholder="Почта игрока (example@mail.com)">
+        <button class="btn-3d bril" id="btnGenCodeNow">Сгенерировать код</button>
+        <div class="room-code-box" id="genCodeBox">
+          <div>
+            <div style="font-size:11px;color:var(--tx2);font-weight:700">КОД ДЛЯ ИГРОКА</div>
+            <div class="room-code-val" id="genCodeVal">CH-000000</div>
+          </div>
+          <button class="resume-btn" id="btnCopyGenCode">Копировать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEV KEY UNLOCK MODAL -->
+<div id="devLoginModal">
+  <div class="bril-card" style="border-color:#facc15">
+    <div class="bril-top" style="background:linear-gradient(135deg,#f59e0b,#92400e)">
+      <div class="bril-badge-lg" style="color:#92400e;font-size:22px">DEV</div>
+      <h2 style="font-size:19px;font-weight:900">Вход для Создателя</h2>
+      <p style="font-size:12.5px;opacity:.92">Введите секретный ключ разработчика</p>
+    </div>
+    <div class="bril-body">
+      <input class="inp" id="inpDevKey" type="password" placeholder="Секретный ключ DEV" autocomplete="off">
+      <div id="devLoginErr" class="field-err"></div>
+      <button class="btn-3d" id="btnUnlockDev" style="background:#f59e0b;box-shadow:0 4px 0 #b45309;color:#1a1000">Активировать аккаунт DEV</button>
+      <button class="btn-3d sec" id="btnCancelDev">Отмена</button>
+    </div>
+  </div>
+</div>
+
+<!-- BAN LOCKOUT SCREEN -->
+<div id="banModal">
+  <div class="ban-card">
+    <div class="ban-top">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+      <h2 style="font-size:22px;font-weight:900">АККАУНТ ЗАБАНЕН</h2>
+      <p id="banWhoText" style="font-size:13px;opacity:.92">Ник заблокирован создателем</p>
+    </div>
+    <div class="ban-body">
+      <div class="ban-reason-box" id="banReasonText">Причина: Читы / Шахматный движок</div>
+      <p style="font-size:12.5px;color:var(--tx2)">Доступ к онлайн-игре и профилю ограничен администратором приложения.</p>
+      <button class="btn-3d tg" id="btnBanAppeal">Написать @pristmarin в Telegram</button>
+      <button class="btn-3d sec" id="btnBanRecheck">Проверить статус бана</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAW OFFER & RESIGN CONFIRM MODAL -->
+<div id="actModal">
+  <div class="act-card" id="actCard">
+    <div class="act-top">
+      <img class="ic ic-56" id="actIcon" src="icons/draw.png" alt="">
+      <h2 id="actTitle" style="font-size:20px;font-weight:900">Предложить ничью?</h2>
+      <p id="actSub" style="font-size:13px;opacity:.92"></p>
+    </div>
+    <div class="act-body">
+      <button class="btn-3d" id="actYes">Подтвердить</button>
+      <button class="btn-3d sec" id="actNo">Отмена</button>
+    </div>
+  </div>
+</div>
+<input type="file" id="voiceFileInput" accept="audio/*,.mp3,.wav,.ogg,.m4a" style="display:none">
+
+<!-- BRILLIANT MOVE REPORT MODAL -->
+<div id="brilModal">
+  <div class="bril-card">
+    <div class="bril-top">
+      <div class="bril-badge-lg">!!</div>
+      <h2 style="font-size:21px;font-weight:900">БРИЛЛИАНТОВЫЙ ХОД!</h2>
+      <p id="brilMoveSan" style="font-size:14px;font-weight:800;opacity:.95">Фg8+!!</p>
+    </div>
+    <div class="bril-body">
+      <div class="bril-billy-row">
+        <img src="coach/billy_ava.jpg" alt="Билли">
+        <div>
+          <b>ТРЕНЕР БИЛЛИ (EN + RU)</b>
+          <span id="brilDesc">«О да! Смелая жертва ради решающей атаки — настоящий уровень мастера!»</span>
+        </div>
+      </div>
+      <button class="btn-3d bril" id="btnCloseBril">Продолжить партию</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAME OVER & ANALYSIS MODAL -->
 <div id="end"></div>
 <img id="ghost" alt="">
 <div id="toast"></div>
 
+<!-- SETTINGS BOTTOM SHEET -->
 <div class="ov" id="menu">
   <div class="sheet">
     <div class="head">
@@ -800,6 +1388,28 @@ textarea{
       </button>
     </div>
     <div id="opts"></div>
+    <div id="voicePane" style="display:none;padding-top:10px;flex-direction:column;gap:12px">
+      <div>
+        <div class="section-ttl">Встроенные голоса тренеров</div>
+        <div class="voice-preset-grid" id="voicePresetGrid"></div>
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Тон голоса (Pitch)</span><span id="valPitch">0.72</span></div>
+        <input type="range" id="rngPitch" min="0.50" max="1.40" step="0.02">
+      </div>
+      <div class="slider-box">
+        <div class="slider-head"><span>Скорость речи (Rate)</span><span id="valRate">0.95</span></div>
+        <input type="range" id="rngRate" min="0.70" max="1.30" step="0.02">
+      </div>
+      <button class="btn-3d" id="btnTestVoice" style="padding:11px;font-size:14.5px">
+        <img class="ic ic-20" src="icons/sound.png" alt=""><span>Проверить голос тренера</span>
+      </button>
+      <div>
+        <div class="section-ttl">Своя озвучка (загрузи MP3 / WAV с телефона)</div>
+        <p style="font-size:11.5px;color:var(--tx2);margin-top:3px">Выбирай любые аудиофайлы (например, из ElevenLabs или вырезки голоса) — они сохранятся в приложении навсегда и будут играть офлайн вместо робота.</p>
+        <div class="vclip-list" id="voiceClipList"></div>
+      </div>
+    </div>
     <div id="extra">
       <h3>Сохранение и загрузка (FEN / PGN)</h3>
       <textarea id="io" placeholder="Здесь появится PGN или FEN. Сюда же можно вставить FEN."></textarea>
@@ -817,7 +1427,304 @@ textarea{
 'use strict';
 const $=i=>document.getElementById(i);
 
-/* ===== BOTS PROFILE DATA ===== */
+/* =====================================================================
+   ADMIN & VERIFICATION CONFIG
+   1. Замени TG_ADMIN_USER на свой @username в Telegram (без @)
+   2. Для генерации кодов игрокам запускай gen_code.py из архива
+   3. (Опционально) Укажи TG_BOT_TOKEN и TG_CHAT_ID, чтобы получать
+      уведомления о новых подтверждённых профилях (только Ник, Страна, Email — БЕЗ паролей!)
+   ===================================================================== */
+const ADMIN_CFG={
+  TG_ADMIN_USER:'pristmarin',
+  SECRET_SALT:'BILLY_CHESS_CLUB_2026_V4',
+  DEV_KEY_SALT:'BILLY_DEV_MASTER_2026_V5',
+  DEV_KEY_HASH:'7d891ef9645702cb2534375ba44ee3245bb9862964cf3d90529fbc097cc5be1b',
+  TG_BOT_TOKEN:'',
+  TG_CHAT_ID:''
+};
+
+/* ===== CUSTOM EXCLUSIVE DEV BADGES (ZERO STOCK EMOJIS) ===== */
+const DEV_BADGES={
+  crown:{name:'Корона',svg:'<svg viewBox="0 0 24 24"><path d="M3 17L2 7l5 4 5-7 5 7 5-4-1 10H3z" fill="#facc15" stroke="#713f12" stroke-width="1.4" stroke-linejoin="round"/><rect x="3" y="18" width="18" height="3" rx="1.2" fill="#f59e0b" stroke="#713f12" stroke-width="1.2"/></svg>'},
+  dev:{name:'DEV',svg:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v6.2c0 5.1-3.4 9.2-8 10.8-4.6-1.6-8-5.7-8-10.8V5.5L12 2z" fill="#18181b" stroke="#facc15" stroke-width="1.8"/><text x="12" y="15" text-anchor="middle" font-size="7.5" font-weight="900" fill="#facc15">DEV</text></svg>'},
+  diamond:{name:'Алмаз',svg:'<svg viewBox="0 0 24 24"><polygon points="6,3 18,3 22,9 12,21 2,9" fill="#26c2a3" stroke="#0d4f42" stroke-width="1.5" stroke-linejoin="round"/><polygon points="12,21 7,9 17,9" fill="#7ff0da" opacity=".55"/></svg>'},
+  fire:{name:'Пламя',svg:'<svg viewBox="0 0 24 24"><path d="M12 2c2 3.5 6 5.5 6 11a6 6 0 1 1-12 0c0-3 1.5-5.5 3-7 0 2 1 3 2 3 0-3 1-5 1-7z" fill="#f97316" stroke="#7c2d12" stroke-width="1.3"/><path d="M12 10c1.2 1.8 2.8 3 2.8 5.2a2.8 2.8 0 1 1-5.6 0c0-1.6.9-3 2.8-5.2z" fill="#fde047"/></svg>'},
+  bolt:{name:'Молния',svg:'<svg viewBox="0 0 24 24"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10" fill="#38bdf8" stroke="#0c4a6e" stroke-width="1.4" stroke-linejoin="round"/></svg>'},
+  gm:{name:'GM',svg:'<svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4" fill="#b91c1c" stroke="#fca5a5" stroke-width="1.4"/><text x="12" y="15.2" text-anchor="middle" font-size="9.5" font-weight="900" fill="#fff">GM</text></svg>'},
+  skull:{name:'Босс',svg:'<svg viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8c0 3 1.5 5 3 6v3h10v-3c1.5-1 3-3 3-6a8 8 0 0 0-8-8z" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.4"/><circle cx="9" cy="11.5" r="1.8" fill="#ef4444"/><circle cx="15" cy="11.5" r="1.8" fill="#ef4444"/><path d="M10 17v2M14 17v2" stroke="#1e293b" stroke-width="1.6"/></svg>'},
+  star:{name:'Звезда',svg:'<svg viewBox="0 0 24 24"><polygon points="12,2 15,9 22,9.5 16.5,14.5 18.2,21.5 12,17.8 5.8,21.5 7.5,14.5 2,9.5 9,9" fill="#81b64c" stroke="#1f3b11" stroke-width="1.4" stroke-linejoin="round"/></svg>'},
+  shield:{name:'Античит',svg:'<svg viewBox="0 0 24 24"><path d="M12 2l8 3.5v6.2c0 5.1-3.4 9.2-8 10.8-4.6-1.6-8-5.7-8-10.8V5.5L12 2z" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/><path d="M8.5 12l2.4 2.4L16 9.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
+  billy:{name:'Билли',svg:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#2d4722" stroke="#facc15" stroke-width="1.8"/><text x="12" y="15.5" text-anchor="middle" font-size="11" font-weight="900" fill="#facc15">B</text></svg>'}
+};
+const DEV_COLORS=[
+  {id:'white',name:'Белый',cls:''},
+  {id:'gold',name:'Золотой',cls:'nc-gold'},
+  {id:'bril',name:'Алмаз',cls:'nc-bril'},
+  {id:'em',name:'Изумруд',cls:'nc-em'},
+  {id:'ruby',name:'Рубин',cls:'nc-ruby'},
+  {id:'neon',name:'Неон',cls:'nc-neon'},
+  {id:'grad',name:'Градиент',cls:'nc-grad'}
+];
+function renderBadgesHTML(list){
+  if(!list||!list.length)return '';
+  return list.map(k=>DEV_BADGES[k]?`<span class="dev-badge-inline">${DEV_BADGES[k].svg}</span>`:'').join('');
+}
+function nickColorCls(id){const c=DEV_COLORS.find(x=>x.id===id);return c?c.cls:''}
+
+
+/* ===== COUNTRIES ===== */
+const COUNTRIES=[
+  {code:'RU',flag:'🇷🇺',name:'Россия'},
+  {code:'KZ',flag:'🇰🇿',name:'Казахстан'},
+  {code:'BY',flag:'🇧🇾',name:'Беларусь'},
+  {code:'UZ',flag:'🇺🇿',name:'Узбекистан'},
+  {code:'AZ',flag:'🇦🇿',name:'Азербайджан'},
+  {code:'AM',flag:'🇦🇲',name:'Армения'},
+  {code:'GE',flag:'🇬🇪',name:'Грузия'},
+  {code:'KG',flag:'🇰🇬',name:'Кыргызстан'},
+  {code:'TR',flag:'🇹🇷',name:'Турция'},
+  {code:'AE',flag:'🇦🇪',name:'ОАЭ'},
+  {code:'US',flag:'🇺🇸',name:'США'},
+  {code:'DE',flag:'🇩🇪',name:'Германия'},
+  {code:'PL',flag:'🇵🇱',name:'Польша'},
+  {code:'GB',flag:'🇬🇧',name:'Великобритания'},
+  {code:'WORLD',flag:'🌍',name:'Другая страна'}
+];
+const countryByCode=c=>COUNTRIES.find(x=>x.code===c)||COUNTRIES[0];
+
+/* ===== COACH BILLY: ENGLISH VOICE LINES + RUSSIAN SUBTITLES ===== */
+const BILLY_LINES={
+  welcome:[
+    {en:"Welcome to the chess gym, buddy! Time to show who's the boss of this board!",ru:"«Добро пожаловать в шахматный зал, боец! Пора показать, кто здесь босс доски!»"},
+    {en:"Alright champ, let's warm up those brain muscles and crush it!",ru:"«Ну что, чемпион, разомнём мозги и разнесём соперника!»"}
+  ],
+  start:[
+    {en:"Focus up! Control the center and make every move count!",ru:"«Соберись! Захватывай центр — каждый ход должен быть мощным!»"},
+    {en:"Let's go, buddy! Show me clean tactics and zero mercy!",ru:"«Погнали, дружище! Покажи чёткую тактику и никакой пощады!»"}
+  ],
+  brilliant:[
+    {en:"OH YEAH! Now THAT is a BRILLIANT move! Pure grandmaster power, buddy!",ru:"«О ДА! Вот это БРИЛЛИАНТОВЫЙ ход!! Чистая гроссмейстерская мощь!»"},
+    {en:"UNBELIEVABLE! What a sacrifice! You are the real boss of this board!",ru:"«НЕВЕРОЯТНО! Какая жертва!! Ты настоящий босс этой доски!»"}
+  ],
+  check:[
+    {en:"Boom! Put that king under pressure!",ru:"«Бум! Шах — держи вражеского короля в напряжении!»"}
+  ],
+  castle:[
+    {en:"Smart move! Keep your king safe and bring the rook into the fight!",ru:"«Умный ход! Спрятал короля и ввёл ладью в бой!»"}
+  ],
+  hint:[
+    {en:"Listen up, buddy! Look closely at the highlighted square. That's the winning strike!",ru:"«Слушай сюда! Посмотри на подсвеченную клетку — это сильнейший удар!»"}
+  ],
+  blunder:[
+    {en:"Whoa, hold on buddy! Careful there, you can play way stronger than that!",ru:"«Опа, притормози! Осторожнее — ты точно можешь сыграть сильнее!»"}
+  ],
+  win:[
+    {en:"YES! Total domination! You crushed that game like a true champion!",ru:"«ДА! Полное доминирование! Ты разнёс эту партию как настоящий чемпион!»"}
+  ],
+  lose:[
+    {en:"Hey, tough fight, buddy. Shake it off, check the analysis, and come back stronger!",ru:"«Непростой бой, дружище. Не вешай нос — посмотри анализ и вернись сильнее!»"}
+  ],
+  draw:[
+    {en:"A solid draw! Both sides fought hard out there.",ru:"«Боевая ничья! Оба игрока держались крепко.»"}
+  ],
+  puzzle_ok:[
+    {en:"Nailed it! Sharp tactical vision, buddy!",ru:"«В точку! Отличное тактическое зрение!»"}
+  ],
+  puzzle_err:[
+    {en:"Not quite that one! Take a breath and look for checks or captures.",ru:"«Немного не туда! Не спеши — ищи шахи, взятия и связки.»"}
+  ],
+  lesson_done:[
+    {en:"Lesson complete! Your chess muscles just got bigger, champ!",ru:"«Урок пройден! Твой шахматный скилл стал ещё мощнее, чемпион!»"}
+  ]
+};
+
+/* ===== COACH VOICE PROFILES & CUSTOM AUDIO (INDEXEDDB) ===== */
+const COACH_VOICES=[
+  {id:'billy', name:'Билли (Бас)',       sub:'Глубокий мужской • EN', lang:'en-US', pitch:0.70, rate:0.94, gender:'m', useRu:false},
+  {id:'gm',    name:'Гроссмейстер',      sub:'Спокойный британский • EN', lang:'en-GB', pitch:0.86, rate:0.90, gender:'m', useRu:false},
+  {id:'hype',  name:'Комментатор',       sub:'Энергичный драйв • EN', lang:'en-US', pitch:1.05, rate:1.10, gender:'m', useRu:false},
+  {id:'anna',  name:'Анна (Тренер)',     sub:'Чёткий женский • EN',   lang:'en-US', pitch:1.14, rate:0.98, gender:'f', useRu:false},
+  {id:'ru',    name:'Русский тренер',    sub:'Озвучка субтитров • RU',lang:'ru-RU', pitch:0.82, rate:0.98, gender:'m', useRu:true}
+];
+const VOICE_SLOTS=[
+  {key:'welcome',     label:'Приветствие в лобби'},
+  {key:'start',       label:'Начало партии'},
+  {key:'brilliant',   label:'Бриллиантовый ход !!'},
+  {key:'check',       label:'Шах королю'},
+  {key:'castle',      label:'Рокировка'},
+  {key:'hint',        label:'Подсказка хода'},
+  {key:'blunder',     label:'Зевок / Ошибка'},
+  {key:'win',         label:'Победа в партии'},
+  {key:'lose',        label:'Поражение / Сдача'},
+  {key:'draw',        label:'Ничья'},
+  {key:'puzzle_ok',   label:'Задача решена'},
+  {key:'puzzle_err',  label:'Ошибка в задаче'},
+  {key:'lesson_done', label:'Урок пройден'}
+];
+
+let lastBillyLine={key:'welcome',en:BILLY_LINES.welcome[0].en,ru:BILLY_LINES.welcome[0].ru};
+let customVoiceCache={}; // assets/voice/<key>.mp3 decoded cache
+let userVoiceMeta={};    // key -> filename (saved in IndexedDB)
+let userVoiceData={};    // key -> ArrayBuffer loaded in memory
+let voiceDB=null,pendingVoiceKey='';
+
+function openVoiceDB(){
+  return new Promise(res=>{
+    if(voiceDB)return res(voiceDB);
+    if(!window.indexedDB)return res(null);
+    try{
+      const req=indexedDB.open('chess_coach_voices_v6',1);
+      req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('clips'))req.result.createObjectStore('clips');};
+      req.onsuccess=()=>{voiceDB=req.result;res(voiceDB)};
+      req.onerror=()=>res(null);
+    }catch(e){res(null)}
+  });
+}
+async function loadAllUserVoices(){
+  const db=await openVoiceDB();if(!db)return;
+  try{
+    const tx=db.transaction('clips','readonly'),st=tx.objectStore('clips');
+    const keysReq=st.getAllKeys();
+    keysReq.onsuccess=()=>{
+      const ks=keysReq.result||[];
+      ks.forEach(k=>{
+        const gr=st.get(k);
+        gr.onsuccess=()=>{
+          const v=gr.result;
+          if(v&&v.buf){userVoiceMeta[k]=v.name||'custom.mp3';userVoiceData[k]=v.buf;}
+        };
+      });
+    };
+  }catch(e){}
+}
+async function saveUserVoiceClip(key,fileName,arrayBuf){
+  userVoiceMeta[key]=fileName;
+  userVoiceData[key]=arrayBuf;
+  delete customVoiceCache['user_'+key];
+  const db=await openVoiceDB();
+  if(db){
+    await new Promise(res=>{
+      try{
+        const tx=db.transaction('clips','readwrite');
+        tx.objectStore('clips').put({name:fileName,buf:arrayBuf},key);
+        tx.oncomplete=()=>res();tx.onerror=()=>res();
+      }catch(e){res()}
+    });
+  }
+}
+async function deleteUserVoiceClip(key){
+  delete userVoiceMeta[key];
+  delete userVoiceData[key];
+  delete customVoiceCache['user_'+key];
+  const db=await openVoiceDB();
+  if(db){
+    await new Promise(res=>{
+      try{
+        const tx=db.transaction('clips','readwrite');
+        tx.objectStore('clips').delete(key);
+        tx.oncomplete=()=>res();tx.onerror=()=>res();
+      }catch(e){res()}
+    });
+  }
+}
+loadAllUserVoices();
+
+function currentVoiceProfile(){
+  return COACH_VOICES.find(v=>v.id===S.voiceId)||COACH_VOICES[0];
+}
+
+function speakBilly(key,customEn=null,customRu=null,isBril=false){
+  const list=BILLY_LINES[key]||BILLY_LINES.welcome;
+  const pick=list[Math.random()*list.length|0];
+  const en=customEn||pick.en;
+  const ru=customRu||pick.ru;
+  lastBillyLine={key,en,ru};
+
+  const hb=$('homeBillySub');if(hb&&key==='welcome')hb.textContent=ru;
+  const cb=$('coachBar');
+  if(cb){
+    const vp=currentVoiceProfile();
+    $('coachSubRu').textContent=ru;
+    $('coachTitle').textContent=isBril?'БРИЛЛИАНТОВЫЙ ХОД !! • БИЛЛИ':`ТРЕНЕР БИЛЛИ`;
+    const tagEl=$('coachLangTag');
+    if(tagEl)tagEl.textContent=userVoiceMeta[key]?'• MP3':(vp.useRu?'• RU':'• EN');
+    cb.classList.toggle('bril-glow',!!isBril);
+  }
+
+  if(!S.sound||!S.coachVoice)return;
+  playEnglishVoice(key,en,ru);
+}
+
+function playAudioBuf(buf){
+  const c=ensureAudio();if(!c||!buf)return false;
+  try{const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(0);return true;}catch(e){return false}
+}
+
+function playEnglishVoice(key,enText,ruText=''){
+  const vp=currentVoiceProfile();
+  const cleanRu=String(ruText||lastBillyLine.ru||'').replace(/[«»]/g,'');
+  const spokenText=vp.useRu?(cleanRu||enText):enText;
+  const pitch=Number(S.voicePitch)||vp.pitch;
+  const rate=Number(S.voiceRate)||vp.rate;
+
+  const tryTTS=()=>{
+    if(window.AndroidCoach){
+      try{
+        if(typeof window.AndroidCoach.speakEx==='function'){
+          window.AndroidCoach.speakEx(spokenText,vp.lang,pitch,rate,vp.gender);return;
+        }
+        if(typeof window.AndroidCoach.speak==='function'){
+          window.AndroidCoach.speak(spokenText);return;
+        }
+      }catch(e){}
+    }
+    if(window.speechSynthesis){
+      try{
+        window.speechSynthesis.cancel();
+        const u=new SpeechSynthesisUtterance(spokenText);
+        u.lang=vp.lang;u.pitch=pitch;u.rate=rate;
+        const vs=window.speechSynthesis.getVoices();
+        const langPre=vp.lang.slice(0,2).toLowerCase();
+        const wantF=vp.gender==='f';
+        const match=vs.find(v=>v.lang.toLowerCase().startsWith(langPre)&&(wantF?/female|samantha|victoria|karen|zira|google uk english female/i.test(v.name):/male|david|mark|alex|daniel|guy|pavel|dmitry/i.test(v.name)))
+          ||vs.find(v=>v.lang.toLowerCase().startsWith(langPre));
+        if(match)u.voice=match;
+        window.speechSynthesis.speak(u);
+      }catch(e){}
+    }
+  };
+
+  // Priority 1: User-uploaded custom audio clip (IndexedDB)
+  if(userVoiceData[key]){
+    const ck='user_'+key;
+    if(customVoiceCache[ck]instanceof AudioBuffer){
+      if(playAudioBuf(customVoiceCache[ck]))return;
+    }
+    const c=ensureAudio();
+    if(c){
+      c.decodeAudioData(userVoiceData[key].slice(0)).then(buf=>{
+        customVoiceCache[ck]=buf;playAudioBuf(buf);
+      }).catch(()=>{
+        // Fallback via Blob <audio> element (for m4a/ogg formats WebAudio might skip)
+        try{const url=URL.createObjectURL(new Blob([userVoiceData[key]]));const a=new Audio(url);a.onended=()=>URL.revokeObjectURL(url);a.play().catch(tryTTS);}catch(e){tryTTS()}
+      });
+      return;
+    }
+  }
+
+  // Priority 2: APK-bundled voice/<key>.mp3
+  if(customVoiceCache[key]==='missing'){tryTTS();return;}
+  if(customVoiceCache[key]instanceof AudioBuffer){
+    if(playAudioBuf(customVoiceCache[key]))return;
+  }
+  const c=ensureAudio();
+  if(!c){tryTTS();return;}
+  fetch('voice/'+key+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(ab=>c.decodeAudioData(ab)).then(buf=>{
+    customVoiceCache[key]=buf;playAudioBuf(buf);
+  }).catch(()=>{customVoiceCache[key]='missing';tryTTS()});
+}
+
+/* ===== BOTS ===== */
 const BOTS=[
   {lv:0,name:'Мартин',elo:250,tag:'Слабый',col:'#5c9e31',bg:'#2d4722',quote:'«Я только учусь играть! Прощаю зевки и люблю ходить пешками.»',face:'smile'},
   {lv:1,name:'Элина',elo:600,tag:'Новичок',col:'#3b82f6',bg:'#1e3252',quote:'«Уже замечаю простые взятия, но в тактике ещё ошибаюсь.»',face:'wink'},
@@ -825,7 +1732,6 @@ const BOTS=[
   {lv:3,name:'Изабель',elo:1600,tag:'Сильный',col:'#f97316',bg:'#4f2812',quote:'«Считаю варианты наперёд и строго наказываю за ошибки.»',face:'sharp'},
   {lv:4,name:'Гроссмейстер',elo:2100,tag:'Максимум',col:'#ef4444',bg:'#4a1515',quote:'«Глубокий расчёт. Покажи свою лучшую игру!»',face:'crown'}
 ];
-
 function botAvatarSVG(b){
   const face=b.face=='glasses'
     ?`<rect x="17" y="25" width="11" height="8" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><rect x="36" y="25" width="11" height="8" rx="3" fill="none" stroke="#fff" stroke-width="2.2"/><line x1="28" y1="29" x2="36" y2="29" stroke="#fff" stroke-width="2"/><path d="M25 41q7 5 14 0" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>`
@@ -843,22 +1749,120 @@ const USER_AVA=`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#3a3
 const OPP_AVA=`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#2c3e26"/><circle cx="32" cy="24" r="11" fill="#81b64c"/><path d="M14 56c2-12 10-18 18-18s16 6 18 18z" fill="#81b64c"/></svg>`;
 const SPLIT_KING_SVG=`<svg viewBox="0 0 32 32"><rect x="2" y="2" width="14" height="28" rx="4" fill="#f4f4f0"/><rect x="16" y="2" width="14" height="28" rx="4" fill="#2b2927"/><text x="16" y="22" text-anchor="middle" font-size="16" font-weight="900" fill="#81b64c">?</text></svg>`;
 
-/* ===== PIECE PNG PATHS + PRELOAD ===== */
+/* ===== 12 VERIFIED PUZZLES ===== */
+const PUZZLES=[
+  {id:1,title:'Мат по 8-й линии',elo:400,tag:'Мат в 1',bril:false,fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',sol:['d1d8'],
+   hintEn:'The black king is trapped! Drop your rook to the eighth rank!',hintRu:'Чёрный король заперт за пешками — опусти ладью на d8!',
+   doneRu:'Классический линейный мат! Чистая работа.'},
+  {id:2,title:'Удар по полю f7',elo:450,tag:'Мат в 1',bril:false,fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4',sol:['h5f7'],
+   hintEn:'Your bishop protects f7. Take it with the queen!',hintRu:'Слон c4 защищает поле f7 — забирай ферзём!',
+   doneRu:'Чёткий мат! Поле f7 в дебюте защищает только король.'},
+  {id:3,title:'Арабский мат',elo:550,tag:'Мат в 1',bril:false,fen:'7k/7p/5N2/8/8/8/6P1/5K1R w - - 0 1',sol:['h1h7'],
+   hintEn:'Your knight guards h7 and blocks g8. Strike with the rook!',hintRu:'Конь f6 защищает h7 и отрезает g8 — бей ладьёй!',
+   doneRu:'Мощно! Арабский мат — один из самых красивых в шахматах.'},
+  {id:4,title:'Спёртый мат конём',elo:650,tag:'Мат в 1',bril:false,fen:'6rk/6pp/8/4N3/8/8/6PP/6K1 w - - 0 1',sol:['e5f7'],
+   hintEn:'The king has zero escape squares! Jump your knight to f7!',hintRu:'Чёрный король зажат своими фигурами — прыгай конём на f7!',
+   doneRu:'Спёртый мат! Свои же фигуры задушили короля.'},
+  {id:5,title:'Вилка на короля и ладью',elo:750,tag:'Вилка',bril:false,fen:'r3k2r/ppp2ppp/2nq4/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 1',sol:['d5c7','e8d7','c7a8'],
+   hintEn:'Fork the king and the rook on a8 with your knight!',hintRu:'Прыгни конём на c7 с шахом и атакой на ладью a8!',
+   doneRu:'Отличная вилка! Ладья соперника достаётся тебе бесплатно.'},
+  {id:6,title:'Связка ферзя слоном',elo:850,tag:'Связка',bril:false,fen:'4k3/3q4/8/8/8/1B6/5PPP/6K1 w - - 0 1',sol:['b3a4','e8d8','a4d7'],
+   hintEn:'Pin the black queen straight to the king on the diagonal!',hintRu:'Король и ферзь на одной диагонали! Выведи слона на a4.',
+   doneRu:'Железная связка! Ферзь не мог уйти из-под удара.'},
+  {id:7,title:'Жертва ферзя на e8',elo:950,tag:'Бриллиант !!',bril:true,fen:'3r2k1/5ppp/8/8/Q7/8/5PPP/4R1K1 w - - 0 1',sol:['a4e8','d8e8','e1e8'],
+   hintEn:'Sacrifice your queen on e8 to deflect the rook!',hintRu:'Пожертвуй ферзя на e8, чтобы отвлечь ладью от 8-й линии!',
+   doneRu:'БРИЛЛИАНТ !! Жертва ферзя освободила дорогу мату ладьёй на e8#.'},
+  {id:8,title:'Мат Анастасии',elo:1100,tag:'Бриллиант !!',bril:true,fen:'5r1k/4Nppp/8/8/8/8/1PP5/1K2R2Q w - - 0 1',sol:['h1h7','h8h7','e1h1'],
+   hintEn:'Sacrifice the queen on h7! Your knight cuts off the king!',hintRu:'Отдай ферзя на h7! Конь e7 отнимает поля, а ладья ставит мат по h!',
+   doneRu:'БРИЛЛИАНТ !! Знаменитый мат Анастасии — красота!'},
+  {id:9,title:'Жертва ферзя — спёртый мат',elo:1250,tag:'Бриллиант !!',bril:true,fen:'5r1k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1',sol:['b3g8','f8g8','h6f7'],
+   hintEn:'Drop the queen right onto g8! Force the rook to trap its own king!',hintRu:'Пожертвуй ферзя на g8, чтобы запереть короля под мат конём!',
+   doneRu:'ШЕДЕВР !! Классическая жертва ферзя и спёртый мат конём!'},
+  {id:10,title:'Мат Бодена двумя слонами',elo:1350,tag:'Бриллиант !!',bril:true,fen:'2kr3r/pp1b1ppp/2n1p3/8/5B2/2Q5/PPP1BPPP/2KR4 w - - 0 1',sol:['c3c6','b7c6','e2a6'],
+   hintEn:'Smash the knight on c6 with your queen to open the diagonal!',hintRu:'Пожертвуй ферзя на c6, чтобы вскрыть диагональ второму слону!',
+   doneRu:'БРИЛЛИАНТ !! Знаменитый мат Бодена двумя слонами крест-накрест.'},
+  {id:11,title:'Финал Оперной партии Морфи',elo:1400,tag:'Бриллиант !!',bril:true,fen:'4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 1 16',sol:['b3b8','d7b8','d1d8'],
+   hintEn:'Play Paul Morphy’s immortal queen sacrifice on b8!',hintRu:'Легендарная жертва Пола Морфи (1858)! Отдай ферзя на b8!',
+   doneRu:'ЛЕГЕНДА !! Жертва Фb8+!! и мат ладьёй Лd8# — вечная классика!'},
+  {id:12,title:'Мат Легаля (Финал)',elo:1500,tag:'Бриллиант !!',bril:true,fen:'r2qkb1r/ppp2ppp/2np4/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 7',sol:['c4f7','e8e7','c3d5'],
+   hintEn:'Hit f7 with your bishop, then finish with the knight!',hintRu:'Дай шах слоном на f7, а затем заверши атаку конём на d5!',
+   doneRu:'БРИЛЛИАНТ !! Знаменитый мат Легаля тремя лёгкими фигурами!'}
+];
+
+/* ===== 6 INTERACTIVE LESSONS WITH COACH BILLY ===== */
+const LESSONS=[
+  {id:1,title:'1. Захват центра в дебюте',sub:'Первое правило тренера Билли',tag:'Дебют',
+   fen:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',sol:['e2e4','e7e5','g1f3'],
+   enSteps:['Welcome, buddy! Rule number one: grab the center with your king pawn e2 to e4!','Awesome! Now develop your knight to f3 and attack that e5 pawn!'],
+   ruSteps:['«Правило №1: захватывай центр королевской пешкой! Ходи e2 → e4.»','«Отлично! Теперь выводи коня на f3 и атакуй пешку e5.»'],
+   doneRu:'«Красава! Центр под контролем, конь в бою — база заложена.»'},
+  {id:2,title:'2. Рокировка и безопасность',sub:'Спрячь короля и выведи ладью',tag:'Основы',
+   fen:'r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4',sol:['e1g1'],
+   enSteps:['Never leave your king exposed in the center! Castle kingside: move king e1 to g1!'],
+   ruSteps:['«Не оставляй короля в центре! Сделай короткую рокировку: e1 → g1.»'],
+   doneRu:'«Идеально! Король за стеной пешек, а ладья уже готова к атаке.»'},
+  {id:3,title:'3. Вилка конём',sub:'Нападай сразу на две фигуры',tag:'Тактика',
+   fen:'r3k2r/ppp2ppp/2nq4/3N4/8/8/PPP2PPP/R3K2R w KQkq - 0 1',sol:['d5c7','e8d7','c7a8'],
+   enSteps:['Knights love forks! Jump to c7 to attack both the king and the rook!','The king ran away! Grab that free rook on a8!'],
+   ruSteps:['«Конь — король тактики! Прыгай d5 → c7 с вилкой на короля и ладью!»','«Король ушёл — забирай бесплатную ладью на a8!»'],
+   doneRu:'«Вот так делается перевес! Всегда ищи вилки конём.»'},
+  {id:4,title:'4. Связка на диагонали',sub:'Обездвиживаем ферзя соперника',tag:'Тактика',
+   fen:'4k3/3q4/8/8/8/1B6/5PPP/6K1 w - - 0 1',sol:['b3a4','e8d8','a4d7'],
+   enSteps:['The queen is right in front of the king! Pin her down with bishop b3 to a4!','She is frozen! Take the black queen now!'],
+   ruSteps:['«Ферзь стоит перед королём на одной диагонали! Свяжи его слоном b3 → a4.»','«Ферзь скован и не может уйти — забирай его!»'],
+   doneRu:'«Железная техника! Связка — лучший способ выигрывать фигуры.»'},
+  {id:5,title:'5. Мат по 8-й горизонтали',sub:'Наказываем за отсутствие форточки',tag:'Эндшпиль',
+   fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1',sol:['d1d8'],
+   enSteps:['When a king is stuck behind his own pawns, one rook ends the game. Checkmate on d8!'],
+   ruSteps:['«Когда король зажат своими пешками, одна ладья решает всё. Ставь мат на d8!»'],
+   doneRu:'«Точно! И сам в своих партиях не забывай делать форточку пешкой h3.»'},
+  {id:6,title:'6. Бриллиантовая жертва !!',sub:'Фирменный приём от тренера Билли',tag:'Бриллиант',bril:true,
+   fen:'5r1k/6pp/7N/8/8/1Q6/6PP/6K1 w - - 0 1',sol:['b3g8','f8g8','h6f7'],
+   enSteps:['Ready for a BRILLIANT move? Sacrifice your queen on g8 to trap the king!','Now deliver the smothered checkmate with knight h6 to f7!'],
+   ruSteps:['«Готов к БРИЛЛИАНТОВОМУ ходу? Пожертвуй ферзя b3 → g8, чтобы запереть короля!»','«Ладья заперла своего короля — ставь спёртый мат конём h6 → f7!»'],
+   doneRu:'«БРИЛЛИАНТ !! Теперь ты знаешь, как рождаются легендарные комбинации!»'}
+];
+
+/* ===== OPENING DETECTOR ===== */
+const OPENINGS=[
+  ['e2e4 e7e5 g1f3 b8c6 f1c4 f8c5','Итальянская партия'],
+  ['e2e4 e7e5 g1f3 b8c6 f1c4 g8f6','Защита двух коней'],
+  ['e2e4 e7e5 g1f3 b8c6 f1b5','Испанская партия'],
+  ['e2e4 e7e5 g1f3 b8c6 d2d4','Шотландская партия'],
+  ['e2e4 e7e5 g1f3 b8c6 b1c3 g8f6','Дебют четырёх коней'],
+  ['e2e4 e7e5 g1f3 g8f6','Русская партия'],
+  ['e2e4 e7e5 g1f3 d7d6','Защита Филидора'],
+  ['e2e4 e7e5 f2f4','Королевский гамбит'],
+  ['e2e4 c7c5','Сицилианская защита'],
+  ['e2e4 e7e6','Французская защита'],
+  ['e2e4 c7c6','Защита Каро-Канн'],
+  ['e2e4 d7d5','Скандинавская защита'],
+  ['e2e4 d7d6','Защита Пирца-Уфимцева'],
+  ['d2d4 d7d5 c2c4 c7c6','Славянская защита'],
+  ['d2d4 d7d5 c2c4','Ферзевый гамбит'],
+  ['d2d4 d7d5 c1f4','Лондонская система'],
+  ['d2d4 g8f6 c2c4 g7g6','Староиндийская защита'],
+  ['c2c4','Английское начало'],
+  ['g1f3','Дебют Рети']
+];
+function detectOpening(moves){
+  if(!moves||!moves.length)return '';
+  const line=moves.slice(0,8).map(m=>name(m.f)+name(m.to)).join(' ');
+  for(const[pref,title]of OPENINGS)if(line.startsWith(pref))return title;
+  return '';
+}
+
+/* ===== ASSETS PRELOAD & CHESS.COM AUDIO ===== */
 const PIECE_SRC={
   K:'pieces/wK.png',Q:'pieces/wQ.png',R:'pieces/wR.png',B:'pieces/wB.png',N:'pieces/wN.png',P:'pieces/wP.png',
   k:'pieces/bK.png',q:'pieces/bQ.png',r:'pieces/bR.png',b:'pieces/bB.png',n:'pieces/bN.png',p:'pieces/bP.png'
 };
 for(const src of Object.values(PIECE_SRC)){const im=new Image();im.src=src;}
 
-/* ===== CHESS.COM AUDIO ENGINE ===== */
-const SFX_FILES={move:'sfx/move.wav',cap:'sfx/capture.wav',castle:'sfx/castle.wav',check:'sfx/check.wav',promo:'sfx/promote.wav',notify:'sfx/notify.wav'};
+const SFX_FILES={move:'sfx/move.wav',cap:'sfx/capture.wav',castle:'sfx/castle.wav',check:'sfx/check.wav',promo:'sfx/promote.wav',notify:'sfx/notify.wav',brilliant:'sfx/brilliant.wav'};
 let AC=null,sfxBuf={},sfxLoading=false;
 function ensureAudio(){
-  if(!AC){
-    const Ctx=window.AudioContext||window.webkitAudioContext;
-    if(!Ctx)return null;
-    AC=new Ctx();
-  }
+  if(!AC){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;AC=new Ctx();}
   if(AC.state==='suspended')AC.resume().catch(()=>{});
   if(!sfxLoading){
     sfxLoading=true;
@@ -868,38 +1872,29 @@ function ensureAudio(){
   }
   return AC;
 }
-function playFallbackWood(cap){
-  try{
-    const c=ensureAudio();if(!c)return;
-    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
-    o.type='triangle';o.frequency.setValueAtTime(cap?135:175,t);
-    o.frequency.exponentialRampToValueAtTime(65,t+.065);
-    g.gain.setValueAtTime(.32,t);g.gain.exponentialRampToValueAtTime(.001,t+.075);
-    o.connect(g).connect(c.destination);o.start(t);o.stop(t+.08);
-  }catch(e){}
-}
 function snd(k){
   if(!S.sound)return;
   const c=ensureAudio();if(!c)return;
   const buf=sfxBuf[k]||sfxBuf.move;
-  if(buf){
-    try{
-      const src=c.createBufferSource();src.buffer=buf;
-      src.connect(c.destination);src.start(0);
-    }catch(e){}
-  }else playFallbackWood(k==='cap');
+  if(buf){try{const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(0)}catch(e){}}
 }
 addEventListener('pointerdown',()=>{if(S.sound)ensureAudio()},{passive:true});
 
-/* ===== STREAMLINED SETTINGS ===== */
+/* ===== SETTINGS, PROFILE, STATS & UNIQUE NICKNAMES ===== */
 const DEF={
   mode:'ai',level:1,side:'w',time:'10+0',
+  coachVoice:true,coachBar:true,
+  voiceId:'billy',voicePitch:0.70,voiceRate:0.94,
   coords:true,dots:true,last:true,check:true,threat:false,eval:true,
   confirm:false,autoq:false,ru:true,sound:true,vib:true,drag:true,auto:false,face:false
 };
+const DEF_PROF={nick:'Игрок',nickNorm:'',country:'RU',email:'',passHash:'',verified:false,isDev:false,devBadges:['crown','dev'],devColor:'gold',devTitle:'СОЗДАТЕЛЬ'};
+const DEF_ST={played:0,wins:0,draws:0,losses:0,brilliants:0,puzzleElo:800,puzzleStreak:0,solvedPuz:[],doneLes:[]};
 const TIMES={'0':'Без часов','1+0':'1 мин','3+2':'3+2','5+0':'5 мин','10+0':'10 мин','15+10':'15+10','30+0':'30 мин'};
 const OPT=[
   ['Игра'],
+  ['coachVoice','Голос тренера Билли (EN)',1],
+  ['coachBar','Панель субтитров Билли (RU)',1],
   ['sound','Звуки Chess.com',1],
   ['vib','Вибрация при ходах',1],
   ['dots','Показывать возможные ходы',1],
@@ -912,17 +1907,272 @@ const OPT=[
   ['confirm','Подтверждать ход (2 касания)',1],
   ['autoq','Всегда превращать в ферзя',1],
   ['ru','Русская нотация ходов',1],
+  ['Голос'],
   ['FEN / PGN']
 ];
 
 const G_={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},V={p:100,n:320,b:330,r:500,q:900,k:0},RU={k:'Кр',q:'Ф',r:'Л',b:'С',n:'К',p:'п'};
 const glyph=l=>G_[l]+'\uFE0E';
 
-let S={...DEF},G=null,ST={played:0,wins:0,draws:0,losses:0};
+let S={...DEF},P={...DEF_PROF},ST={...DEF_ST},G=null;
+let takenNicks={}; // local cache of normalized nicks -> ownerId
+let banList={}; // normNick -> {nick, reason, at, by}
+let onlinePlayers={}; // normNick -> {nick, country, verified, games, wins, brilliants, tabSwitches, lastSeen}
+let myBanInfo=null; // {reason, at, by} if current player is banned
+let myTabSwitches=0,oppPeerProf=null,devTab='style',profTapCnt=0,profTapTm=0;
+let deviceId='';
 let conn=null,host=false,rev=null,tab=0,sel=null,view=null,hint=null,pend=null,busy=false,tick=0,drag=null;
 let curScreen='home',setupTab='ai',lastRoomCode='';
+let playCtx='game'; // 'game' | 'puzzle' | 'lesson'
+let activeTrain=null; // {type, item, step, failed, finished}
+let brilSq=-1,drawOfferPending=false,actYesCb=null,actNoCb=null;
 
-/* ===== BACKGROUND WEB WORKER FOR ZERO-LAG AI & ANALYSIS ===== */
+/* ===== ANTI-CLONE UNIQUE NICKNAME ENGINE & SHA-256 ===== */
+const RESERVED_NICKS=new Set(['admin','billy','trainer','coach','martin','elina','anton','isabel','bot','system','support','moderator','player','igrok','игрок']);
+const HOMOGLYPHS={'а':'a','в':'b','с':'c','е':'e','н':'h','к':'k','м':'m','о':'o','р':'p','т':'t','у':'y','х':'x','і':'i','ј':'j','ѕ':'s','ё':'e','0':'o','1':'l','3':'e','4':'a','5':'s','7':'t','8':'b','@':'a','$':'s'};
+
+function normalizeNick(raw){
+  let s=String(raw||'').trim().toLowerCase();
+  let out='';
+  for(const ch of s){
+    if(/[_\-.\s]/.test(ch))continue;
+    out+=HOMOGLYPHS[ch]||ch;
+  }
+  // Collapse triple repeated letters (e.g. "aleeeex" -> "alex") to block lookalike spam
+  return out.replace(/(.)\1{2,}/g,'$1');
+}
+
+function validateNickLocal(raw){
+  const trimmed=String(raw||'').trim();
+  if(trimmed.length<3||trimmed.length>18)return{ok:false,msg:'Ник должен быть от 3 до 18 символов'};
+  if(!/^[A-Za-zА-Яа-яЁё0-9_.\- ]+$/.test(trimmed))return{ok:false,msg:'Допустимы только буквы, цифры и _ - .'};
+  const norm=normalizeNick(trimmed);
+  if(norm.length<3)return{ok:false,msg:'Слишком короткая основа ника'};
+  if(RESERVED_NICKS.has(norm)&&!P.isDev)return{ok:false,msg:'Этот ник зарезервирован системой'};
+  if(takenNicks[norm]&&takenNicks[norm]!==deviceId)return{ok:false,msg:'Похожий или такой же ник уже занят!'};
+  return{ok:true,norm,trimmed};
+}
+
+async function sha256Hex(str){
+  if(window.crypto&&crypto.subtle){
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));
+    return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  }
+  // Pure JS fallback SHA-256 (guaranteed identical to Python hashlib.sha256)
+  const K256=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const bytes=unescape(encodeURIComponent(str));
+  const l=bytes.length,words=[];
+  for(let i=0;i<l;i++)words[i>>2]|=bytes.charCodeAt(i)<<((3-i%4)*8);
+  words[l>>2]|=0x80<<((3-l%4)*8);
+  const bitLen=l*8;
+  const padded=(((l+9+63)>>6)<<4);
+  while(words.length<padded)words.push(0);
+  words[padded-1]=bitLen;
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const rr=(n,x)=>(x>>>n)|(x<<(32-n));
+  for(let i=0;i<words.length;i+=16){
+    const W=words.slice(i,i+16);
+    for(let j=16;j<64;j++){
+      const s0=rr(7,W[j-15])^rr(18,W[j-15])^(W[j-15]>>>3);
+      const s1=rr(17,W[j-2])^rr(19,W[j-2])^(W[j-2]>>>10);
+      W[j]=(W[j-16]+s0+W[j-7]+s1)|0;
+    }
+    let[a,b,c,d,e,f,g,h]=H;
+    for(let j=0;j<64;j++){
+      const S1=rr(6,e)^rr(11,e)^rr(25,e),ch=(e&f)^((~e)&g),t1=(h+S1+ch+K256[j]+W[j])|0;
+      const S0=rr(2,a)^rr(13,a)^rr(22,a),maj=(a&b)^(a&c)^(b&c),t2=(S0+maj)|0;
+      h=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0;
+    }
+    H=[(H[0]+a)|0,(H[1]+b)|0,(H[2]+c)|0,(H[3]+d)|0,(H[4]+e)|0,(H[5]+f)|0,(H[6]+g)|0,(H[7]+h)|0];
+  }
+  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+}
+
+async function expectedCodeForEmail(email){
+  const h=await sha256Hex(email.trim().toLowerCase()+':'+ADMIN_CFG.SECRET_SALT);
+  return 'CH-'+h.slice(0,6).toUpperCase();
+}
+
+// Check & claim unique nickname globally via MQTT retained topic (works without own server!)
+async function checkAndClaimNickOnline(normNick){
+  try{
+    await lib();
+    const cl=await dial(BROKERS[0]);
+    if(!cl)return{ok:true,offline:true};
+    const topic='shahkk_nicks_v4/'+normNick;
+    const owner=await new Promise(res=>{
+      let settled=false;
+      const tm=setTimeout(()=>{if(!settled){settled=true;res(null)}},1400);
+      cl.on('message',(t,payload)=>{
+        if(t===topic&&!settled){settled=true;clearTimeout(tm);res(String(payload))}
+      });
+      cl.subscribe(topic);
+    });
+    if(owner&&owner!==deviceId){
+      cl.end(true);
+      takenNicks[normNick]=owner;save();
+      return{ok:false,msg:'Такой или слишком похожий ник уже занят другим игроком!'};
+    }
+    cl.publish(topic,deviceId,{retain:true,qos:1});
+    setTimeout(()=>cl.end(true),600);
+    return{ok:true};
+  }catch(e){return{ok:true,offline:true}}
+}
+
+// Optional safe admin notification (NEVER sends passwords!)
+function notifyAdminProfile(nick,country,email){
+  if(!ADMIN_CFG.TG_BOT_TOKEN||!ADMIN_CFG.TG_CHAT_ID)return;
+  const text=`♟ Новый подтверждённый игрок:\nНик: ${nick}\nСтрана: ${country}\nEmail: ${email}\nСтатус: Подтверждён ✓`;
+  fetch(`https://api.telegram.org/bot${ADMIN_CFG.TG_BOT_TOKEN}/sendMessage`,{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({chat_id:ADMIN_CFG.TG_CHAT_ID,text})
+  }).catch(()=>{}
+
+/* ===== MODERATION, BAN SYSTEM & ANTI-CHEAT PRESENCE (MQTT RETAINED) ===== */
+async function connectAdminMqtt(){
+  await lib();
+  for(const url of BROKERS){
+    const cl=await dial(url);
+    if(cl)return cl;
+  }
+  return null;
+}
+
+// Publish lightweight public player profile heartbeat (NO passwords, NO emails!)
+async function publishPlayerPresence(){
+  const norm=P.nickNorm||normalizeNick(P.nick);
+  if(!norm||norm==='игрок'||norm==='igrok')return;
+  try{
+    const cl=await connectAdminMqtt();if(!cl)return;
+    const payload=JSON.stringify({
+      nick:P.nick,norm,country:P.country,verified:!!P.verified,isDev:!!P.isDev,
+      games:ST.played,wins:ST.wins,brilliants:ST.brilliants,
+      tabSwitches:myTabSwitches,lastSeen:Date.now()
+    });
+    cl.publish('shahkk_players_v5/'+norm,payload,{retain:true,qos:0});
+    setTimeout(()=>cl.end(true),700);
+  }catch(e){}
+}
+
+// Check if current player is banned (DEV accounts are immune)
+async function checkMyBanStatus(showAlertIfClean=false){
+  if(P.isDev){myBanInfo=null;$('banModal').style.display='';return false;}
+  const norm=P.nickNorm||normalizeNick(P.nick);
+  if(!norm)return false;
+  // Local fast check first
+  if(banList[norm]){showBanLockout(banList[norm]);return true;}
+  try{
+    const cl=await connectAdminMqtt();if(!cl)return false;
+    const topic='shahkk_bans_v5/'+norm;
+    const rec=await new Promise(res=>{
+      let done=false;
+      const tm=setTimeout(()=>{if(!done){done=true;res(null)}},1400);
+      cl.on('message',(t,p)=>{
+        if(t===topic&&!done){
+          done=true;clearTimeout(tm);
+          const s=String(p||'').trim();
+          try{res(s?JSON.parse(s):null)}catch(e){res(null)}
+        }
+      });
+      cl.subscribe(topic);
+    });
+    cl.end(true);
+    if(rec&&rec.banned){
+      myBanInfo=rec;banList[norm]=rec;save();
+      showBanLockout(rec);return true;
+    }
+    myBanInfo=null;delete banList[norm];save();
+    $('banModal').style.display='';
+    if(showAlertIfClean)toast('Ограничений на аккаунте нет');
+    return false;
+  }catch(e){return false}
+}
+
+function showBanLockout(rec){
+  if(P.isDev)return;
+  if(link)drop();
+  $('banWhoText').textContent=`Игрок «${P.nick||rec.nick||'Аккаунт'}» заблокирован`;
+  $('banReasonText').textContent=`Причина: ${rec.reason||'Нарушение правил игры'}`;
+  $('banModal').style.display='flex';
+}
+
+async function adminBanPlayer(rawNick,reason){
+  if(!P.isDev)return;
+  const norm=normalizeNick(rawNick);
+  if(!norm||norm.length<2){toast('Введите корректный ник');return;}
+  if(norm===P.nickNorm){toast('Нельзя забанить самого себя!');return;}
+  const rec={banned:true,nick:rawNick.trim(),norm,reason:(reason||'Читы / Движок').trim(),by:P.nick||'Создатель',at:Date.now()};
+  banList[norm]=rec;save();renderDevBans();
+  $('banOpStatus').textContent=`Отправляю бан для «${rec.nick}» в сеть…`;
+  try{
+    const cl=await connectAdminMqtt();
+    if(cl){
+      cl.publish('shahkk_bans_v5/'+norm,JSON.stringify(rec),{retain:true,qos:1});
+      setTimeout(()=>cl.end(true),700);
+      $('banOpStatus').textContent=`✓ Игрок «${rec.nick}» (@${norm}) забанен глобально!`;
+      toast(`Забанен: ${rec.nick}`);
+    }else{
+      $('banOpStatus').textContent=`Сохранено локально (нет сети для глобальной синхронизации)`;
+    }
+  }catch(e){$('banOpStatus').textContent='Ошибка сети при отправке бана'}
+}
+
+async function adminUnbanPlayer(norm){
+  if(!P.isDev)return;
+  const old=banList[norm];
+  delete banList[norm];save();renderDevBans();
+  $('banOpStatus').textContent=`Снимаю бан с @${norm}…`;
+  try{
+    const cl=await connectAdminMqtt();
+    if(cl){
+      cl.publish('shahkk_bans_v5/'+norm,'',{retain:true,qos:1});
+      setTimeout(()=>cl.end(true),700);
+      $('banOpStatus').textContent=`✓ Бан снят с ${old?old.nick:'@'+norm}`;
+      toast('Игрок разбанен');
+    }
+  }catch(e){}
+}
+
+async function refreshAdminRadar(){
+  if(!P.isDev)return;
+  $('devPlayersList').innerHTML='<span style="font-size:12px;color:#facc15">Сканирую сеть игроков и бан-лист…</span>';
+  try{
+    const cl=await connectAdminMqtt();
+    if(!cl){$('devPlayersList').innerHTML='<span style="font-size:12px;color:#f87171">Нет подключения к серверу</span>';return;}
+    await new Promise(res=>{
+      cl.on('message',(t,p)=>{
+        const s=String(p||'').trim();
+        if(t.startsWith('shahkk_players_v5/')&&s){
+          try{const o=JSON.parse(s);if(o&&o.norm)onlinePlayers[o.norm]=o;}catch(e){}
+        }else if(t.startsWith('shahkk_bans_v5/')){
+          const key=t.slice('shahkk_bans_v5/'.length);
+          if(!s){delete banList[key];}
+          else{try{const b=JSON.parse(s);if(b&&b.banned)banList[key]=b;}catch(e){}}
+        }
+      });
+      cl.subscribe('shahkk_players_v5/+');
+      cl.subscribe('shahkk_bans_v5/+');
+      setTimeout(()=>{cl.end(true);res()},1800);
+    });
+    save();
+    renderDevBans();
+    renderDevPlayers();
+    toast('Список обновлён');
+  }catch(e){
+    $('devPlayersList').innerHTML='<span style="font-size:12px;color:#f87171">Не удалось загрузить список</span>';
+  }
+}
+
+// Track tab/app switching during online matches for anti-cheat indicator
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&curScreen==='game'&&G&&G.mode==='net'&&!G.over&&conn){
+    myTabSwitches++;
+  }
+});
+);
+}
+
+/* ===== BACKGROUND WEB WORKER (AI + ANALYSIS + LIVE BRILLIANT MOVE DETECTOR) ===== */
 const WORKER_SRC=`
 const V={p:100,n:320,b:330,r:500,q:900,k:0};
 const white=p=>p<'a',other=c=>c=='w'?'b':'w';
@@ -1022,6 +2272,23 @@ function best(s,lv){
   }catch(e){if(e!==0)throw e}
   return res;
 }
+function isSacrificeBrilliant(s,m,bestVal,moveVal){
+  const mover=s.b[m.f];if(!mover)return false;
+  const mvVal=V[mover.toLowerCase()]||0;
+  if(mvVal<300)return false; // Sacrifice of minor/major piece (N,B,R,Q)
+  const capVal=s.b[m.to]?V[s.b[m.to].toLowerCase()]:0;
+  const nxt=apply(s,m);
+  const attackedNow=att(nxt.b,m.to,nxt.t);
+  if(!attackedNow)return false;
+  const defended=att(nxt.b,m.to,s.t);
+  // Check if opponent can capture the moved piece for net material gain (>= 200cp)
+  const canWinMat=!defended||(mvVal-capVal>=200);
+  if(!canWinMat)return false;
+  // Move must be virtually best AND lead to winning/crushing position or mate!
+  const nearBest=(bestVal-moveVal)<=45;
+  const strongResult=moveVal>=160||moveVal>90000;
+  return nearBest&&strongResult;
+}
 function judge(s,m){
   const same=x=>x.f==m.f&&x.to==m.to&&x.p==m.p,end=Date.now()+650;let o;
   try{
@@ -1032,29 +2299,53 @@ function judge(s,m){
     }
   }catch(e){if(e!==0)throw e}
   const wp=x=>100/(1+Math.exp(-x/350)),drop=same(o.pick)?0:Math.max(0,wp(o.a)-wp(o.v));
-  const i=[.5,2.5,6,12,22].findIndex(l=>drop<l);
-  return{k:i<0?5:i,pick:o.pick,acc:Math.max(0,Math.min(100,103.17*Math.exp(-.0435*drop)-3.17)),w:wp(s.t=='w'?o.v:-o.v)};
+  const bril=isSacrificeBrilliant(s,m,o.a,o.v);
+  let k=bril?0:([.5,2.5,6,12,22].findIndex(l=>drop<l)+1);
+  if(!bril&&k===0)k=6; // findIndex returned -1 -> blunder (index 6)
+  return{k,bril,pick:o.pick,acc:Math.max(0,Math.min(100,103.17*Math.exp(-.0435*drop)-3.17)),w:wp(s.t=='w'?o.v:-o.v)};
+}
+function liveCheck(s,m){
+  const list=legal(s);if(list.length<2)return{bril:false,blunder:false};
+  dead=Date.now()+420;
+  let a=-1e9,pick=list[0],mvScore=-1e9;
+  const same=x=>x.f==m.f&&x.to==m.to&&x.p==m.p;
+  try{
+    for(const x of list){
+      const v=-nega(apply(s,x),2,-1e9,-a+80);
+      if(same(x))mvScore=v;
+      if(v>a){a=v;pick=x}
+    }
+    if(mvScore===-1e9)mvScore=-nega(apply(s,m),2,-1e9,1e9);
+  }catch(e){if(e!==0)throw e}
+  const bril=isSacrificeBrilliant(s,m,a,mvScore);
+  const wp=x=>100/(1+Math.exp(-x/350));
+  const drop=same(pick)?0:Math.max(0,wp(a)-wp(mvScore));
+  return{bril,blunder:!bril&&drop>24};
 }
 onmessage=e=>{
   const{cmd,id,s,lv,m}=e.data;
   if(cmd==='best')postMessage({cmd,id,m:best(s,lv)});
   else if(cmd==='judge')postMessage({cmd,id,res:judge(s,m)});
+  else if(cmd==='live')postMessage({cmd,id,res:liveCheck(s,m)});
 };
 `;
 
 let aiWorker=null,workerCbs=new Map(),wSeq=0;
 function initWorker(){
   try{
-    const blob=new Blob([WORKER_SRC],{type:'application/javascript'});
-    aiWorker=new Worker(URL.createObjectURL(blob));
-    aiWorker.onmessage=e=>{
-      const cb=workerCbs.get(e.data.id);
-      if(cb){workerCbs.delete(e.data.id);cb(e.data)}
-    };
+    aiWorker=new Worker(URL.createObjectURL(new Blob([WORKER_SRC],{type:'application/javascript'})));
+    aiWorker.onmessage=e=>{const cb=workerCbs.get(e.data.id);if(cb){workerCbs.delete(e.data.id);cb(e.data)}};
     aiWorker.onerror=()=>{aiWorker=null};
   }catch(e){aiWorker=null}
 }
 initWorker();
+function askWorker(cmd,payload){
+  return new Promise(res=>{
+    if(!aiWorker)return res(null);
+    const id=++wSeq;workerCbs.set(id,d=>res(d));
+    aiWorker.postMessage({cmd,id,...payload});
+  });
+}
 
 /* ===== MAIN THREAD CHESS RULES ===== */
 const white=p=>p<'a',other=c=>c=='w'?'b':'w';
@@ -1118,53 +2409,65 @@ function evalW(b){
   }
   return v;
 }
-
-function askBestMove(s,lv){
-  return new Promise(res=>{
-    if(aiWorker){
-      const id=++wSeq;
-      workerCbs.set(id,d=>res(d.m));
-      aiWorker.postMessage({cmd:'best',id,s,lv});
-    }else{
-      const list=legal(s);
-      res(list[Math.random()*list.length|0]||null);
-    }
-  });
+function parseFenStr(fen){
+  const[p,t='w',c='-',ep='-',h=0,n=1]=fen.trim().split(/\s+/);
+  const b=[...p.replace(/\//g,'')].flatMap(x=>x>0?Array(+x).fill(''):x);
+  return{b,t,c:c.replace('-',''),e:ep=='-'?-1:'abcdefgh'.indexOf(ep[0])+(8-ep[1])*8,h:+h,n:+n};
 }
-function askJudgeMove(s,m){
-  return new Promise(res=>{
-    if(aiWorker){
-      const id=++wSeq;
-      workerCbs.set(id,d=>res(d.res));
-      aiWorker.postMessage({cmd:'judge',id,s,m});
-    }else{
-      res({k:2,pick:m,acc:85,w:50});
-    }
-  });
-}
+const sqFromUci=s=>'abcdefgh'.indexOf(s[0])+(8-s[1])*8;
 
 /* ===== TOAST & NAVIGATION ===== */
 function toast(msg){
   const t=$('toast');t.textContent=msg;t.classList.add('show');
-  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),1900);
+  clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2000);
 }
 function showScreen(name){
   curScreen=name;
   document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id==='scr-'+name));
   if(name==='home')renderHome();
   if(name==='setup')renderSetup();
-  if(name==='game'){render(null,true);if(G)ai();}
+  if(name==='puzzles')renderPuzzlesList();
+  if(name==='learn')renderLearnList();
+  if(name==='profile')renderProfile();
+  if(name==='dev')renderDevPanel();
+  if(name==='game'){render(null,true);if(playCtx==='game'&&G)ai();}
 }
 window.onAndroidBack=function(){
+  if($('banModal').style.display==='flex')return 1;
+  if($('actModal').style.display==='flex'){closeActModal(true);return 1;}
+  if($('devLoginModal').style.display==='flex'){$('devLoginModal').style.display='';return 1;}
+  if($('brilModal').style.display==='flex'){$('brilModal').style.display='';return 1;}
   if($('promo').style.display==='flex'){$('promo').style.display='';return 1;}
   if($('menu').style.display==='flex'){closeMenu();return 1;}
   if($('end').style.display==='flex'){$('end').style.display='';return 1;}
-  if(curScreen==='setup'){showScreen('home');return 1;}
-  if(curScreen==='game'){showScreen('home');return 1;}
+  if(curScreen==='game'){
+    if(playCtx==='puzzle')showScreen('puzzles');
+    else if(playCtx==='lesson')showScreen('learn');
+    else showScreen('home');
+    return 1;
+  }
+  if(curScreen!=='home'){showScreen('home');return 1;}
   return 0;
 };
 
-/* ===== GAME CONTROLLER ===== */
+/* ===== BRILLIANT MOVE REPORT ===== */
+function triggerBrilliantReport(sanStr,customRu=null){
+  brilSq=G&&G.moves.length?G.moves[G.moves.length-1].to:-1;
+  ST.brilliants++;save();
+  snd('brilliant');
+  if(S.vib&&navigator.vibrate)navigator.vibrate([30,40,70]);
+  const line=BILLY_LINES.brilliant[Math.random()*BILLY_LINES.brilliant.length|0];
+  const ru=customRu||line.ru;
+  speakBilly('brilliant',line.en,ru,true);
+  $('brilMoveSan').textContent=sanStr+'!!';
+  $('brilDesc').textContent=ru;
+  $('brilModal').style.display='flex';
+  render();
+}
+$('btnCloseBril').onclick=()=>{$('brilModal').style.display=''};
+$('brilModal').onclick=e=>{if(e.target===$('brilModal'))$('brilModal').style.display=''};
+
+/* ===== GAME / PUZZLE / LESSON CONTROLLER ===== */
 const cur=()=>G.hist[G.hist.length-1];
 const name=i=>'abcdefgh'[i&7]+(8-(i>>3));
 const startPos=()=>({b:[...'rnbqkbnr','pppppppp',...Array(32).fill(''),...'PPPPPPPP',...'RNBQKBNR'].flatMap(x=>x.length>1?[...x]:x),c:'KQkq',t:'w',e:-1,h:0,n:1});
@@ -1175,6 +2478,7 @@ function newGame(s,openScreen=true){
     else toast('Новую партию начинает создатель комнаты');
     return;
   }
+  playCtx='game';activeTrain=null;brilSq=-1;drawOfferPending=false;
   const[m,inc]=String(S.time).split('+');
   G={
     id:Math.random().toString(36).slice(2),
@@ -1187,8 +2491,31 @@ function newGame(s,openScreen=true){
   tick++;busy=false;rev=null;nav(false);$('end').style.display='';
   sel=view=hint=pend=null;G.over=result();save();
   snd('notify');
+  speakBilly('start');
   if(openScreen)showScreen('game');else{render(null,true);ai()}
   if(conn)sync();
+}
+
+function startPuzzle(idx){
+  const item=PUZZLES[idx];if(!item)return;
+  playCtx='puzzle';brilSq=-1;tick++;busy=false;rev=null;nav(false);$('end').style.display='';
+  sel=view=hint=pend=null;
+  activeTrain={type:'puzzle',idx,item,step:0,failed:false,finished:false};
+  const st=parseFenStr(item.fen);
+  G={id:'puz'+item.id,mode:'train',level:0,me:st.t,hist:[st],san:[],moves:[],t:[0,0],inc:0,timed:false,over:'',counted:true};
+  showScreen('game');
+  speakBilly('start',`Puzzle number ${item.id}: ${item.hintEn}`,`«Задача #${item.id}: ${item.title}. Найди лучший ход!»`);
+}
+
+function startLesson(idx){
+  const item=LESSONS[idx];if(!item)return;
+  playCtx='lesson';brilSq=-1;tick++;busy=false;rev=null;nav(false);$('end').style.display='';
+  sel=view=hint=pend=null;
+  activeTrain={type:'lesson',idx,item,step:0,failed:false,finished:false};
+  const st=parseFenStr(item.fen);
+  G={id:'les'+item.id,mode:'train',level:0,me:st.t,hist:[st],san:[],moves:[],t:[0,0],inc:0,timed:false,over:'',counted:true};
+  showScreen('game');
+  speakBilly('welcome',item.enSteps[0],item.ruSteps[0]);
 }
 
 function san(s,m){
@@ -1215,61 +2542,283 @@ function result(){
   return'';
 }
 function recordStats(){
-  if(!G||!G.over||G.counted)return;
+  if(!G||!G.over||G.counted||playCtx!=='game')return;
   G.counted=true;ST.played++;
   const w=winner();
   if(!w)ST.draws++;else if(G.mode=='two'||w==G.me)ST.wins++;else ST.losses++;
   save();
 }
-function move(m,fromDrag=false){
-  spend();if(G.over)return;
+
+function handleTrainMove(m,fromDrag){
+  const tr=activeTrain;if(!tr||tr.finished)return;
+  const expUci=tr.item.sol[tr.step];
+  const gotUci=name(m.f)+name(m.to)+(m.p||'');
+  if(gotUci!==expUci){
+    tr.failed=true;
+    if(tr.type==='puzzle'){ST.puzzleStreak=0;ST.puzzleElo=Math.max(400,ST.puzzleElo-8);save();}
+    if(S.vib&&navigator.vibrate)navigator.vibrate([40,30,40]);
+    sel=null;render();
+    speakBilly('puzzle_err');
+    toast('Не тот ход — попробуй ещё раз!');
+    return;
+  }
+  // Correct training move!
   const s=cur(),cap=s.b[m.to]||m.x=='e';
-  G.san.push(san(s,m));G.hist.push(apply(s,m));G.moves.push(m);
-  if(G.timed)G.t[s.t=='w'?0:1]+=G.inc;
+  const mvSan=san(s,m);
+  G.san.push(mvSan);G.hist.push(apply(s,m));G.moves.push(m);
+  sel=hint=pend=null;tr.step++;
+  const isBrilStep=tr.item.bril&&tr.step===1;
+  if(isBrilStep){
+    triggerBrilliantReport(mvSan,`«БРИЛЛИАНТОВЫЙ ХОД ${mvSan}!! Смелая жертва ломает оборону!»`);
+  }else{
+    snd(inCheck(cur())?'check':cap?'cap':m.x=='c'?'castle':'move');
+  }
+  render(fromDrag?null:m,true);
+
+  if(tr.step>=tr.item.sol.length){
+    tr.finished=true;
+    if(tr.type==='puzzle'){
+      if(!ST.solvedPuz.includes(tr.item.id))ST.solvedPuz.push(tr.item.id);
+      if(!tr.failed){ST.puzzleStreak++;ST.puzzleElo+=15;}
+      save();
+      if(!isBrilStep)speakBilly('puzzle_ok',null,tr.item.doneRu);
+      toast('Задача решена! +15 ELO');
+    }else{
+      if(!ST.doneLes.includes(tr.item.id))ST.doneLes.push(tr.item.id);
+      save();
+      if(!isBrilStep)speakBilly('lesson_done',null,tr.item.doneRu);
+      toast('Урок пройден!');
+    }
+    render(null,true);
+    return;
+  }
+
+  // Opponent auto-reply in puzzle/lesson
+  busy=true;
+  setTimeout(()=>{
+    if(!activeTrain||activeTrain!==tr)return;
+    const repUci=tr.item.sol[tr.step];
+    const rf=sqFromUci(repUci.slice(0,2)),rt=sqFromUci(repUci.slice(2,4)),rp=repUci[4];
+    const rm=legal(cur()).find(x=>x.f===rf&&x.to===rt&&(!rp||x.p===rp));
+    busy=false;
+    if(rm){
+      const st0=cur(),cp=st0.b[rm.to]||rm.x=='e';
+      G.san.push(san(st0,rm));G.hist.push(apply(st0,rm));G.moves.push(rm);
+      tr.step++;
+      snd(inCheck(cur())?'check':cp?'cap':'move');
+      render(rm,true);
+      if(tr.type==='lesson'){
+        const idxStep=Math.floor(tr.step/2);
+        if(tr.item.ruSteps[idxStep])speakBilly('welcome',tr.item.enSteps[idxStep],tr.item.ruSteps[idxStep]);
+      }
+    }
+  },420);
+}
+
+function move(m,fromDrag=false){
+  if(playCtx!=='game'){handleTrainMove(m,fromDrag);return;}
+  spend();if(G.over)return;
+  const sBefore=cur(),cap=sBefore.b[m.to]||m.x=='e';
+  const mvSan=san(sBefore,m);
+  const isHumanMove=(G.mode==='two')||(sBefore.t===G.me);
+  brilSq=-1;drawOfferPending=false;
+
+  G.san.push(mvSan);G.hist.push(apply(sBefore,m));G.moves.push(m);
+  if(G.timed)G.t[sBefore.t=='w'?0:1]+=G.inc;
   sel=hint=pend=null;G.over=result();
   if(G.over)recordStats();
-  snd(inCheck(cur())?'check':m.p?'promo':cap?'cap':m.x=='c'?'castle':'move');
+  const chkNow=inCheck(cur());
+  snd(chkNow?'check':m.p?'promo':cap?'cap':m.x=='c'?'castle':'move');
   if(S.vib&&navigator.vibrate)navigator.vibrate(G.over?[50,40,90]:cap?28:12);
-  save();render(fromDrag?null:m,true);ai();
+
+  if(chkNow&&!G.over)speakBilly('check');
+  else if(m.x==='c'&&isHumanMove)speakBilly('castle');
+
+  save();render(fromDrag?null:m,true);
+
+  // Async background Brilliant Move & Blunder check for human moves (zero FPS drop!)
+  if(isHumanMove&&!G.over&&G.mode!=='net'){
+    const myMoveId=G.moves.length;
+    askWorker('live',{s:sBefore,m}).then(d=>{
+      if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==myMoveId)return;
+      if(d.res.bril){
+        triggerBrilliantReport(mvSan);
+      }else if(d.res.blunder){
+        speakBilly('blunder');
+      }
+    });
+  }
+
+  ai();
   if(G.over)showEnd();
-  if(conn&&s.t==G.me)conn.send({a:'move',id:G.id,i:G.moves.length-1,m,t:G.t});
+  if(conn&&sBefore.t==G.me)conn.send({a:'move',id:G.id,i:G.moves.length-1,m,t:G.t});
 }
+
 async function ai(){
-  if(!G||curScreen!=='game'||G.mode!='ai'||G.over||cur().t==G.me||busy)return;
+  if(playCtx!=='game'||!G||curScreen!=='game'||G.mode!='ai'||G.over||cur().t==G.me||busy)return;
   busy=true;const id=++tick;showStatus();
   const t0=performance.now();
-  const m=await askBestMove(cur(),G.level);
+  const d=await askWorker('best',{s:cur(),lv:G.level});
+  const m=d?d.m:legal(cur())[0];
   if(id!=tick||!m){if(id==tick)busy=false;return}
   const wait=Math.max(0,220-(performance.now()-t0));
   setTimeout(()=>{if(id!=tick)return;busy=false;view=null;move(m,false)},wait);
 }
 
-function save(){try{localStorage.setItem('chess_cc_v3',JSON.stringify({S,G,ST}))}catch(e){}}
+function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,deviceId}))}catch(e){}}
+function savedNormalG(){try{const raw=JSON.parse(localStorage.getItem('chess_cc_v4')||'{}');return raw.G||null}catch(e){return null}}
 function syncSoundIcon(){$('imgMute').src=S.sound?'icons/sound.png':'icons/mute.png'}
 
 /* ===== HOME SCREEN ===== */
 function renderHome(){
   syncSoundIcon();
-  const hb=$('heroBoard');
-  if(!hb.dataset.built){
-    hb.dataset.built='1';
-    const mini=['r','n','b','q','','p','','','','','P','','','','N','K'];
-    hb.innerHTML=mini.map((p,i)=>{
-      const dark=((i>>2)+i)&1;
-      return `<div style="background:${dark?'var(--dk)':'var(--l)'}">${p?`<img src="${PIECE_SRC[p]}" alt="">`:''}</div>`;
-    }).join('');
-  }
+  const co=countryByCode(P.country);
+  $('homeFlag').textContent=co.flag;
+  $('homeBadges').innerHTML=P.isDev?renderBadgesHTML(P.devBadges):'';
+  const hn=$('homeNick');
+  hn.textContent=P.nick||'Игрок';
+  hn.className='pn '+(P.isDev?nickColorCls(P.devColor):'');
+  $('homeVer').style.display=(P.verified||P.isDev)?'inline-grid':'none';
+  $('homeProfile').classList.toggle('is-dev',!!P.isDev);
+  $('homeDevBtn').classList.toggle('show',!!P.isDev);
+
   $('stGames').textContent=ST.played;
   $('stWins').textContent=ST.wins;
-  $('stRate').textContent=ST.played?Math.round(ST.wins/ST.played*100)+'%':'0%';
+  $('stBril').textContent=ST.brilliants;
+  $('stPuz').textContent=ST.puzzleElo;
+  $('homePuzProg').textContent=`${ST.solvedPuz.length} / ${PUZZLES.length}`;
+  $('homeLesProg').textContent=`${ST.doneLes.length} / ${LESSONS.length}`;
 
   const rc=$('resumeCard');
-  if(G&&G.moves.length>0&&!G.over){
+  const lastG=playCtx==='game'?G:savedNormalG();
+  if(lastG&&lastG.mode!=='train'&&lastG.moves.length>0&&!lastG.over){
     rc.classList.add('show');
-    const b=BOTS[G.level]||BOTS[1];
-    $('resumeTitle').textContent=G.mode=='ai'?`Партия: ${b.name} (${b.elo})`:G.mode=='net'?'Сетевая партия':'Партия вдвоём';
-    $('resumeSub').textContent=`Ход ${Math.ceil(G.moves.length/2)} • ${cur().t=='w'?'ходят белые':'ходят чёрные'}`;
+    const b=BOTS[lastG.level]||BOTS[1];
+    $('resumeTitle').textContent=lastG.mode=='ai'?`Партия: ${b.name} (${b.elo})`:lastG.mode=='net'?'Сетевая партия':'Партия вдвоём';
+    const lastTurn=lastG.hist[lastG.hist.length-1].t;
+    $('resumeSub').textContent=`Ход ${Math.ceil(lastG.moves.length/2)} • ${lastTurn=='w'?'ходят белые':'ходят чёрные'}`;
   }else rc.classList.remove('show');
+}
+
+/* ===== PUZZLES & LEARN SCREENS ===== */
+function renderPuzzlesList(){
+  $('puzEloBadge').textContent=`${ST.puzzleElo} ELO`;
+  $('puzStreak').textContent=ST.puzzleStreak;
+  $('puzList').innerHTML=PUZZLES.map((p,i)=>{
+    const done=ST.solvedPuz.includes(p.id);
+    return `<button class="list-card ${done?'done':''}" data-puz="${i}">
+      <div class="list-num">${done?'✓':p.id}</div>
+      <div class="list-meta"><b>${p.title}</b><span>Рейтинг ${p.elo} ELO</span></div>
+      <span class="tag-pill ${p.bril?'bril':''}">${p.tag}</span>
+    </button>`;
+  }).join('');
+}
+function renderLearnList(){
+  $('learnProgBadge').textContent=`${ST.doneLes.length} / ${LESSONS.length}`;
+  $('learnList').innerHTML=LESSONS.map((l,i)=>{
+    const done=ST.doneLes.includes(l.id);
+    return `<button class="list-card ${done?'done':''}" data-les="${i}">
+      <div class="list-num">${done?'✓':l.id}</div>
+      <div class="list-meta"><b>${l.title}</b><span>${l.sub}</span></div>
+      <span class="tag-pill ${l.bril?'bril':''}">${l.tag}</span>
+    </button>`;
+  }).join('');
+}
+
+/* ===== PROFILE SCREEN ===== */
+function renderProfile(){
+  const selC=$('selCountry');
+  if(!selC.options.length){
+    selC.innerHTML=COUNTRIES.map(c=>`<option value="${c.code}">${c.flag} ${c.name}</option>`).join('');
+  }
+  const co=countryByCode(P.country);
+  $('profFlagBig').textContent=co.flag;
+  $('profBadgesBig').innerHTML=P.isDev?renderBadgesHTML(P.devBadges):'';
+  const pnb=$('profNameBig');
+  pnb.textContent=P.nick||'Игрок';
+  pnb.className=P.isDev?nickColorCls(P.devColor):'';
+  const pdt=$('profDevTag');
+  pdt.style.display=P.isDev?'inline-flex':'none';
+  pdt.textContent=P.devTitle||'СОЗДАТЕЛЬ';
+  $('profDevBtn').classList.toggle('show',!!P.isDev);
+  $('profEmailBig').textContent=P.isDev?'Статус: Аккаунт Создателя (DEV) • Иммунитет и модерация':(P.email?`Почта: ${P.email}`:'Аккаунт не привязан — введите код из Telegram');
+  const vb=$('profVerBadge');
+  vb.className=(P.verified||P.isDev)?'badge-ver':'badge-unver';
+  vb.textContent=(P.verified||P.isDev)?'✓ Подтверждён':'Не подтверждён';
+
+  $('pStGames').textContent=ST.played;
+  $('pStWins').textContent=ST.wins;
+  $('pStBril').textContent=ST.brilliants;
+  $('pStLes').textContent=`${ST.doneLes.length}/${LESSONS.length}`;
+
+  $('inpNick').value=P.nick==='Игрок'?'':P.nick;
+  selC.value=P.country;
+  $('inpEmail').value=P.email||'';
+  $('nickStatus').textContent=P.nickNorm?`Уникальный ID ника: @${P.nickNorm}`:'';
+  $('regMsg').textContent='';
+}
+
+
+/* ===== RENDER DEVELOPER PANEL ===== */
+function renderDevPanel(){
+  if(!P.isDev){showScreen('home');return;}
+  document.querySelectorAll('.dev-tab').forEach(b=>b.classList.toggle('on',b.dataset.dt===devTab));
+  document.querySelectorAll('.dev-pane').forEach(p=>p.classList.toggle('on',p.id==='dp-'+devTab));
+
+  const co=countryByCode(P.country);
+  $('devPrevFlag').textContent=co.flag;
+  const clr=nickColorCls(P.devColor);
+  $('devPrevRow').innerHTML=`${renderBadgesHTML(P.devBadges)}<span class="${clr}">${P.nick||'Создатель'}</span> <span class="dev-title-tag">${P.devTitle||'СОЗДАТЕЛЬ'}</span>`;
+
+  $('devBadgePicker').innerHTML=Object.entries(DEV_BADGES).map(([k,b])=>{
+    const on=(P.devBadges||[]).includes(k);
+    return `<button class="bp-item ${on?'on':''}" data-db="${k}">${b.svg}<span>${b.name}</span></button>`;
+  }).join('');
+
+  $('devColorPicker').innerHTML=DEV_COLORS.map(c=>`
+    <button class="cp-chip ${P.devColor===c.id?'on':''} ${c.cls}" data-dc="${c.id}">${c.name}</button>`).join('');
+
+  $('inpDevTitle').value=P.devTitle||'СОЗДАТЕЛЬ';
+  renderDevBans();
+  renderDevPlayers();
+}
+
+function renderDevBans(){
+  const entries=Object.values(banList);
+  $('banCountBadge').textContent=entries.length;
+  if(!entries.length){
+    $('devBanList').innerHTML='<span style="font-size:12px;color:var(--tx2)">Забаненных игроков пока нет.</span>';
+    return;
+  }
+  $('devBanList').innerHTML=entries.map(b=>`
+    <div class="adm-row">
+      <div class="adm-row-info">
+        <b>${b.nick||b.norm} <span style="font-size:11px;color:var(--tx2)">@${b.norm}</span></b>
+        <span>Причина: ${b.reason||'Читы'}</span>
+      </div>
+      <button class="adm-btn unban" data-unban="${b.norm}">Разбан</button>
+    </div>`).join('');
+}
+
+function renderDevPlayers(){
+  const list=Object.values(onlinePlayers).sort((a,b)=>(b.lastSeen||0)-(a.lastSeen||0));
+  if(!list.length)return;
+  $('devPlayersList').innerHTML=list.map(u=>{
+    const co=countryByCode(u.country);
+    const isBanned=!!banList[u.norm];
+    const isMe=u.norm===P.nickNorm;
+    const warn=u.tabSwitches>=2?`<span class="ac-warn">⚠ Сворачиваний: ${u.tabSwitches}</span>`:'';
+    const actBtn=isMe?'<span class="dev-title-tag">ЭТО ТЫ</span>':(isBanned
+      ?`<button class="adm-btn unban" data-unban="${u.norm}">Разбан</button>`
+      :`<button class="adm-btn ban" data-qban="${u.nick}">Бан</button>`);
+    return `<div class="adm-row">
+      <div class="adm-row-info">
+        <b>${co.flag} ${u.nick} ${u.verified?'<span class="v-chk">✓</span>':''} ${warn}</b>
+        <span>Партий: ${u.games||0} • Побед: ${u.wins||0} • Бриллиант: ${u.brilliants||0}</span>
+      </div>
+      ${actBtn}
+    </div>`;
+  }).join('');
 }
 
 /* ===== SETUP SCREEN ===== */
@@ -1304,16 +2853,12 @@ function renderSetup(){
     <button class="side-btn ${S.side===k?'on':''}" data-side="${k}">
       <div class="side-ico">${ico}</div><span>${lbl}</span>
     </button>`).join('');
-  $('sideRow').innerHTML=sideHTML;
-  $('sideRowNet').innerHTML=sideHTML;
+  $('sideRow').innerHTML=sideHTML;$('sideRowNet').innerHTML=sideHTML;
 
-  const timeHTML=Object.entries(TIMES).map(([k,lbl])=>`
-    <button class="tchip ${String(S.time)===k?'on':''}" data-tm="${k}">${lbl}</button>`).join('');
-  $('timeChipsAi').innerHTML=timeHTML;
-  $('timeChipsTwo').innerHTML=timeHTML;
-  $('timeChipsNet').innerHTML=timeHTML;
+  const timeHTML=Object.entries(TIMES).map(([k,lbl])=>`<button class="tchip ${String(S.time)===k?'on':''}" data-tm="${k}">${lbl}</button>`).join('');
+  $('timeChipsAi').innerHTML=timeHTML;$('timeChipsTwo').innerHTML=timeHTML;$('timeChipsNet').innerHTML=timeHTML;
 
-  $('qEval').checked=S.eval;$('qDots').checked=S.dots;$('qThreat').checked=S.threat;
+  $('qCoach').checked=S.coachVoice;$('qEval').checked=S.eval;$('qDots').checked=S.dots;$('qThreat').checked=S.threat;
   $('qAuto').checked=S.auto;$('qFace').checked=S.face;
 
   $('btnStartSetup').textContent=setupTab==='ai'?`Играть с ${curBot.name} (${curBot.elo})`:'Начать партию вдвоём';
@@ -1322,18 +2867,13 @@ function renderSetup(){
   else $('roomCodeBox').classList.remove('show');
 }
 
-/* ===== PERSISTENT 64-CELL BOARD DOM (SOLID 60 FPS) ===== */
-const board=$('board');
-const cellNodes=[];
+/* ===== PERSISTENT 64-CELL BOARD DOM (60 FPS) ===== */
+const board=$('board'),cellNodes=[];
 for(let v=0;v<64;v++){
-  const el=document.createElement('div');
-  el.className='sq';
-  const img=document.createElement('img');
-  img.className='pc-img';img.alt='';img.decoding='async';
-  const dot=document.createElement('span');
-  dot.className='dot';
-  const bdg=document.createElement('span');
-  bdg.className='badge';
+  const el=document.createElement('div');el.className='sq';
+  const img=document.createElement('img');img.className='pc-img';img.alt='';img.decoding='async';
+  const dot=document.createElement('span');dot.className='dot';
+  const bdg=document.createElement('span');bdg.className='badge';
   const cr=document.createElement('small');cr.className='co';
   const cf=document.createElement('small');cf.className='co f';
   el.append(img,dot,bdg,cr,cf);
@@ -1341,7 +2881,7 @@ for(let v=0;v<64;v++){
   cellNodes.push({el,img,bdg,cr,cf,p:'',cls:'',bdKey:''});
 }
 
-const flipped=()=>G?(G.mode!='two'?G.me=='b':S.auto&&cur().t=='b'):false;
+const flipped=()=>G?(G.mode==='train'?G.me==='b':G.mode!='two'?G.me=='b':S.auto&&cur().t=='b'):false;
 let clkElW=null,clkElB=null,lastClkW='',lastClkB='',lastSanLen=-1,lastViewIdx=-1;
 
 function render(anim=null,fullBars=false){
@@ -1354,8 +2894,27 @@ function render(anim=null,fullBars=false){
   board.classList.toggle('show-co',!!S.coords);
   board.classList.toggle('face',!!(S.face&&G.mode=='two'));
 
+  // Toggle Coach Bar & Bottom Docks for Game vs Puzzle/Lesson
+  const isTrain=playCtx!=='game';
+  $('coachBar').classList.toggle('hidden',!isTrain&&!S.coachBar);
+  $('btnHomeLbl').textContent=playCtx==='puzzle'?'Задачи':playCtx==='lesson'?'Учёба':'Главная';
+  if(!rev){
+    $('bar').style.display=isTrain?'none':'grid';
+    $('puzBar').style.display=isTrain?'grid':'none';
+    $('bUndo').classList.toggle('dim',G.mode==='net'||G.hist.length<2);
+    $('bHint').classList.toggle('dim',G.mode==='net'||!!G.over);
+    $('bDraw').classList.toggle('dim',!!G.over||drawOfferPending);
+    $('bResign').classList.toggle('dim',!!G.over);
+    if(isTrain&&activeTrain){
+      $('bPuzNext').classList.toggle('next-on',!!activeTrain.finished);
+      $('bPuzNextLbl').textContent=activeTrain.finished?'Следующий ▶':'Пропустить';
+    }
+  }
+
   const bot=BOTS[G.level]||BOTS[1];
-  $('gameModeLbl').textContent=G.mode=='ai'?`${bot.name} (${bot.elo})`:G.mode=='net'?'Онлайн с другом':'Партия вдвоём';
+  $('gameModeLbl').textContent=isTrain&&activeTrain
+    ?(activeTrain.type==='puzzle'?`Задача #${activeTrain.item.id} (${activeTrain.item.elo})`:activeTrain.item.title)
+    :(G.mode=='ai'?`${bot.name} (${bot.elo})`:G.mode=='net'?'Онлайн с другом':'Партия вдвоём');
 
   const chkFlag=S.check&&inCheck(s);
   const wWin=G.over?winner():'';
@@ -1368,39 +2927,27 @@ function render(anim=null,fullBars=false){
     let cls='sq';
     if(((i>>3)+i)&1)cls+=' d';
     if(S.last&&lm&&(lm.f==i||lm.to==i))cls+=' last';
+    if(brilSq===i)cls+=' bril-sq';
     if(i==sel)cls+=' sel';
     if(chkFlag&&p==(s.t=='w'?'K':'k'))cls+=' chk';
     if(S.threat&&p&&white(p)==(my=='w')&&att(s.b,i,other(my)))cls+=' thr';
     if(hint&&(hint.f==i||hint.to==i))cls+=' hint';
     if(pend===i)cls+=' pend';
     if(S.dots&&targets.has(i))cls+=p?' tk':' mv';
-
     if(node.cls!==cls){node.el.className=cls;node.cls=cls;}
 
     if(node.p!==p){
       node.p=p;
-      if(p){
-        node.img.src=PIECE_SRC[p];
-        node.img.className='pc-img vis'+(white(p)?'':' b-rot');
-      }else{
-        node.img.className='pc-img';
-        node.img.removeAttribute('src');
-      }
+      if(p){node.img.src=PIECE_SRC[p];node.img.className='pc-img vis'+(white(p)?'':' b-rot');}
+      else{node.img.className='pc-img';node.img.removeAttribute('src');}
     }
 
-    if(v%8===0){
-      const rk=name(i)[1];
-      if(node.cr.textContent!==rk)node.cr.textContent=rk;
-      node.cr.className='co vis';
-    }
-    if(v>55){
-      const flc=name(i)[0];
-      if(node.cf.textContent!==flc)node.cf.textContent=flc;
-      node.cf.className='co f vis';
-    }
+    if(v%8===0){const rk=name(i)[1];if(node.cr.textContent!==rk)node.cr.textContent=rk;node.cr.className='co vis';}
+    if(v>55){const flc=name(i)[0];if(node.cf.textContent!==flc)node.cf.textContent=flc;node.cf.className='co f vis';}
 
     let bd=null;
-    if(G.over&&!rev&&i0==G.hist.length-1&&p&&p.toLowerCase()=='k'){
+    if(brilSq===i&&!rev)bd=['!!','#26c2a3'];
+    else if(G.over&&!rev&&i0==G.hist.length-1&&p&&p.toLowerCase()=='k'){
       bd=!wWin?['½','#777']:(white(p)?'w':'b')==wWin?['W','#81b64c']:[G.over.startsWith('Мат')?'#':'T','#d93636'];
     }
     const q=rev&&rev.res[i0-1];
@@ -1415,27 +2962,34 @@ function render(anim=null,fullBars=false){
 
   if(anim){
     const v=fl?63-anim.to:anim.to,u=fl?63-anim.f:anim.f;
-    const img=cellNodes[v].img;
-    const sz=board.offsetWidth/8;
+    const img=cellNodes[v].img,sz=board.offsetWidth/8;
     const dx=((u&7)-(v&7))*sz,dy=((u>>3)-(v>>3))*sz;
     const rot=(S.face&&G.mode=='two'&&!white(s.b[anim.to]))?' rotate(180deg)':'';
-    img.animate([
-      {transform:`translate3d(${dx}px,${dy}px,0)${rot}`},
-      {transform:`translate3d(0,0,0)${rot}`}
-    ],{duration:165,easing:'cubic-bezier(.22,1,.36,1)'});
+    img.animate([{transform:`translate3d(${dx}px,${dy}px,0)${rot}`},{transform:`translate3d(0,0,0)${rot}`}],{duration:165,easing:'cubic-bezier(.22,1,.36,1)'});
   }
 
   const evEl=$('ev');
-  if(S.eval){
+  if(S.eval&&!isTrain){
     evEl.style.display='';
     const evScore=evalW(s.b);
-    const ratio=1/(1+Math.exp(-evScore/350));
-    $('evFill').style.transform=`scaleX(${ratio.toFixed(4)})`;
+    $('evFill').style.transform=`scaleX(${(1/(1+Math.exp(-evScore/350))).toFixed(4)})`;
     $('evNum').textContent=(evScore>0?'+':'')+(evScore/100).toFixed(1);
   }else evEl.style.display='none';
 
   if(fullBars||lastSanLen!==G.san.length||lastViewIdx!==i0){
     lastSanLen=G.san.length;lastViewIdx=i0;
+    const co=countryByCode(P.country);
+    const fmtPlayer=(pr,fallback)=>{
+      const pc=countryByCode(pr.country||'RU');
+      const bdg=pr.isDev?renderBadgesHTML(pr.devBadges):'';
+      const cls=pr.isDev?nickColorCls(pr.devColor):'';
+      const ttl=pr.isDev?`<span class="dev-title-tag">${pr.devTitle||'DEV'}</span>`:'';
+      const v=(pr.verified||pr.isDev)?'<span class="v-chk">✓</span>':'';
+      const nm=String(pr.nick||fallback).replace(/[<>]/g,'');
+      return `${pc.flag} ${bdg}<b class="${cls}">${nm}</b>${v}${ttl}`;
+    };
+    const myRich=fmtPlayer(P,'Вы');
+    const oppNetRich=oppPeerProf?fmtPlayer(oppPeerProf,'Друг')+(P.isDev&&oppPeerProf.tabs>=2?`<span class="ac-warn">⚠ ${oppPeerProf.tabs}</span>`:''):'<b>Друг</b>';
     [fl?'w':'b',fl?'b':'w'].forEach((c,k)=>{
       const count=(t,col)=>s.b.filter(p=>p==(col=='w'?t.toUpperCase():t)).length;
       let taken='',diff=0;
@@ -1445,22 +2999,25 @@ function render(anim=null,fullBars=false){
       }
       const isBotSide=G.mode=='ai'&&c!=G.me;
       const isOppNet=G.mode=='net'&&c!=G.me;
-      const who=G.mode=='two'?(c=='w'?'Белые':'Чёрные'):c==G.me?'Вы':isOppNet?'Друг':bot.name;
-      const eloBadge=isBotSide?`<span class="pl-elo">${bot.elo}</span>`:'';
-      const ava=isBotSide?BOT_SVGS[bot.lv]:isOppNet?OPP_AVA:USER_AVA;
+      const isCoachOpp=isTrain&&c!=G.me;
+      const whoHTML=isCoachOpp?'<b>Тренер Билли</b>':G.mode=='two'?(c=='w'?myRich:'<b>Игрок 2</b>'):c==G.me?myRich:isOppNet?oppNetRich:`<b>${bot.name}</b>`;
+      const eloBadge=isBotSide?`<span class="pl-elo">${bot.elo}</span>`:isCoachOpp?`<span class="pl-elo">COACH</span>`:'';
+      const ava=isCoachOpp?`<img src="coach/billy_ava.jpg" alt="">`:isBotSide?BOT_SVGS[bot.lv]:isOppNet?OPP_AVA:USER_AVA;
       $('p'+k).innerHTML=`
         <div class="pl-ava">${ava}</div>
         <div class="pl-info">
-          <div class="pl-name-row"><b>${who}</b>${eloBadge}</div>
+          <div class="pl-name-row">${whoHTML}${eloBadge}</div>
           <div class="cap">${taken}${diff>0?`<span class="adv">+${Math.round(diff)}</span>`:''}</div>
         </div>
         ${G.timed?`<span class="clk" id="clk-${c}"></span>`:''}`;
     });
     clkElW=$('clk-w');clkElB=$('clk-b');lastClkW='';lastClkB='';
 
-    $('moves').innerHTML=G.san.length
+    const opName=!isTrain?detectOpening(G.moves):'';
+    const opTag=opName?`<span class="op-tag">${opName}</span>`:'';
+    $('moves').innerHTML=opTag+(G.san.length
       ?G.san.map((m,i)=>`<span data-n="${i+1}" class="${i+1==i0?'cur':''}">${i%2?'':(i/2+1)+'. '}${m}</span>`).join('')
-      :'<span style="opacity:.6">Сделайте первый ход</span>';
+      :'<span style="opacity:.6">Сделайте первый ход</span>');
     const curPill=$('moves').querySelector('.cur');
     if(curPill)$('moves').scrollLeft=curPill.offsetLeft-60;
   }
@@ -1470,8 +3027,14 @@ function render(anim=null,fullBars=false){
 
 function showStatus(){
   if(!G)return;
+  if(playCtx!=='game'&&activeTrain){
+    $('st').textContent=activeTrain.finished
+      ?(activeTrain.type==='puzzle'?'Задача решена! Жми «Следующий ▶»':'Урок пройден! Жми «Следующий ▶»')
+      :`Ход ${cur().t==='w'?'белых':'чёрных'} • Найди лучший ход`;
+    return;
+  }
   const q=rev&&rev.res[view-1];
-  if(q)return void($('st').textContent=`${G.san[view-1]}: ${K[q.k][0]}`+(q.k?` • Лучше: ${san(G.hist[view-1],q.pick)}`:''));
+  if(q)return void($('st').textContent=`${G.san[view-1]}: ${K[q.k][0]}`+(q.k>1?` • Лучше: ${san(G.hist[view-1],q.pick)}`:''));
   $('st').textContent=view!=null?'Просмотр позиции • коснитесь доски, чтобы вернуться'
     :G.over||(G.mode=='net'?(!conn?'Ожидание подключения соперника…':cur().t==G.me?'Ваш ход':'Ход соперника')
     :busy?`${(BOTS[G.level]||BOTS[1]).name} думает…`
@@ -1488,16 +3051,14 @@ function clocks(){
     const low=sec<=20&&sec>0;
     const key=txt+(on?'1':'0')+(low?'L':'');
     if(isW){if(lastClkW===key)return;lastClkW=key;}else{if(lastClkB===key)return;lastClkB=key;}
-    el.textContent=txt;
-    el.className='clk'+(on?' on':'')+(low?' low':'');
+    el.textContent=txt;el.className='clk'+(on?' on':'')+(low?' low':'');
   };
-  upd(clkElW,G.t[0],true);
-  upd(clkElB,G.t[1],false);
+  upd(clkElW,G.t[0],true);upd(clkElB,G.t[1],false);
 }
 let prev=Date.now();
 function spend(){
   const now=Date.now(),dt=now-prev;prev=now;
-  if(!G||(curScreen!=='game'&&G.mode!=='net')||!G.timed||G.over||G.hist.length<2||rev)return;
+  if(!G||playCtx!=='game'||(curScreen!=='game'&&G.mode!=='net')||!G.timed||G.over||G.hist.length<2||rev)return;
   const i=cur().t=='w'?0:1;G.t[i]-=dt;
   if(G.t[i]<=0&&(G.mode!='net'||cur().t==G.me)){
     G.over='Время вышло. Победили '+(i?'белые':'чёрные');
@@ -1508,11 +3069,11 @@ function spend(){
 }
 setInterval(spend,250);
 
-/* ===== 60 FPS GPU-COMPOSITED DRAG & TAP ===== */
+/* ===== 60 FPS DRAG & TAP ===== */
 const mine=i=>{const p=cur().b[i];return p&&white(p)==(cur().t=='w')&&(G.mode!='net'||conn&&cur().t==G.me)};
 function tryMove(to,fromDrag=false){
   const ms=legal(cur()).filter(m=>m.f==sel&&m.to==to);if(!ms.length)return false;
-  if(S.confirm&&pend!==to){pend=to;render();$('st').textContent='Коснитесь клетки ещё раз для подтверждения';return true}
+  if(playCtx==='game'&&S.confirm&&pend!==to){pend=to;render();$('st').textContent='Коснитесь клетки ещё раз для подтверждения';return true}
   if(ms.length>1&&!S.autoq){
     const box=$('promo').firstChild;box.innerHTML='';
     const isW=cur().t=='w';
@@ -1528,21 +3089,17 @@ function tryMove(to,fromDrag=false){
 
 let ghostRaf=0,ghostX=0,ghostY=0,ghostHalf=0;
 function paintGhost(){
-  ghostRaf=0;
-  if(!drag||!drag.on)return;
+  ghostRaf=0;if(!drag||!drag.on)return;
   $('ghost').style.transform=`translate3d(${ghostX-ghostHalf}px,${ghostY-ghostHalf*1.45}px,0) scale(1.22)`;
 }
-
 board.onpointerdown=e=>{
   const el=e.target.closest('.sq');if(!el||!G||rev)return;
   if(view!=null){view=null;return render(null,true)}
-  if(busy||G.over)return;
+  if(busy||G.over||(activeTrain&&activeTrain.finished))return;
   const i=+el.dataset.i;hint=null;
   if(sel!=null&&tryMove(i,false))return;
   pend=null;sel=mine(i)?i:null;render();
-  if(sel!=null&&S.drag){
-    drag={x:e.clientX,y:e.clientY,on:false,rect:board.getBoundingClientRect()};
-  }
+  if(sel!=null&&S.drag)drag={x:e.clientX,y:e.clientY,on:false,rect:board.getBoundingClientRect()};
 };
 addEventListener('pointermove',e=>{
   if(!drag||sel==null||!G)return;
@@ -1551,58 +3108,66 @@ addEventListener('pointermove',e=>{
     if(Math.hypot(ghostX-drag.x,ghostY-drag.y)<7)return;
     drag.on=true;
     const sz=drag.rect.width/8;ghostHalf=sz/2;
-    const g=$('ghost');
-    g.src=PIECE_SRC[cur().b[sel]];
-    g.style.width=sz+'px';g.style.height=sz+'px';
-    g.style.display='block';
-    const srcV=flipped()?63-sel:sel;
-    cellNodes[srcV].img.style.opacity='.22';
+    const g=$('ghost');g.src=PIECE_SRC[cur().b[sel]];g.style.width=sz+'px';g.style.height=sz+'px';g.style.display='block';
+    const srcV=flipped()?63-sel:sel;cellNodes[srcV].img.style.opacity='.22';
   }
   if(!ghostRaf)ghostRaf=requestAnimationFrame(paintGhost);
 },{passive:true});
-
 function endDrag(clientX,clientY,commit){
   const d=drag;drag=null;
   if(ghostRaf){cancelAnimationFrame(ghostRaf);ghostRaf=0;}
   $('ghost').style.display='none';
   if(sel!=null){const srcV=flipped()?63-sel:sel;cellNodes[srcV].img.style.opacity='';}
   if(!d||!d.on||!commit)return;
-  const r=d.rect;
-  const c=Math.floor((clientX-r.left)/(r.width/8));
-  const row=Math.floor((clientY-ghostHalf*0.4-r.top)/(r.height/8));
-  if(c>=0&&c<8&&row>=0&&row<8){
-    const v=row*8+c;
-    const target=flipped()?63-v:v;
-    if(target!==sel)tryMove(target,true);
-  }
+  const r=d.rect,c=Math.floor((clientX-r.left)/(r.width/8)),row=Math.floor((clientY-ghostHalf*0.4-r.top)/(r.height/8));
+  if(c>=0&&c<8&&row>=0&&row<8){const v=row*8+c,target=flipped()?63-v:v;if(target!==sel)tryMove(target,true);}
 }
 addEventListener('pointerup',e=>endDrag(e.clientX,e.clientY,true),{passive:true});
 addEventListener('pointercancel',()=>endDrag(0,0,false),{passive:true});
 
 $('moves').onclick=e=>{
-  const n=+e.target.dataset.n;if(!n)return;
+  const n=+e.target.dataset.n;if(!n||playCtx!=='game')return;
   if(rev)return go(n);
   view=n==G.hist.length-1?null:n;sel=null;render(null,true);
 };
 
-/* ===== STREAMLINED SETTINGS SHEET ===== */
+/* ===== SETTINGS SHEET ===== */
 function openMenu(startTab=0){tab=startTab;renderMenu();$('menu').style.display='flex'}
 function closeMenu(){$('menu').style.display=''}
 function renderMenu(){
   let t=-1;
   $('tabs').innerHTML=OPT.filter(o=>!o[1]).map((o,i)=>`<button data-t="${i}" class="${i==tab?'go':''}">${o[0]}</button>`).join('');
   $('opts').innerHTML=OPT.map(([k,label,o])=>{
-    if(!label){t++;return''}
-    if(t!=tab)return'';
+    if(!label){t++;return''}if(t!=tab)return'';
     return`<label class="opt-row"><span>${label}</span><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}></label>`;
   }).join('');
-  $('extra').style.display=tab==1?'':'none';
+  $('opts').style.display=tab==0?'':'none';
+  $('voicePane').style.display=tab==1?'flex':'none';
+  $('extra').style.display=tab==2?'':'none';
+  if(tab==1)renderVoiceStudio();
+}
+function renderVoiceStudio(){
+  $('voicePresetGrid').innerHTML=COACH_VOICES.map(v=>`
+    <button class="vp-card ${S.voiceId===v.id?'on':''}" data-vp="${v.id}">
+      <b>${v.name}</b><span>${v.sub}</span>
+    </button>`).join('');
+  $('rngPitch').value=S.voicePitch;$('valPitch').textContent=Number(S.voicePitch).toFixed(2);
+  $('rngRate').value=S.voiceRate;$('valRate').textContent=Number(S.voiceRate).toFixed(2);
+  $('voiceClipList').innerHTML=VOICE_SLOTS.map(sl=>{
+    const has=!!userVoiceMeta[sl.key];
+    return `<div class="vclip-row ${has?'has-custom':''}">
+      <div class="vclip-meta">
+        <b>${sl.label}</b>
+        <span>${has?'Свой файл: '+userVoiceMeta[sl.key]:'Системный голос ('+currentVoiceProfile().name+')'}</span>
+      </div>
+      <button class="vmini" data-vplay="${sl.key}" title="Прослушать">▶</button>
+      <button class="vmini up" data-vup="${sl.key}">Файл</button>
+      ${has?`<button class="vmini del" data-vdel="${sl.key}" title="Удалить">✕</button>`:''}
+    </div>`;
+  }).join('');
 }
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t!=null){tab=+t;renderMenu()}};
-$('opts').oninput=e=>{
-  const x=e.target,k=x.dataset.k;if(!k)return;
-  S[k]=x.checked;save();render(null,true);renderHome();
-};
+$('opts').oninput=e=>{const x=e.target,k=x.dataset.k;if(!k)return;S[k]=x.checked;save();render(null,true);renderHome()};
 $('bClose').onclick=closeMenu;
 $('menu').onclick=e=>{if(e.target==$('menu'))closeMenu()};
 $('bReset').onclick=()=>{S={...DEF};save();renderMenu();render(null,true);renderHome();toast('Настройки сброшены')};
@@ -1620,31 +3185,133 @@ $('bFen').onclick=()=>{
   copyTxt(`${rows.join('/')} ${s.t} ${s.c||'-'} ${s.e<0?'-':name(s.e)} ${s.h} ${s.n}`,'FEN скопирован');
 };
 $('bLoad').onclick=()=>{
-  const[p,t='w',c='-',ep='-',h=0,n=1]=$('io').value.trim().split(/\s+/);
-  const b=[...p.replace(/\//g,'')].flatMap(x=>x>0?Array(+x).fill(''):x);
-  const s={b,t,c:c.replace('-',''),e:ep=='-'?-1:'abcdefgh'.indexOf(ep[0])+(8-ep[1])*8,h:+h,n:+n};
-  if(b.length!=64||b.some(x=>x&&!'prnbqkPRNBQK'.includes(x))||b.filter(x=>x=='k').length!=1||b.filter(x=>x=='K').length!=1||!'wb'.includes(t)||inCheck(s,other(t))){
+  const s=parseFenStr($('io').value);
+  if(s.b.length!=64||s.b.some(x=>x&&!'prnbqkPRNBQK'.includes(x))||s.b.filter(x=>x=='k').length!=1||s.b.filter(x=>x=='K').length!=1||!'wb'.includes(s.t)||inCheck(s,other(s.t))){
     $('io').value='Неверный FEN. Проверьте строку.';return;
   }
   if(conn){$('io').value='Сначала отключитесь от сети';return}
   closeMenu();newGame(s,true);toast('Позиция загружена');
 };
 
-/* ===== GAME OVER & ASYNC WORKER ANALYSIS ===== */
+/* ===== GAME OVER & POST-GAME ANALYSIS (WITH BRILLIANT !!) ===== */
 function winner(){return/бел/.test(G.over)?'w':/чёрн/.test(G.over)?'b':''}
-function nav(on){$('bar').style.display=on?'none':'';$('nav').style.display=on?'grid':'none'}
+function nav(on){$('bar').style.display=on?'none':'';$('puzBar').style.display='none';$('nav').style.display=on?'grid':'none'}
+
+
+/* ===== DRAW OFFER & RESIGN SYSTEM ===== */
+function openActModal({icon,title,sub,yesText,noText,danger,onYes,onNo}){
+  $('actCard').className='act-card'+(danger?' danger-card':'');
+  $('actIcon').src=icon||'icons/draw.png';
+  $('actTitle').textContent=title;
+  $('actSub').textContent=sub||'';
+  const y=$('actYes');
+  y.textContent=yesText||'Подтвердить';
+  y.className='btn-3d'+(danger?' danger':'');
+  $('actNo').textContent=noText||'Отмена';
+  actYesCb=onYes||null;actNoCb=onNo||null;
+  $('actModal').style.display='flex';
+}
+function closeActModal(runNo=false){
+  $('actModal').style.display='';
+  const cb=runNo?actNoCb:null;
+  actYesCb=actNoCb=null;
+  if(cb)cb();
+}
+$('actYes').onclick=()=>{const cb=actYesCb;actYesCb=actNoCb=null;$('actModal').style.display='';if(cb)cb();};
+$('actNo').onclick=()=>closeActModal(true);
+$('actModal').onclick=e=>{if(e.target===$('actModal'))closeActModal(true)};
+
+function finishAsDraw(reasonText){
+  if(!G||G.over)return;
+  G.over=reasonText||'Ничья по соглашению';
+  drawOfferPending=false;tick++;busy=false;sel=view=hint=pend=null;
+  recordStats();save();render(null,true);showEnd();
+}
+
+function handleOfferDraw(){
+  if(!G||playCtx!=='game'||G.over)return;
+  if(G.mode==='net'){
+    if(!conn)return toast('Соперник ещё не подключился');
+    if(drawOfferPending)return toast('Предложение ничьи уже отправлено');
+    openActModal({
+      icon:'icons/draw.png',
+      title:'Предложить ничью?',
+      sub:'Соперник получит уведомление и сможет принять или отклонить.',
+      yesText:'Отправить предложение',
+      noText:'Отмена',
+      onYes:()=>{
+        drawOfferPending=true;
+        conn.send({a:'draw_offer',id:G.id,by:G.me});
+        render();
+        toast('Предложение ничьи отправлено');
+      }
+    });
+  }else if(G.mode==='two'){
+    const sideLbl=cur().t==='w'?'Белые':'Чёрные';
+    openActModal({
+      icon:'icons/draw.png',
+      title:`${sideLbl} предлагают ничью`,
+      sub:'Второй игрок согласен завершить партию вничью?',
+      yesText:'Принять ничью',
+      noText:'Играть дальше',
+      onYes:()=>finishAsDraw('Ничья по соглашению')
+    });
+  }else{
+    openActModal({
+      icon:'icons/draw.png',
+      title:'Предложить боту ничью?',
+      sub:'Бот оценит позицию и решит, соглашаться ли.',
+      yesText:'Предложить ничью',
+      noText:'Отмена',
+      onYes:()=>{
+        const botScore=evalW(cur().b)*(G.me==='w'?-1:1);
+        if(G.moves.length<16){
+          toast('Слишком рано для ничьи! Сыграйте ещё пару ходов.');
+          speakBilly('start','Too early for a draw, buddy! Keep fighting!','«Рано для ничьи, боец! Партия только началась!»');
+        }else if(botScore<=45){
+          finishAsDraw('Ничья по соглашению с ботом');
+        }else{
+          toast('Бот отклонил ничью — он играет на победу!');
+          speakBilly('start','No draw! The bot wants to fight to the end!','«Бот отклонил ничью — он чувствует перевес и хочет играть дальше!»');
+        }
+      }
+    });
+  }
+}
+
+function handleResign(){
+  if(!G||playCtx!=='game'||G.over)return;
+  const loser=G.mode==='two'?cur().t:G.me;
+  const loserTxt=loser==='w'?'Белые':'Чёрные';
+  const winTxt=loser==='w'?'чёрные':'белые';
+  openActModal({
+    icon:'icons/defeat.png',
+    title:'Сдаться в партии?',
+    sub:G.mode==='two'?`${loserTxt} признают поражение?`:'Партия сразу завершится в пользу соперника.',
+    yesText:'Да, сдаться',
+    noText:'Продолжить игру',
+    danger:true,
+    onYes:()=>{
+      G.over='Сдача. Победили '+winTxt;
+      drawOfferPending=false;tick++;busy=false;sel=view=hint=pend=null;
+      recordStats();save();render(null,true);showEnd();
+      if(G.mode==='net'&&conn)conn.send({a:'over',over:G.over,t:G.t});
+    }
+  });
+}
 
 function showEnd(){
   const id=tick;
   setTimeout(()=>{
-    if(id!=tick||!G.over||rev)return;
+    if(id!=tick||!G.over||rev||playCtx!=='game')return;
     const w=winner(),two=G.mode=='two',k=!w?'draw':two||w==G.me?'win':'lose',e=$('end');
     const ic=!w?'icons/draw.png':k=='win'?'icons/victory.png':'icons/defeat.png';
+    speakBilly(!w?'draw':k==='win'?'win':'lose');
     e.className=k;
     e.innerHTML=`
       <div class="end-card">
         <div class="end-banner">
-          <img class="ic ic-64" src="${ic}" alt="">
+          <img class="ic ic-56" src="${ic}" alt="">
           <h2>${!w?'Ничья':two?'Победили '+(w=='w'?'белые':'чёрные'):k=='win'?'Победа!':'Поражение'}</h2>
           <p>${G.over} • Ходов: ${Math.ceil(G.san.length/2)}</p>
         </div>
@@ -1662,17 +3329,25 @@ function showEnd(){
   },480);
 }
 
-const K=[['Лучший ход','★','#81b64c'],['Отличный','!','#4f9d7a'],['Хороший','✓','#6c8f6a'],['Неточность','?!','#eab308'],['Ошибка','?','#f97316'],['Зевок','??','#ef4444']];
+const K=[
+  ['Бриллиантовый','!!','#26c2a3'],
+  ['Лучший ход','★','#81b64c'],
+  ['Отличный','!','#4f9d7a'],
+  ['Хороший','✓','#6c8f6a'],
+  ['Неточность','?!','#eab308'],
+  ['Ошибка','?','#f97316'],
+  ['Зевок','??','#ef4444']
+];
 async function analyze(){
-  if(!G)return;
+  if(!G||playCtx!=='game')return;
   if(G.mode=='net'&&!G.over)return toast('Анализ доступен после окончания партии');
   if(!G.moves.length)return toast('Сначала сделайте хотя бы один ход');
-  const id=++tick;busy=false;sel=hint=pend=null;rev={res:[]};view=G.moves.length;nav(true);render(null,true);
+  const id=++tick;busy=false;sel=hint=pend=null;brilSq=-1;rev={res:[]};view=G.moves.length;nav(true);render(null,true);
   for(let i=0;i<G.moves.length;i++){
     $('st').textContent=`Анализирую ход ${i+1} из ${G.moves.length}…`;
-    const r=await askJudgeMove(G.hist[i],G.moves[i]);
+    const d=await askWorker('judge',{s:G.hist[i],m:G.moves[i]});
     if(id!=tick)return;
-    rev.res.push(r);
+    rev.res.push(d?d.res:{k:3,pick:G.moves[i],acc:85,w:50});
   }
   summary();
 }
@@ -1687,9 +3362,9 @@ function summary(){
   e.innerHTML=`
     <div class="end-card">
       <div class="end-banner">
-        <img class="ic ic-36" src="icons/analysis.png" alt="">
+        <img class="ic ic-34" src="icons/analysis.png" alt="">
         <h2>Обзор партии</h2>
-        <p>Точность ходов и график перевеса</p>
+        <p>Точность, бриллиантовые ходы и график</p>
       </div>
       <div class="end-body">
         <div class="acc"><span>Белые<b>${W.acc}</b></span><span>Чёрные<b>${B.acc}</b></span></div>
@@ -1705,7 +3380,7 @@ function summary(){
     </div>`;
   e.style.display='flex';
 }
-function go(n){view=Math.max(1,Math.min(G.moves.length,n));const q=rev.res[view-1];hint=q&&q.k?q.pick:null;render(null,true)}
+function go(n){view=Math.max(1,Math.min(G.moves.length,n));const q=rev.res[view-1];hint=q&&q.k>1?q.pick:null;render(null,true)}
 function leave(){tick++;rev=null;view=hint=null;nav(false);render(null,true);ai()}
 
 /* ===== ONLINE PLAY VIA MQTT ===== */
@@ -1721,18 +3396,17 @@ function onData(d){
   if(d.a=='bye'){if(conn){conn=null;render();note('Соперник отключился');toast('Соперник отключился')}return}
   seen=Date.now();
   if(!conn){
-    conn=link;closeMenu();
-    if(host&&(fresh||!G||G.mode!='net')){fresh=false;newGame(null,true)}
-    else showScreen('game');
+    conn=link;closeMenu();playCtx='game';activeTrain=null;
+    if(host&&(fresh||!G||G.mode!='net')){fresh=false;newGame(null,true)}else showScreen('game');
     snd('notify');toast('Соперник подключился!');
   }
+  if(d.a=='ping'&&d.prof){const prevKey=JSON.stringify(oppPeerProf);oppPeerProf=d.prof;if(prevKey!==JSON.stringify(oppPeerProf))render(null,true);}
   if(d.a=='ping'&&G){const same=d.id==G.id;if(same&&(d.n<G.moves.length||d.n==G.moves.length&&G.over&&!d.o)||host&&!same)sync()}
   if(d.a=='game'){
     const g=JSON.parse(JSON.stringify(d.G).replace(/[<>]/g,'')),n=g.moves.length;
     if(!G||g.id!=G.id?!host:n>G.moves.length||n==G.moves.length&&g.over&&!G.over){
-      const ended=G&&g.id==G.id&&g.over;
-      tick++;rev=null;busy=false;sel=view=hint=pend=null;nav(false);
-      $('end').style.display=$('promo').style.display='';
+      const ended=G&&g.id==G.id&&g.over;playCtx='game';activeTrain=null;
+      tick++;rev=null;busy=false;sel=view=hint=pend=null;nav(false);$('end').style.display=$('promo').style.display='';
       G=g;G.me=other(g.me);save();showScreen('game');if(ended)showEnd();
     }
   }
@@ -1741,43 +3415,92 @@ function onData(d){
     if(m){if(rev)leave();view=null;move(m,false);G.t=d.t;save();clocks()}
   }
   if(d.a=='over'&&G&&!G.over){G.over=String(d.over).replace(/[<>]/g,'');G.t=d.t;recordStats();save();render(null,true);showEnd()}
+  if(d.a=='draw_offer'&&G&&d.id==G.id&&!G.over){
+    snd('notify');
+    if(S.vib&&navigator.vibrate)navigator.vibrate([30,40,30]);
+    const oppName=(oppPeerProf&&oppPeerProf.nick)?oppPeerProf.nick:'Соперник';
+    openActModal({
+      icon:'icons/draw.png',
+      title:'Предложение ничьи',
+      sub:`${oppName} предлагает завершить партию вничью.`,
+      yesText:'Принять ничью',
+      noText:'Отклонить',
+      onYes:()=>{
+        conn?.send({a:'draw_accept',id:G.id});
+        finishAsDraw('Ничья по соглашению');
+      },
+      onNo:()=>{
+        conn?.send({a:'draw_decline',id:G.id});
+        toast('Вы отклонили ничью');
+      }
+    });
+  }
+  if(d.a=='draw_accept'&&G&&d.id==G.id&&!G.over){
+    toast('Соперник принял ничью!');
+    finishAsDraw('Ничья по соглашению');
+  }
+  if(d.a=='draw_decline'&&G&&d.id==G.id){
+    drawOfferPending=false;render();
+    toast('Соперник отклонил предложение ничьи');
+  }
   if(d.a=='again'&&host&&G&&G.over)newGame(null,true);
 }
 async function online(code,asHost){
-  drop();const my=seq;host=!code||!!asHost;fresh=!code;
+  if(await checkMyBanStatus()){note('Ваш аккаунт заблокирован создателем');return;}
+  drop();oppPeerProf=null;myTabSwitches=0;const my=seq;host=!code||!!asHost;fresh=!code;
   note('Подключаюсь к серверу…');
   try{await lib()}catch(e){return note('Нет интернета — не удалось загрузить модуль связи')}
   let cl,i;
-  for(i of code?[+code[0]]:[0,1,2]){
-    if(!BROKERS[i])break;cl=await dial(BROKERS[i]);
-    if(my!=seq)return cl?.end(true);if(cl)break;
-  }
+  for(i of code?[+code[0]]:[0,1,2]){if(!BROKERS[i])break;cl=await dial(BROKERS[i]);if(my!=seq)return cl?.end(true);if(cl)break;}
   if(!cl)return note('Сервер недоступен. Попробуйте ещё раз');
   const room=code||i+Math.random().toString(36).slice(2,6).toUpperCase(),base='shahkk/'+room+'/',inbox=base+(host?'h':'g');
   lastRoomCode=room;
   link={send:d=>cl.publish(base+(host?'g':'h'),JSON.stringify(d),{qos:d.a=='ping'?0:1}),close:()=>cl.end()};
   since=Date.now();
-  cl.on('message',(t,p)=>{try{onData(JSON.parse(p))}catch(e){}});
-  cl.on('connect',()=>cl.subscribe(inbox));cl.subscribe(inbox,ping);
+  cl.on('message',(t,p)=>{
+    if(t.startsWith('shahkk_bans_v5/')){
+      const s=String(p||'').trim();
+      if(s&&!P.isDev){try{const b=JSON.parse(s);if(b&&b.banned){myBanInfo=b;banList[b.norm]=b;save();showBanLockout(b);}}catch(e){}}
+      return;
+    }
+    try{onData(JSON.parse(p))}catch(e){}
+  });
+  const myBanTopic=(!P.isDev&&(P.nickNorm||normalizeNick(P.nick)))?'shahkk_bans_v5/'+(P.nickNorm||normalizeNick(P.nick)):'';
+  cl.on('connect',()=>{cl.subscribe(inbox);if(myBanTopic)cl.subscribe(myBanTopic);});
+  cl.subscribe(inbox,ping);
+  if(myBanTopic)cl.subscribe(myBanTopic);
+  publishPlayerPresence();
   try{localStorage.setItem('chessroom',JSON.stringify({c:room,h:host}))}catch(e){}
   renderSetup();
   note(host?`Комната создана! Ждём друга по коду ${room}`:`Ищу комнату ${room}…`);
 }
-function ping(){link?.send({a:'ping',id:G?G.id:'',n:G?G.moves.length:0,o:!!(G&&G.over)})}
+function publicPeerProf(){
+  return{nick:P.nick||'Игрок',country:P.country,verified:!!P.verified,isDev:!!P.isDev,devBadges:P.isDev?P.devBadges:[],devColor:P.isDev?P.devColor:'white',devTitle:P.isDev?P.devTitle:'',tabs:myTabSwitches};
+}
+function ping(){link?.send({a:'ping',id:G?G.id:'',n:G?G.moves.length:0,o:!!(G&&G.over),prof:publicPeerProf()})}
 setInterval(()=>{
   if(!link)return;ping();
   if(conn&&Date.now()-seen>12000&&curScreen==='game')$('st').textContent='Соперник не в сети. Ждём…';
   if(!conn&&!host&&Date.now()-since>20000){since=Date.now();note('Комната не отвечает. Проверьте код у друга')}
 },2500);
 
-/* ===== BUTTONS WIRING ===== */
+/* ===== ALL BUTTONS WIRING ===== */
+// Home
 $('btnPlayMain').onclick=()=>{setupTab='ai';showScreen('setup')};
 $('goBots').onclick=()=>{setupTab='ai';showScreen('setup')};
 $('goTwo').onclick=()=>{setupTab='two';showScreen('setup')};
 $('goOnline').onclick=()=>{setupTab='net';showScreen('setup')};
+$('goPuzzles').onclick=()=>showScreen('puzzles');
+$('goLearn').onclick=()=>showScreen('learn');
+$('homeProfile').onclick=()=>showScreen('profile');
 $('homeSettings').onclick=()=>openMenu(0);
-$('btnResume').onclick=()=>showScreen('game');
+$('btnBillyGreet').onclick=()=>speakBilly('welcome');
+$('btnResume').onclick=()=>{
+  const saved=savedNormalG();
+  if(saved){G=saved;playCtx='game';activeTrain=null;showScreen('game');}
+};
 
+// Setup
 $('setupBack').onclick=()=>showScreen('home');
 $('setupSettings').onclick=()=>openMenu(0);
 $('setupTabs').onclick=e=>{const b=e.target.closest('.setup-tab');if(b){setupTab=b.dataset.st;renderSetup()}};
@@ -1786,45 +3509,203 @@ const bindSide=el=>el.onclick=e=>{const b=e.target.closest('.side-btn');if(b){S.
 bindSide($('sideRow'));bindSide($('sideRowNet'));
 const bindTime=el=>el.onclick=e=>{const b=e.target.closest('.tchip');if(b){S.time=b.dataset.tm;save();renderSetup()}};
 bindTime($('timeChipsAi'));bindTime($('timeChipsTwo'));bindTime($('timeChipsNet'));
+$('qCoach').onchange=e=>{S.coachVoice=e.target.checked;save()};
 $('qEval').onchange=e=>{S.eval=e.target.checked;save()};
 $('qDots').onchange=e=>{S.dots=e.target.checked;save()};
 $('qThreat').onchange=e=>{S.threat=e.target.checked;save()};
 $('qAuto').onchange=e=>{S.auto=e.target.checked;save()};
 $('qFace').onchange=e=>{S.face=e.target.checked;save()};
-
 $('btnStartSetup').onclick=()=>{if(conn)drop();S.mode=setupTab==='two'?'two':'ai';save();newGame(null,true)};
 $('bHost').onclick=()=>online();
 $('bJoin').onclick=()=>{const c=$('code').value.trim().toUpperCase();if(c)online(c);else toast('Введите код друга')};
 $('bCopyRoom').onclick=()=>{if(lastRoomCode)copyTxt(lastRoomCode,'Код комнаты скопирован!')};
 $('bOff').onclick=()=>{drop();try{localStorage.removeItem('chessroom')}catch(e){}note('Отключено');toast('Вы отключились')};
 
-$('btnHome').onclick=()=>showScreen('home');
+// Puzzles & Learn
+$('puzBack').onclick=()=>showScreen('home');
+$('learnBack').onclick=()=>showScreen('home');
+$('btnNextUnsolved').onclick=()=>{
+  const idx=PUZZLES.findIndex(p=>!ST.solvedPuz.includes(p.id));
+  startPuzzle(idx>=0?idx:0);
+};
+$('puzList').onclick=e=>{const b=e.target.closest('[data-puz]');if(b)startPuzzle(+b.dataset.puz)};
+$('learnList').onclick=e=>{const b=e.target.closest('[data-les]');if(b)startLesson(+b.dataset.les)};
+
+// Profile & Verification
+$('profBack').onclick=()=>showScreen('home');
+$('inpNick').oninput=()=>{
+  const r=validateNickLocal($('inpNick').value);
+  const st=$('nickStatus');
+  st.className=r.ok?'field-ok':'field-err';
+  st.textContent=r.ok?`Свободен локально • ID: @${r.norm}`:r.msg;
+};
+$('btnSaveProf').onclick=async()=>{
+  const raw=$('inpNick').value;
+  const r=validateNickLocal(raw);
+  if(!r.ok){toast(r.msg);return;}
+  $('nickStatus').textContent='Проверяю уникальность ника…';
+  const chk=await checkAndClaimNickOnline(r.norm);
+  if(!chk.ok){$('nickStatus').className='field-err';$('nickStatus').textContent=chk.msg;toast(chk.msg);return;}
+  P.nick=r.trimmed;P.nickNorm=r.norm;P.country=$('selCountry').value;
+  takenNicks[r.norm]=deviceId;
+  save();renderProfile();renderHome();
+  toast('Профиль сохранён!');publishPlayerPresence();checkMyBanStatus();
+};
+$('btnAskTg').onclick=()=>{
+  const nick=($('inpNick').value||P.nick||'Игрок').trim();
+  const mail=$('inpEmail').value.trim();
+  const msg=encodeURIComponent(`Привет! Хочу подтвердить аккаунт в Шахматах.\nНик: ${nick}\nПочта: ${mail||'(укажу сейчас)'}`);
+  const u=ADMIN_CFG.TG_ADMIN_USER;
+  const url=(u&&u!=='YOUR_TELEGRAM_USERNAME')?`https://t.me/${u}?text=${msg}`:`https://t.me/`;
+  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function'){
+    window.AndroidCoach.openTelegram(url);
+  }else window.open(url,'_blank');
+};
+$('btnRegister').onclick=async()=>{
+  const errEl=$('regMsg');errEl.className='field-err';errEl.textContent='';
+  const rawNick=$('inpNick').value.trim()||P.nick;
+  const mail=$('inpEmail').value.trim().toLowerCase();
+  const pass=$('inpPass').value;
+  const code=$('inpVerCode').value.trim().toUpperCase();
+
+  const nr=validateNickLocal(rawNick);
+  if(!nr.ok){errEl.textContent=nr.msg;return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){errEl.textContent='Введите корректный Email';return;}
+  if(pass.length<6){errEl.textContent='Пароль должен быть не короче 6 символов';return;}
+
+  const expected=await expectedCodeForEmail(mail);
+  if(code!==expected){
+    errEl.textContent='Неверный код подтверждения! Запросите код в Telegram для этой почты.';
+    return;
+  }
+
+  errEl.className='field-ok';errEl.textContent='Проверяю уникальный ник…';
+  const chk=await checkAndClaimNickOnline(nr.norm);
+  if(!chk.ok){errEl.className='field-err';errEl.textContent=chk.msg;return;}
+
+  P.nick=nr.trimmed;P.nickNorm=nr.norm;P.country=$('selCountry').value;
+  P.email=mail;P.passHash=await sha256Hex(mail+':'+pass);P.verified=true;
+  takenNicks[nr.norm]=deviceId;
+  save();renderProfile();renderHome();
+  notifyAdminProfile(P.nick,countryByCode(P.country).name,P.email);
+  $('inpPass').value='';$('inpVerCode').value='';
+  errEl.className='field-ok';errEl.textContent='Аккаунт подтверждён и зарегистрирован ✓';
+  snd('brilliant');toast('Аккаунт подтверждён!');
+};
+
+// Game Screen
+$('btnHome').onclick=()=>{
+  if(playCtx==='puzzle')showScreen('puzzles');
+  else if(playCtx==='lesson')showScreen('learn');
+  else showScreen('home');
+};
 $('bMenuTop').onclick=()=>openMenu(0);
 $('btnMute').onclick=()=>{S.sound=!S.sound;save();syncSoundIcon();toast(S.sound?'Звук включён':'Звук выключен')};
+$('btnReplayCoach').onclick=()=>playEnglishVoice(lastBillyLine.key,lastBillyLine.en,lastBillyLine.ru);
+
+// Draw & Resign dock buttons
+$('bDraw').onclick=handleOfferDraw;
+$('bResign').onclick=handleResign;
+
+// Home quick button to Coach Voices tab
+$('btnOpenVoices').onclick=()=>openMenu(1);
+
+// Voice Studio wiring
+$('voicePresetGrid').onclick=e=>{
+  const b=e.target.closest('[data-vp]');if(!b)return;
+  const vp=COACH_VOICES.find(x=>x.id===b.dataset.vp);if(!vp)return;
+  S.voiceId=vp.id;S.voicePitch=vp.pitch;S.voiceRate=vp.rate;
+  save();renderVoiceStudio();
+  speakBilly('welcome');
+};
+$('rngPitch').oninput=e=>{S.voicePitch=Number(e.target.value);$('valPitch').textContent=S.voicePitch.toFixed(2);save()};
+$('rngRate').oninput=e=>{S.voiceRate=Number(e.target.value);$('valRate').textContent=S.voiceRate.toFixed(2);save()};
+$('btnTestVoice').onclick=()=>{
+  const prevSnd=S.sound,prevCV=S.coachVoice;
+  S.sound=true;S.coachVoice=true;
+  speakBilly('welcome');
+  S.sound=prevSnd;S.coachVoice=prevCV;
+};
+$('voiceClipList').onclick=async e=>{
+  const pl=e.target.closest('[data-vplay]');
+  if(pl){
+    const k=pl.dataset.vplay;
+    const item=(BILLY_LINES[k]||BILLY_LINES.welcome)[0];
+    playEnglishVoice(k,item.en,item.ru);
+    return;
+  }
+  const up=e.target.closest('[data-vup]');
+  if(up){
+    pendingVoiceKey=up.dataset.vup;
+    const inp=$('voiceFileInput');inp.value='';inp.click();
+    return;
+  }
+  const dl=e.target.closest('[data-vdel]');
+  if(dl){
+    await deleteUserVoiceClip(dl.dataset.vdel);
+    renderVoiceStudio();toast('Озвучка сброшена');
+  }
+};
+$('voiceFileInput').onchange=async e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file||!pendingVoiceKey)return;
+  if(file.size>6*1024*1024){toast('Файл слишком большой (макс. 6 МБ)');return;}
+  try{
+    const buf=await file.arrayBuffer();
+    await saveUserVoiceClip(pendingVoiceKey,file.name,buf);
+    renderVoiceStudio();
+    toast('Голос загружен: '+file.name);
+    const item=(BILLY_LINES[pendingVoiceKey]||BILLY_LINES.welcome)[0];
+    playEnglishVoice(pendingVoiceKey,item.en,item.ru);
+  }catch(err){toast('Не удалось загрузить аудиофайл');}
+  pendingVoiceKey='';
+};
+
 
 $('bNew').onclick=()=>{setupTab=G&&G.mode=='two'?'two':G&&G.mode=='net'?'net':'ai';showScreen('setup')};
 $('bUndo').onclick=()=>{
-  if(!G)return;
+  if(!G||playCtx!=='game')return;
   if(G.mode=='net')return toast('В сетевой игре отмены нет');
   if(G.hist.length<2)return;
-  tick++;busy=false;
+  tick++;busy=false;brilSq=-1;
   do{G.hist.pop();G.san.pop();G.moves.pop()}while(G.mode=='ai'&&cur().t!=G.me&&G.hist.length>1);
   G.over='';sel=view=hint=pend=null;save();render(null,true);ai();
 };
 $('bHint').onclick=async()=>{
-  if(!G||busy||G.over||view!=null||G.mode=='net')return;
-  const id=tick;
-  $('st').textContent='Ищу лучший ход…';
-  const m=await askBestMove(cur(),5);
-  if(id!=tick||!m)return;
-  hint=m;render();$('st').textContent='Совет: '+san(cur(),hint);
+  if(!G||busy||G.over||view!=null||G.mode=='net'||playCtx!=='game')return;
+  const id=tick;$('st').textContent='Билли ищет лучший ход…';
+  const d=await askWorker('best',{s:cur(),lv:5});
+  if(id!=tick||!d||!d.m)return;
+  hint=d.m;render();
+  const sStr=san(cur(),hint);
+  $('st').textContent='Совет Билли: '+sStr;
+  speakBilly('hint',`Look at ${name(hint.f)} to ${name(hint.to)}, buddy! That's the best move!`,`«Посмотри на ход ${sStr} — это сильнейшее продолжение!»`);
 };
 $('bAn').onclick=analyze;
 
+// Puzzle / Lesson dock
+$('bPuzRetry').onclick=()=>{
+  if(!activeTrain)return;
+  if(activeTrain.type==='puzzle')startPuzzle(activeTrain.idx);
+  else startLesson(activeTrain.idx);
+};
+$('bPuzHint').onclick=()=>{
+  if(!activeTrain||activeTrain.finished)return;
+  const uci=activeTrain.item.sol[activeTrain.step];if(!uci)return;
+  hint={f:sqFromUci(uci.slice(0,2)),to:sqFromUci(uci.slice(2,4))};
+  render();
+  if(activeTrain.type==='puzzle')speakBilly('hint',activeTrain.item.hintEn,`«Подсказка: ${activeTrain.item.hintRu}»`);
+  else{const si=Math.floor(activeTrain.step/2);speakBilly('hint',activeTrain.item.enSteps[si],activeTrain.item.ruSteps[si]);}
+};
+$('bPuzNext').onclick=()=>{
+  if(!activeTrain)return;
+  if(activeTrain.type==='puzzle')startPuzzle((activeTrain.idx+1)%PUZZLES.length);
+  else startLesson((activeTrain.idx+1)%LESSONS.length);
+};
+
 $('end').onclick=e=>{
   const btn=e.target.closest('[data-a]');if(!btn)return;
-  const a=btn.dataset.a;
-  $('end').style.display='';
+  const a=btn.dataset.a;$('end').style.display='';
   if(a=='new')newGame(null,true);
   if(a=='an')analyze();
   if(a=='walk')go(1);
@@ -1834,17 +3715,132 @@ $('end').onclick=e=>{
 $('nav').onclick=e=>{
   const btn=e.target.closest('[data-g]');if(!btn)return;
   const g=btn.dataset.g;
-  if(g=='x')leave();
-  else if(g=='s'){if(rev.res.length==G.moves.length)summary()}
-  else go(view+ +g);
+  if(g=='x')leave();else if(g=='s'){if(rev.res.length==G.moves.length)summary()}else go(view+ +g);
 };
+
+
+// DEV Entry, Secret Unlock & Admin Panel Wiring
+function openDevGate(){
+  if(P.isDev){showScreen('dev');return;}
+  $('inpDevKey').value='';$('devLoginErr').textContent='';
+  $('devLoginModal').style.display='flex';
+}
+$('homeDevBtn').onclick=()=>showScreen('dev');
+$('profDevBtn').onclick=()=>showScreen('dev');
+$('btnDevKeyIcon').onclick=openDevGate;
+$('profTitleTap').onclick=()=>{
+  clearTimeout(profTapTm);
+  if(++profTapCnt>=5){profTapCnt=0;openDevGate();}
+  else profTapTm=setTimeout(()=>profTapCnt=0,1400);
+};
+$('btnCancelDev').onclick=()=>{$('devLoginModal').style.display=''};
+$('devLoginModal').onclick=e=>{if(e.target===$('devLoginModal'))$('devLoginModal').style.display=''};
+$('btnUnlockDev').onclick=async()=>{
+  const raw=$('inpDevKey').value.trim();
+  const h=await sha256Hex(raw+':'+ADMIN_CFG.DEV_KEY_SALT);
+  if(h!==ADMIN_CFG.DEV_KEY_HASH){
+    $('devLoginErr').textContent='Неверный ключ разработчика!';
+    return;
+  }
+  P.isDev=true;P.verified=true;
+  if(!P.devBadges||!P.devBadges.length)P.devBadges=['crown','dev'];
+  if(!P.devColor)P.devColor='gold';
+  if(!P.devTitle)P.devTitle='СОЗДАТЕЛЬ';
+  if(P.nick==='Игрок')P.nick='Creator';
+  P.nickNorm=normalizeNick(P.nick);
+  myBanInfo=null;$('banModal').style.display='';
+  save();
+  $('devLoginModal').style.display='';
+  snd('brilliant');toast('Аккаунт Создателя (DEV) активирован!');
+  showScreen('dev');
+  publishPlayerPresence();
+};
+
+$('devBack').onclick=()=>showScreen('profile');
+$('devTabs').onclick=e=>{const b=e.target.closest('.dev-tab');if(b){devTab=b.dataset.dt;renderDevPanel()}};
+$('devBadgePicker').onclick=e=>{
+  const b=e.target.closest('[data-db]');if(!b)return;
+  const k=b.dataset.db;
+  let arr=Array.isArray(P.devBadges)?P.devBadges.slice():[];
+  if(arr.includes(k))arr=arr.filter(x=>x!==k);
+  else{if(arr.length>=2)arr.shift();arr.push(k);}
+  P.devBadges=arr;save();renderDevPanel();renderHome();
+};
+$('devColorPicker').onclick=e=>{
+  const b=e.target.closest('[data-dc]');if(!b)return;
+  P.devColor=b.dataset.dc;save();renderDevPanel();renderHome();
+};
+$('devTitlePresets').onclick=e=>{
+  const b=e.target.closest('[data-dtl]');if(!b)return;
+  $('inpDevTitle').value=b.dataset.dtl;P.devTitle=b.dataset.dtl;save();renderDevPanel();
+};
+$('btnSaveDevStyle').onclick=()=>{
+  P.devTitle=($('inpDevTitle').value||'СОЗДАТЕЛЬ').trim().slice(0,14);
+  save();renderDevPanel();renderProfile();renderHome();
+  publishPlayerPresence();
+  toast('Стиль Создателя сохранён!');
+};
+$('btnExitDev').onclick=()=>{
+  P.isDev=false;save();renderHome();showScreen('profile');toast('Режим DEV выключен');
+};
+
+// Moderation / Ban controls
+$('banReasonPresets').onclick=e=>{
+  const b=e.target.closest('[data-rsn]');if(!b)return;
+  document.querySelectorAll('#banReasonPresets .rchip').forEach(x=>x.classList.toggle('on',x===b));
+  $('inpBanReason').value=b.dataset.rsn;
+};
+$('btnDoBan').onclick=()=>{
+  adminBanPlayer($('inpBanNick').value,$('inpBanReason').value);
+};
+$('btnRefreshPlayers').onclick=refreshAdminRadar;
+$('devPlayersList').onclick=e=>{
+  const qb=e.target.closest('[data-qban]');
+  if(qb){$('inpBanNick').value=qb.dataset.qban;adminBanPlayer(qb.dataset.qban,$('inpBanReason').value);return;}
+  const ub=e.target.closest('[data-unban]');
+  if(ub)adminUnbanPlayer(ub.dataset.unban);
+};
+$('devBanList').onclick=e=>{
+  const ub=e.target.closest('[data-unban]');
+  if(ub)adminUnbanPlayer(ub.dataset.unban);
+};
+
+// Built-in Telegram Code Generator
+$('btnGenCodeNow').onclick=async()=>{
+  const mail=$('inpGenMail').value.trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){toast('Введите корректный Email');return;}
+  const code=await expectedCodeForEmail(mail);
+  $('genCodeVal').textContent=code;
+  $('genCodeBox').classList.add('show');
+};
+$('btnCopyGenCode').onclick=()=>copyTxt($('genCodeVal').textContent,'Код скопирован для Telegram!');
+
+// Ban screen buttons
+$('btnBanAppeal').onclick=()=>{
+  const msg=encodeURIComponent(`Здравствуйте! Мой ник «${P.nick||'Игрок'}» заблокирован. Прошу пересмотреть бан.`);
+  const u=ADMIN_CFG.TG_ADMIN_USER;
+  const url=(u&&u!=='YOUR_TELEGRAM_USERNAME')?`https://t.me/${u}?text=${msg}`:`https://t.me/`;
+  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function')window.AndroidCoach.openTelegram(url);
+  else window.open(url,'_blank');
+};
+$('btnBanRecheck').onclick=()=>checkMyBanStatus(true);
 
 /* ===== BOOT ===== */
 try{
-  const d=JSON.parse(localStorage.getItem('chess_cc_v3')||localStorage.getItem('chess_cc_v2'));
-  if(d){S={...DEF,...d.S};G=d.G||null;ST={...ST,...(d.ST||{})}}
+  const d=JSON.parse(localStorage.getItem('chess_cc_v4')||localStorage.getItem('chess_cc_v3')||'null');
+  if(d){
+    S={...DEF,...(d.S||{})};
+    P={...DEF_PROF,...(d.P||{})};
+    ST={...DEF_ST,...(d.ST||{})};
+    G=d.G||null;
+    takenNicks=d.takenNicks||{};
+    banList=d.banList||{};
+    deviceId=d.deviceId||'';
+  }
 }catch(e){}
+if(!deviceId){deviceId='dev_'+Math.random().toString(36).slice(2)+Date.now().toString(36);save();}
 renderHome();
+setTimeout(()=>{checkMyBanStatus();publishPlayerPresence();},1200);
 try{const R=JSON.parse(localStorage.getItem('chessroom'));if(R&&G&&G.mode=='net')online(R.c,R.h)}catch(e){}
 </script>
 </body>
