@@ -1125,6 +1125,21 @@ button{border:0;cursor:pointer;background:none}
   padding:1px 6px;border-radius:6px;background:#dc2626;color:#fff;
 }
 
+
+/* ================= V14: SERVER STATUS PILLS & SUPPORT BUTTONS ================= */
+.srv-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
+  padding:8px 10px;border-radius:11px;background:var(--bg2);border:1px solid var(--bd-col);
+}
+.srv-dots{display:flex;gap:6px;flex-wrap:wrap}
+.srv-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:99px;
+  background:rgba(239,68,68,.16);color:#fca5a5;
+}
+.srv-pill.ok{background:rgba(129,182,76,.2);color:#a8e06c}
+.srv-dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+
 /* SETTINGS SHEET */
 .ov{
   position:fixed;inset:0;background:rgba(0,0,0,.72);
@@ -1191,7 +1206,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v13.1</span>
+    <span class="elo-pill">v14.0</span>
   </header>
 
   <div class="scroll-body">
@@ -1737,6 +1752,7 @@ select.inp{appearance:auto}
       <button class="btn-3d bril" id="btnRegister">Подтвердить и зарегистрировать</button>
     </div>
 
+    <button class="btn-3d tg" id="btnProfSupport">🆘 Написать в поддержку (Telegram)</button>
     <button class="btn-3d sec" id="btnLogoutAcc">Выйти на экран регистрации</button>
   </div>
 </section>
@@ -1843,7 +1859,7 @@ select.inp{appearance:auto}
     <button class="dev-tab" data-dt="team">Команда</button>
     <button class="dev-tab" data-dt="bans">Игроки</button>
     <button class="dev-tab" data-dt="news">Новости</button>
-    <button class="dev-tab" data-dt="codes">Коды TG</button>
+    <button class="dev-tab" data-dt="codes">Бот TG</button>
   </div>
 
   <div class="scroll-body">
@@ -1942,9 +1958,18 @@ select.inp{appearance:auto}
 
     <!-- TAB 3: BAN CHEATERS & ANTI-CHEAT 2.0 RADAR (BAN CONTROLS OWNER-ONLY) -->
     <div class="dev-pane" id="dp-bans">
+      <div class="srv-bar">
+        <div class="srv-dots" id="srvStatusDots">
+          <span class="srv-pill"><i class="srv-dot"></i>EMQX</span>
+          <span class="srv-pill"><i class="srv-dot"></i>HiveMQ</span>
+          <span class="srv-pill"><i class="srv-dot"></i>Mosquitto</span>
+        </div>
+        <button class="resume-btn" id="btnReconnectSrvs" style="padding:5px 9px;font-size:11px">Переподкл.</button>
+      </div>
+
       <div class="card-box" id="ownerBanFormBox">
         <b style="font-size:15px;color:#fca5a5">Забанить читера по нику</b>
-        <p style="font-size:12px;color:var(--tx2)">Глобальный бан по сети + блокировка похожих клонов ника.</p>
+        <p style="font-size:12px;color:var(--tx2)">Мгновенный глобальный бан по нику и устройству. Работает на версиях v13.1+ (у друга должна быть актуальная версия без старого DEV-ключа).</p>
         <input class="inp" id="inpBanNick" maxlength="18" placeholder="Ник нарушителя">
         <div class="reason-chips" id="banReasonPresets">
           <button class="rchip on" data-rsn="Читы / Шахматный движок">Читы / Движок</button>
@@ -1953,7 +1978,10 @@ select.inp{appearance:auto}
           <button class="rchip" data-rsn="Фейк / Клон аккаунта">Фейк</button>
         </div>
         <input class="inp" id="inpBanReason" maxlength="60" value="Читы / Шахматный движок" placeholder="Причина бана">
-        <button class="btn-3d danger" id="btnDoBan">Забанить игрока</button>
+        <div style="display:flex;gap:7px">
+          <button class="btn-3d danger" id="btnDoBan" style="flex:1">Забанить</button>
+          <button class="btn-3d sec" id="btnCheckNickBan" style="width:auto;padding:11px 13px;font-size:13px">Проверить</button>
+        </div>
         <div id="banOpStatus" class="field-ok"></div>
       </div>
 
@@ -1988,10 +2016,21 @@ select.inp{appearance:auto}
       </div>
     </div>
 
-    <!-- TAB 5: TELEGRAM CODE GENERATOR (OWNER ONLY) -->
+    <!-- TAB 5: TELEGRAM BOT BINDING & CODE GENERATOR (OWNER ONLY) -->
     <div class="dev-pane" id="dp-codes">
+      <div class="card-box" style="border-color:rgba(34,158,217,.45)">
+        <b style="font-size:15px;color:#7dd3fc">🤖 Привязать Telegram-бота (Регистрация + Поддержка + Разбан)</b>
+        <p style="font-size:12px;color:var(--tx2)">Укажи @username своего бота (из @BotFather). Все кнопки «Получить код», «Поддержка» и «Разбан» у всех игроков автоматически переключатся на него без пересборки APK!</p>
+        <input class="inp" id="inpTgBotUser" maxlength="40" placeholder="Например: @MyChessRegBot">
+        <div style="display:flex;gap:7px">
+          <button class="btn-3d tg" id="btnSaveTgBot" style="flex:1;font-size:14px">Привязать бота для всех</button>
+          <button class="btn-3d sec" id="btnClearTgBot" style="width:auto;padding:10px 12px;font-size:12.5px">Сброс</button>
+        </div>
+        <div id="botCfgStatus" class="field-ok"></div>
+      </div>
+
       <div class="card-box">
-        <b style="font-size:15px">Генератор кодов подтверждения (Telegram)</b>
+        <b style="font-size:15px">Ручной генератор кодов (Telegram)</b>
         <p style="font-size:12.5px;color:var(--tx2)">Когда игрок напишет тебе в Telegram и пришлёт свою почту — вставь её сюда, получи код и отправь ему обратно.</p>
         <input class="inp" id="inpGenMail" type="email" placeholder="Почта игрока (example@mail.com)">
         <button class="btn-3d bril" id="btnGenCodeNow">Сгенерировать код</button>
@@ -2186,6 +2225,7 @@ select.inp{appearance:auto}
       </div>
       <div class="card-box">
         <b style="font-size:15px">Система и аккаунт</b>
+        <button class="btn-3d tg" id="bSetSupport" style="padding:12px;font-size:14px">🆘 Поддержка и Разбан (Telegram)</button>
         <button class="btn-3d sec" id="bSetCheckBan">Проверить статус бана / разбана</button>
         <button class="btn-3d danger" id="bReset" style="padding:12px;font-size:14px">Сбросить все настройки</button>
       </div>
@@ -2226,6 +2266,7 @@ const $=i=>document.getElementById(i);
    ===================================================================== */
 const ADMIN_CFG={
   TG_ADMIN_USER:'pristmarin',
+  TG_BOT_USER:'',
   SECRET_SALT:'BILLY_CHESS_CLUB_2026_V4',
   DEV_KEY_SALT:'PRIST_OWNER_SALT_2026_V13',
   DEV_KEY_HASH:'0d302526a4e4d7c16a14826f0201125c8f83c35ff87de3e50452fde664beb6a0',
@@ -2754,7 +2795,7 @@ let banList={}; // normNick -> {nick, reason, at, by}
 let onlinePlayers={}; // normNick -> {nick, country, verified, games, wins, brilliants, tabSwitches, lastSeen}
 let myBanInfo=null; // {reason, at, by} if current player is banned
 let myTabSwitches=0,myTopLineStreak=0,myAcFlags=0,oppPeerProf=null,devTab='style',topTab='elo',profTapCnt=0,profTapTm=0;
-let staffRoles={},globalNews=null,premove=null,arrowMode=false,arrowDragFrom=null,arrows=[],lastTauntSent=0;
+let staffRoles={},globalNews=null,linkedTgBot='',premove=null,arrowMode=false,arrowDragFrom=null,arrows=[],lastTauntSent=0;
 let rushState=null; // {active, score, lives, leftSec, idx, queue, timerInt}
 let deviceId='';
 let conn=null,host=false,rev=null,tab=0,sel=null,view=null,hint=null,pend=null,busy=false,tick=0,drag=null;
@@ -2866,11 +2907,52 @@ function notifyAdminProfile(nick,country,email){
 }
 
 /* ===== MODERATION, BAN SYSTEM & ANTI-CHEAT PRESENCE (MQTT RETAINED) ===== */
-/* ===== PERSISTENT MULTI-BROKER CONTROL POOL (INSTANT LIVE BANS, ROLES, NEWS & RADAR) ===== */
+/* ===== PERSISTENT SELF-HEALING MULTI-BROKER CONTROL POOL (V14 DUAL DELIVERY) ===== */
+const BROKER_NAMES=['EMQX','HiveMQ','Mosquitto'];
 const bgClients=[null,null,null];
 let bgInitProm=null;
 let bgSubKey='';
 let bgNewestBanTs=0;
+let bgWatchdogInt=null;
+
+function getActiveTgBot(){
+  return String(linkedTgBot||ADMIN_CFG.TG_BOT_USER||'').trim().replace(/^@+/,'');
+}
+function syncTgButtonLabels(){
+  const bot=getActiveTgBot();
+  const adm=ADMIN_CFG.TG_ADMIN_USER||'pristmarin';
+  const regTxt=bot?`🤖 Получить код в боте @${bot}`:`Написать @${adm} в Telegram за кодом`;
+  const appTxt=bot?`🔓 Обжаловать бан / Разбан (@${bot})`:`Написать @${adm} в Telegram`;
+  const supTxt=bot?`🆘 Поддержка и Разбан (@${bot})`:`🆘 Написать в поддержку (@${adm})`;
+  if($('btnAuthAskTg'))$('btnAuthAskTg').textContent=regTxt;
+  if($('btnAskTg'))$('btnAskTg').textContent=regTxt;
+  if($('btnBanAppeal'))$('btnBanAppeal').textContent=appTxt;
+  if($('btnProfSupport'))$('btnProfSupport').textContent=supTxt;
+  if($('bSetSupport'))$('bSetSupport').textContent=supTxt;
+  if($('inpTgBotUser')&&document.activeElement!==$('inpTgBotUser'))$('inpTgBotUser').value=bot?('@'+bot):'';
+}
+function openTelegramAction(kind,extraText=''){
+  const bot=getActiveTgBot();
+  const adm=ADMIN_CFG.TG_ADMIN_USER||'pristmarin';
+  let url='https://t.me/';
+  if(bot){
+    const startArg=kind==='unban'?'unban':kind==='support'?'support':'reg';
+    url=`https://t.me/${bot}?start=${startArg}`;
+  }else if(adm&&adm!=='YOUR_TELEGRAM_USERNAME'){
+    const msg=encodeURIComponent(extraText||'Привет! Нужна помощь в приложении Шахматы.');
+    url=`https://t.me/${adm}?text=${msg}`;
+  }
+  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function')window.AndroidCoach.openTelegram(url);
+  else window.open(url,'_blank');
+}
+
+function renderServerDots(){
+  const el=$('srvStatusDots');if(!el)return;
+  el.innerHTML=BROKER_NAMES.map((nm,i)=>{
+    const ok=!!(bgClients[i]&&bgClients[i].connected);
+    return `<span class="srv-pill ${ok?'ok':''}"><i class="srv-dot"></i>${nm}</span>`;
+  }).join('');
+}
 
 function banTopicKeysFor(norm,devId){
   const keys=[];
@@ -2885,7 +2967,7 @@ function banTopicKeysFor(norm,devId){
 
 function myControlTopics(){
   const norm=P.nickNorm||normalizeNick(P.nick);
-  const topics=['shahkk_news_v13/banner'];
+  const topics=['shahkk_news_v13/banner','shahkk_cfg_v14/bot','shahkk_live_v14'];
   if(norm&&norm!=='игрок'&&norm!=='igrok'){
     for(const k of banTopicKeysFor(norm,deviceId)){
       topics.push('shahkk_bans_v5/'+k);
@@ -2897,6 +2979,16 @@ function myControlTopics(){
     topics.push('shahkk_bans_v5/dev_'+deviceId);
   }
   return topics;
+}
+
+function isRecordTargetingMe(rec){
+  if(!rec||typeof rec!=='object')return false;
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  const myRaw=String(P.nick||'').trim().toLowerCase();
+  if(rec.targetDevId&&deviceId&&rec.targetDevId===deviceId)return true;
+  if(rec.norm&&myNorm&&rec.norm===myNorm)return true;
+  if(rec.nick&&myRaw&&String(rec.nick).trim().toLowerCase()===myRaw)return true;
+  return false;
 }
 
 function applyIncomingBanRecord(rec){
@@ -2917,34 +3009,55 @@ function applyIncomingBanRecord(rec){
   }
 }
 
+function applyIncomingRoleRecord(r){
+  const oldTitle=P.staffRole&&P.staffRole.active?P.staffRole.title:'';
+  P.staffRole=(r&&r.active)?r:null;
+  const newTitle=P.staffRole&&P.staffRole.active?P.staffRole.title:'';
+  save();renderHome();
+  if(curScreen==='profile')renderProfile();
+  if(curScreen==='dev')renderDevPanel();
+  if(newTitle&&newTitle!==oldTitle){toast(`Выдана должность: ${newTitle}!`);publishPlayerPresence();}
+  else if(oldTitle&&!newTitle){toast('Должность снята создателем');publishPlayerPresence();}
+}
+
 function handleBgMessage(topic,payload){
   const s=decodeMqtt(payload).trim();
+  // 1. Live non-retained instant broadcast channel (200ms delivery to all online apps!)
+  if(topic==='shahkk_live_v14'){
+    if(!s)return;
+    try{
+      const ev=JSON.parse(s);
+      if(ev.type==='ban'&&isRecordTargetingMe(ev.rec))applyIncomingBanRecord(ev.rec);
+      else if(ev.type==='role'&&isRecordTargetingMe(ev.rec))applyIncomingRoleRecord(ev.rec);
+      else if(ev.type==='news'){globalNews=(ev.rec&&ev.rec.text)?ev.rec:null;save();renderHome();}
+      else if(ev.type==='bot'){linkedTgBot=String(ev.bot||'').trim().replace(/^@+/,'');save();syncTgButtonLabels();}
+    }catch(e){}
+    return;
+  }
+  // 2. Retained ban record
   if(topic.startsWith('shahkk_bans_v5/')){
     if(!s)return;
     try{applyIncomingBanRecord(JSON.parse(s));}catch(e){}
     return;
   }
+  // 3. Retained staff role record
   if(topic.startsWith('shahkk_roles_v13/')){
-    const oldTitle=P.staffRole&&P.staffRole.active?P.staffRole.title:'';
-    if(!s){P.staffRole=null;}
-    else{
-      try{
-        const r=JSON.parse(s);
-        P.staffRole=(r&&r.active)?r:null;
-      }catch(e){}
-    }
-    const newTitle=P.staffRole&&P.staffRole.active?P.staffRole.title:'';
-    save();renderHome();
-    if(curScreen==='profile')renderProfile();
-    if(curScreen==='dev')renderDevPanel();
-    if(newTitle&&newTitle!==oldTitle){toast(`Выдана должность: ${newTitle}!`);publishPlayerPresence();}
-    else if(oldTitle&&!newTitle){toast('Должность снята создателем');publishPlayerPresence();}
+    if(!s){applyIncomingRoleRecord(null);return;}
+    try{applyIncomingRoleRecord(JSON.parse(s));}catch(e){}
     return;
   }
+  // 4. Retained global news banner
   if(topic==='shahkk_news_v13/banner'){
     if(!s){globalNews=null;}
     else{try{const n=JSON.parse(s);globalNews=(n&&n.text)?n:null;}catch(e){}}
     save();renderHome();
+    return;
+  }
+  // 5. Retained Telegram bot username config
+  if(topic==='shahkk_cfg_v14/bot'){
+    if(!s){linkedTgBot='';}
+    else{try{const o=JSON.parse(s);linkedTgBot=String(o.bot||'').trim().replace(/^@+/,'');}catch(e){}}
+    save();syncTgButtonLabels();
   }
 }
 
@@ -2956,44 +3069,60 @@ function subscribeClientToControl(cl){
 
 function resubscribeBgControl(){
   const newKey=(P.nickNorm||normalizeNick(P.nick))+'|'+deviceId;
-  if(newKey!==bgSubKey){
-    bgSubKey=newKey;bgNewestBanTs=0;
-  }
+  if(newKey!==bgSubKey){bgSubKey=newKey;bgNewestBanTs=0;}
   bgClients.forEach(cl=>{if(cl&&cl.connected)subscribeClientToControl(cl);});
 }
 
-async function ensureBgControl(){
-  try{await lib();}catch(e){return [];}
+function startBgWatchdog(){
+  if(bgWatchdogInt)return;
+  bgWatchdogInt=setInterval(()=>{
+    if(document.hidden)return;
+    const alive=bgClients.filter(c=>c&&c.connected).length;
+    renderServerDots();
+    if(alive===0)ensureBgControl(true);
+  },18000);
+}
+
+async function ensureBgControl(forceRetryDead=false){
+  try{await lib();}catch(e){renderServerDots();return [];}
   if(bgInitProm)await bgInitProm;
   const needIdx=[];
   for(let i=0;i<BROKERS.length;i++){
-    if(!bgClients[i])needIdx.push(i);
+    const c=bgClients[i];
+    if(!c||(forceRetryDead&&!c.connected)){
+      if(c&&!c.connected){try{c.end(true);}catch(_){} bgClients[i]=null;}
+      needIdx.push(i);
+    }
   }
   if(needIdx.length){
     bgInitProm=Promise.all(needIdx.map(i=>new Promise(res=>{
       try{
-        const cl=mqtt.connect(BROKERS[i],{connectTimeout:6000,reconnectPeriod:5000,keepalive:25,clean:true});
+        const cl=mqtt.connect(BROKERS[i],{connectTimeout:6500,reconnectPeriod:4500,keepalive:25,clean:true});
         let settled=false;
-        const done=()=>{if(!settled){settled=true;res();}};
-        const tm=setTimeout(done,6200);
+        const done=()=>{if(!settled){settled=true;renderServerDots();res();}};
+        const tm=setTimeout(done,6800);
         cl.on('connect',()=>{
           clearTimeout(tm);
           bgClients[i]=cl;
           subscribeClientToControl(cl);
           done();
         });
+        cl.on('close',()=>renderServerDots());
+        cl.on('offline',()=>renderServerDots());
         cl.on('message',(t,p)=>handleBgMessage(t,p));
         cl.on('error',()=>{});
         bgClients[i]=cl;
       }catch(e){res();}
-    }))).finally(()=>{bgInitProm=null;});
+    }))).finally(()=>{bgInitProm=null;renderServerDots();});
     await bgInitProm;
   }
+  startBgWatchdog();
+  renderServerDots();
   return bgClients.filter(c=>c&&c.connected);
 }
 
 async function connectAdminMqtt(){
-  const active=await ensureBgControl();
+  const active=await ensureBgControl(true);
   if(active.length)return active[0];
   try{await lib();}catch(e){return null;}
   for(const url of BROKERS){
@@ -3003,31 +3132,30 @@ async function connectAdminMqtt(){
   return null;
 }
 
-async function publishAllBrokers(topics,payloadStr,retain=true){
+async function publishAllBrokers(topics,payloadStr,retain=true,liveEvent=null){
   const tList=Array.isArray(topics)?topics:[topics];
-  const clients=await ensureBgControl();
-  if(!clients.length)return{ok:0,total:0};
+  let clients=await ensureBgControl(false);
+  if(!clients.length)clients=await ensureBgControl(true);
+  if(!clients.length)return{ok:0,total:BROKERS.length};
   let ok=0;
+  const liveStr=liveEvent?JSON.stringify(liveEvent):'';
   await Promise.all(clients.map(cl=>new Promise(res=>{
-    let left=tList.length,hadErr=false;
-    const tm=setTimeout(()=>res(),3500);
+    let left=tList.length+(liveStr?1:0),hadErr=false;
+    const tm=setTimeout(()=>res(),4000);
+    const step=err=>{if(err)hadErr=true;if(--left<=0){clearTimeout(tm);if(!hadErr)ok++;res();}};
     for(const t of tList){
-      try{
-        cl.publish(t,payloadStr,{retain,qos:1},err=>{
-          if(err)hadErr=true;
-          if(--left<=0){clearTimeout(tm);if(!hadErr)ok++;res();}
-        });
-      }catch(e){
-        hadErr=true;
-        if(--left<=0){clearTimeout(tm);res();}
-      }
+      try{cl.publish(t,payloadStr,{retain,qos:1},step);}catch(e){step(e);}
+    }
+    if(liveStr){
+      try{cl.publish('shahkk_live_v14',liveStr,{retain:false,qos:1},step);}catch(e){step(e);}
     }
   })));
+  renderServerDots();
   return{ok,total:clients.length};
 }
 
-// Scan wildcard topics across ALL reachable brokers in parallel
-async function scanAllBrokers(subTopics,waitMs=2000){
+// Scan wildcard or exact topics across ALL reachable brokers in parallel
+async function scanAllBrokers(subTopics,waitMs=2200){
   const tList=Array.isArray(subTopics)?subTopics:[subTopics];
   const results=[];
   try{await lib();}catch(e){return results;}
@@ -3041,7 +3169,7 @@ async function scanAllBrokers(subTopics,waitMs=2000){
     try{
       cl=await dial(url);if(!cl)return;
       await new Promise(res=>{
-        cl.on('message',(t,p)=>results.push({topic:t,text:decodeMqtt(p).trim()}));
+        cl.on('message',(t,p)=>results.push({topic:t,text:decodeMqtt(p).trim(),url}));
         for(const st of tList)cl.subscribe(st,{qos:0});
         setTimeout(()=>{try{cl.end(false);}catch(e){} res();},waitMs);
       });
@@ -3072,10 +3200,26 @@ async function publishPlayerPresence(){
   }catch(e){}
 }
 
-/* ===== STAFF ROLES & GLOBAL NEWS SYNC (MULTI-BROKER MQTT) ===== */
+/* ===== STAFF ROLES, TELEGRAM BOT BINDING & GLOBAL NEWS SYNC ===== */
 async function syncMyRoleAndNews(){
   resubscribeBgControl();
-  await ensureBgControl();
+  await ensureBgControl(false);
+}
+
+async function ownerSaveTgBot(rawBot){
+  if(!P.isDev)return;
+  const clean=String(rawBot||'').trim().replace(/^https?:\/\/t\.me\//i,'').replace(/^@+/,'').replace(/[^A-Za-z0-9_]/g,'');
+  if(rawBot&&!clean){$('botCfgStatus').textContent='Некорректный @username бота';return;}
+  $('botCfgStatus').textContent=clean?`Привязываю @${clean} для всех игроков…`:'Сбрасываю бота…';
+  const payload=clean?JSON.stringify({bot:clean,by:P.nick||'Создатель',ts:Date.now()}):'';
+  const res=await publishAllBrokers('shahkk_cfg_v14/bot',payload,true,{type:'bot',bot:clean});
+  linkedTgBot=clean;save();syncTgButtonLabels();
+  if(res.ok>0){
+    $('botCfgStatus').textContent=clean?`✓ Бот @${clean} привязан для всех игроков (серверов: ${res.ok}/${res.total})!`:'✓ Бот сброшен — кнопки снова ведут на @'+ADMIN_CFG.TG_ADMIN_USER;
+    toast(clean?`Бот @${clean} привязан ✓`:'Привязка бота сброшена');
+  }else{
+    $('botCfgStatus').textContent='Сохранено локально (нет сети для рассылки)';
+  }
 }
 
 async function ownerGrantRole(rawNick,title,perms){
@@ -3085,8 +3229,9 @@ async function ownerGrantRole(rawNick,title,perms){
   if(!norm||norm.length<2){toast('Введите корректный ник друга');return;}
   if(norm===P.nickNorm){toast('Ты уже Создатель (полные права)!');return;}
   const ttl=(title||'АДМИН').trim().slice(0,14).toUpperCase();
+  const knownDev=onlinePlayers[norm]?.deviceId||'';
   const rec={
-    active:true,nick:cleanNick,norm,title:ttl,
+    active:true,nick:cleanNick,norm,targetDevId:knownDev,title:ttl,
     perms:{
       check:!!(perms.check||/vip|вип/i.test(ttl)),
       badges:!!perms.badges,frames:!!perms.frames,
@@ -3098,7 +3243,7 @@ async function ownerGrantRole(rawNick,title,perms){
   $('roleOpStatus').textContent=`Выдаю должность «${rec.title}» игроку ${rec.nick}…`;
   const topics=['shahkk_roles_v13/'+norm];
   const enc=encodeURIComponent(norm);if(enc!==norm)topics.push('shahkk_roles_v13/'+enc);
-  const res=await publishAllBrokers(topics,JSON.stringify(rec),true);
+  const res=await publishAllBrokers(topics,JSON.stringify(rec),true,{type:'role',rec});
   if(res.ok>0){
     $('roleOpStatus').textContent=`✓ Должность «${rec.title}» выдана ${rec.nick} (серверов: ${res.ok}/${res.total})!`;
     toast(`Должность выдана: ${rec.nick}`);
@@ -3108,11 +3253,13 @@ async function ownerGrantRole(rawNick,title,perms){
 async function ownerRevokeRole(norm){
   if(!P.isDev)return;
   const old=staffRoles[norm];
+  const knownDev=old?.targetDevId||onlinePlayers[norm]?.deviceId||'';
   delete staffRoles[norm];save();renderTeamList();
   $('roleOpStatus').textContent=`Снимаю должность с @${norm}…`;
+  const rec={active:false,norm,nick:old?.nick||norm,targetDevId:knownDev,at:Date.now()};
   const topics=['shahkk_roles_v13/'+norm];
   const enc=encodeURIComponent(norm);if(enc!==norm)topics.push('shahkk_roles_v13/'+enc);
-  const res=await publishAllBrokers(topics,JSON.stringify({active:false,norm,at:Date.now()}),true);
+  const res=await publishAllBrokers(topics,JSON.stringify(rec),true,{type:'role',rec});
   if(res.ok>0){
     $('roleOpStatus').textContent=`✓ Должность снята с ${old?old.nick:'@'+norm}`;
     toast('Должность снята');
@@ -3123,11 +3270,7 @@ async function refreshTeamRadar(){
   if(!P.isDev)return;
   $('devTeamList').innerHTML='<span style="font-size:12px;color:#facc15">Загружаю список разработчиков и админов…</span>';
   const msgs=await scanAllBrokers(['shahkk_roles_v13/+','shahkk_players_v5/+'],1900);
-  if(!msgs.length){
-    renderTeamList();
-    toast('Обновлено (новых записей нет)');
-    return;
-  }
+  if(!msgs.length){renderTeamList();toast('Обновлено (новых записей нет)');return;}
   const latestRoles={};
   for(const m of msgs){
     if(!m.text)continue;
@@ -3154,10 +3297,11 @@ async function publishGlobalNews(text){
   if(!hasPerm('news'))return;
   const clean=String(text||'').trim().slice(0,160);
   $('newsOpStatus').textContent=clean?'Публикую объявление…':'Удаляю объявление…';
-  const payload=clean?JSON.stringify({text:clean,by:P.nick||'Создатель',role:P.isDev?(P.devTitle||'СОЗДАТЕЛЬ'):(P.staffRole?.title||'АДМИН'),ts:Date.now()}):'';
-  const res=await publishAllBrokers('shahkk_news_v13/banner',payload,true);
+  const obj=clean?{text:clean,by:P.nick||'Создатель',role:P.isDev?(P.devTitle||'СОЗДАТЕЛЬ'):(P.staffRole?.title||'АДМИН'),ts:Date.now()}:null;
+  const payload=obj?JSON.stringify(obj):'';
+  const res=await publishAllBrokers('shahkk_news_v13/banner',payload,true,{type:'news',rec:obj});
   if(res.ok>0){
-    globalNews=clean?JSON.parse(payload):null;
+    globalNews=obj;
     if(globalNews)ST.dismissedNewsTs=0;
     save();renderHome();
     $('newsOpStatus').textContent=clean?`✓ Объявление опубликовано (серверов: ${res.ok}/${res.total})!`:'✓ Объявление удалено';
@@ -3196,14 +3340,14 @@ async function checkMyBanStatus(showAlertIfClean=false){
   const keys=banTopicKeysFor(norm,deviceId);
   if(!keys.length)return false;
   const topics=keys.map(k=>'shahkk_bans_v5/'+k);
-  const clients=await ensureBgControl();
+  const clients=await ensureBgControl(showAlertIfClean);
   if(!clients.length){
     if(myBanInfo&&myBanInfo.banned){showBanLockout(myBanInfo);return true;}
     if(norm&&banList[norm]&&banList[norm].banned){showBanLockout(banList[norm]);return true;}
     if(showAlertIfClean)toast('Нет сети — проверьте интернет');
     return false;
   }
-  const msgs=await scanAllBrokers(topics,2200);
+  const msgs=await scanAllBrokers(topics,2300);
   let newest=null,newestTs=-1;
   for(const m of msgs){
     if(!m.text)continue;
@@ -3238,7 +3382,34 @@ function showBanLockout(rec){
   if(mmActive)stopMatchmaking();
   $('banWhoText').textContent=`Игрок «${P.nick||rec.nick||'Аккаунт'}» заблокирован`;
   $('banReasonText').textContent=`Причина: ${rec.reason||'Нарушение правил игры'}`;
+  syncTgButtonLabels();
   $('banModal').style.display='flex';
+}
+
+async function adminVerifyBanOnServers(rawNick){
+  if(!P.isDev)return;
+  const cleanNick=String(rawNick||'').trim().replace(/^@+/,'');
+  const norm=normalizeNick(cleanNick);
+  if(!norm||norm.length<2){toast('Введите ник для проверки');return;}
+  $('banOpStatus').textContent=`Проверяю @${norm} на всех серверах…`;
+  const topics=banTopicKeysFor(norm,onlinePlayers[norm]?.deviceId||'').map(k=>'shahkk_bans_v5/'+k);
+  const msgs=await scanAllBrokers(topics,2100);
+  let activeSrvs=new Set(),unbanSrvs=new Set(),reason='';
+  for(const m of msgs){
+    if(!m.text)continue;
+    try{
+      const r=JSON.parse(m.text);
+      if(r.banned===true){activeSrvs.add(m.url);reason=r.reason||reason;}
+      else if(r.banned===false)unbanSrvs.add(m.url);
+    }catch(e){}
+  }
+  if(activeSrvs.size){
+    $('banOpStatus').textContent=`✓ ПОДТВЕРЖДЕНО: @${norm} в бане на ${activeSrvs.size} серв. (${reason||'Читы'})`;
+  }else if(unbanSrvs.size){
+    $('banOpStatus').textContent=`ℹ @${norm} разбанен (чист на ${unbanSrvs.size} серв.)`;
+  }else{
+    $('banOpStatus').textContent=`ℹ Записей бана для @${norm} на серверах не найдено`;
+  }
 }
 
 async function adminBanPlayer(rawNick,reason){
@@ -3253,14 +3424,14 @@ async function adminBanPlayer(rawNick,reason){
     reason:(reason||'Читы / Движок').trim(),by:P.nick||'Создатель',at:Date.now()
   };
   banList[norm]=rec;save();renderDevBans();renderDevPlayers();
-  $('banOpStatus').textContent=`Отправляю бан для «${rec.nick}» на все серверы…`;
+  $('banOpStatus').textContent=`Отправляю бан для «${rec.nick}» (@${norm}) на все серверы…`;
   const topics=banTopicKeysFor(norm,knownDev).map(k=>'shahkk_bans_v5/'+k);
-  const res=await publishAllBrokers(topics,JSON.stringify(rec),true);
+  const res=await publishAllBrokers(topics,JSON.stringify(rec),true,{type:'ban',rec});
   if(res.ok>0){
     $('banOpStatus').textContent=`✓ «${rec.nick}» (@${norm}) ЗАБАНЕН (серверов: ${res.ok}/${res.total})!`;
     toast(`Забанен: ${rec.nick}`);
   }else{
-    $('banOpStatus').textContent=`⚠ Нет подключения к серверу — проверь интернет и нажми ещё раз`;
+    $('banOpStatus').textContent=`⚠ Нет подключения к серверам (0/3) — проверь интернет и нажми «Переподкл.»`;
     toast('Ошибка сети: проверь интернет');
   }
 }
@@ -3271,9 +3442,9 @@ async function adminUnbanPlayer(norm){
   const knownDev=old?.targetDevId||onlinePlayers[norm]?.deviceId||'';
   delete banList[norm];save();renderDevBans();renderDevPlayers();
   $('banOpStatus').textContent=`Снимаю бан с @${norm}…`;
-  const unbanRec=JSON.stringify({banned:false,norm,unbannedAt:Date.now(),by:P.nick||'Создатель'});
+  const rec={banned:false,norm,nick:old?.nick||norm,targetDevId:knownDev,unbannedAt:Date.now(),by:P.nick||'Создатель'};
   const topics=banTopicKeysFor(norm,knownDev).map(k=>'shahkk_bans_v5/'+k);
-  const res=await publishAllBrokers(topics,unbanRec,true);
+  const res=await publishAllBrokers(topics,JSON.stringify(rec),true,{type:'ban',rec});
   if(res.ok>0){
     $('banOpStatus').textContent=`✓ Бан снят с ${old?old.nick:'@'+norm} (серверов: ${res.ok}/${res.total})!`;
     toast('Игрок успешно разбанен ✓');
@@ -3285,6 +3456,7 @@ async function adminUnbanPlayer(norm){
 
 async function refreshAdminRadar(){
   if(!hasPerm('radar'))return;
+  renderServerDots();
   $('devPlayersList').innerHTML='<span style="font-size:12px;color:#facc15">Сканирую все серверы игроков и бан-лист…</span>';
   const msgs=await scanAllBrokers(['shahkk_players_v5/+','shahkk_bans_v5/+'],2100);
   if(!msgs.length){
@@ -4097,7 +4269,7 @@ async function ai(){
   setTimeout(()=>{if(id!=tick)return;busy=false;view=null;move(m,false)},wait);
 }
 
-function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,deviceId}))}catch(e){}}
+function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,linkedTgBot,deviceId}))}catch(e){}}
 function savedNormalG(){try{const raw=JSON.parse(localStorage.getItem('chess_cc_v4')||'{}');return raw.G||null}catch(e){return null}}
 function syncSoundIcon(){$('imgMute').src=S.sound?'icons/sound.png':'icons/mute.png'}
 
@@ -4426,6 +4598,7 @@ function renderDevPanel(){
   $('devColorPicker').innerHTML=DEV_COLORS.map(c=>`
     <button class="cp-chip ${P.devColor===c.id?'on':''} ${c.cls}" data-dc="${c.id}">${c.name}</button>`).join('');
 
+  renderServerDots();syncTgButtonLabels();
   if(owner){renderDevBans();renderTeamList();}
   renderDevPlayers();
 }
@@ -5171,8 +5344,9 @@ function note(t){$('ns').textContent=t;if(curScreen==='game')$('st').textContent
 let libProm=null;
 const MQTT_CDNS=[
   'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',
-  'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',
-  'https://cdnjs.cloudflare.com/ajax/libs/mqtt/5.10.1/mqtt.min.js'
+  'https://fastly.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',
+  'https://gcore.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js',
+  'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js'
 ];
 function lib(){
   if(window.mqtt)return Promise.resolve();
@@ -5384,12 +5558,7 @@ $('btnSaveProf').onclick=async()=>{
 $('btnAskTg').onclick=()=>{
   const nick=($('inpNick').value||P.nick||'Игрок').trim();
   const mail=$('inpEmail').value.trim();
-  const msg=encodeURIComponent(`Привет! Хочу подтвердить аккаунт в Шахматах.\nНик: ${nick}\nПочта: ${mail||'(укажу сейчас)'}`);
-  const u=ADMIN_CFG.TG_ADMIN_USER;
-  const url=(u&&u!=='YOUR_TELEGRAM_USERNAME')?`https://t.me/${u}?text=${msg}`:`https://t.me/`;
-  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function'){
-    window.AndroidCoach.openTelegram(url);
-  }else window.open(url,'_blank');
+  openTelegramAction('reg',`Привет! Хочу подтвердить аккаунт в Шахматах.\nНик: ${nick}\nПочта: ${mail||'(укажу сейчас)'}`);
 };
 $('btnRegister').onclick=async()=>{
   const errEl=$('regMsg');errEl.className='field-err';errEl.textContent='';
@@ -5606,11 +5775,7 @@ $('btnCopyGenCode').onclick=()=>copyTxt($('genCodeVal').textContent,'Код ск
 
 // Ban screen buttons
 $('btnBanAppeal').onclick=()=>{
-  const msg=encodeURIComponent(`Здравствуйте! Мой ник «${P.nick||'Игрок'}» заблокирован. Прошу пересмотреть бан.`);
-  const u=ADMIN_CFG.TG_ADMIN_USER;
-  const url=(u&&u!=='YOUR_TELEGRAM_USERNAME')?`https://t.me/${u}?text=${msg}`:`https://t.me/`;
-  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function')window.AndroidCoach.openTelegram(url);
-  else window.open(url,'_blank');
+  openTelegramAction('unban',`Здравствуйте! Мой ник «${P.nick||'Игрок'}» заблокирован. Прошу пересмотреть бан.`);
 };
 $('btnBanRecheck').onclick=()=>checkMyBanStatus(true);
 
@@ -5625,11 +5790,7 @@ $('authNick').oninput=()=>{
 $('btnAuthAskTg').onclick=()=>{
   const nick=($('authNick').value||'Игрок').trim();
   const mail=$('authEmail').value.trim();
-  const msg=encodeURIComponent(`Привет! Хочу зарегистрироваться в Шахматах.\nНик: ${nick}\nПочта: ${mail||'(укажу сейчас)'}`);
-  const u=ADMIN_CFG.TG_ADMIN_USER;
-  const url=(u&&u!=='YOUR_TELEGRAM_USERNAME')?`https://t.me/${u}?text=${msg}`:`https://t.me/`;
-  if(window.AndroidCoach&&typeof window.AndroidCoach.openTelegram==='function')window.AndroidCoach.openTelegram(url);
-  else window.open(url,'_blank');
+  openTelegramAction('reg',`Привет! Хочу зарегистрироваться в Шахматах.\nНик: ${nick}\nПочта: ${mail||'(укажу сейчас)'}`);
 };
 $('btnAuthSubmit').onclick=async()=>{
   const errEl=$('authMsg');errEl.className='field-err';errEl.textContent='';
@@ -6052,6 +6213,19 @@ $('devTeamList').onclick=e=>{
 $('btnPublishNews').onclick=()=>publishGlobalNews($('inpNewsText').value);
 $('btnClearNews').onclick=()=>publishGlobalNews('');
 
+
+/* ===== V14 BUTTONS: SUPPORT, SERVER RECONNECT, BAN VERIFY & BOT BINDER ===== */
+$('btnProfSupport').onclick=()=>openTelegramAction('support',`Привет! Нужна помощь в Шахматах. Мой ник: ${P.nick||'Игрок'}`);
+$('bSetSupport').onclick=()=>openTelegramAction('support',`Привет! Нужна помощь / вопрос по бану. Мой ник: ${P.nick||'Игрок'}`);
+$('btnReconnectSrvs').onclick=async()=>{
+  toast('Переподключаюсь к серверам…');
+  const cls=await ensureBgControl(true);
+  toast(`Подключено серверов: ${cls.length} / ${BROKERS.length}`);
+};
+$('btnCheckNickBan').onclick=()=>adminVerifyBanOnServers($('inpBanNick').value);
+$('btnSaveTgBot').onclick=()=>ownerSaveTgBot($('inpTgBotUser').value);
+$('btnClearTgBot').onclick=()=>ownerSaveTgBot('');
+
 /* ===== BOOT ===== */
 try{
   const d=JSON.parse(localStorage.getItem('chess_cc_v4')||localStorage.getItem('chess_cc_v3')||'null');
@@ -6064,14 +6238,21 @@ try{
     banList=d.banList||{};
     staffRoles=d.staffRoles||{};
     globalNews=d.globalNews||null;
+    linkedTgBot=d.linkedTgBot||'';
     deviceId=d.deviceId||'';
   }
 }catch(e){}
 // Security reset: revoke old pre-v13 DEV key sessions automatically!
 if(P.isDev&&P.devVer!==ADMIN_CFG.DEV_VERSION){P.isDev=false;P.devVer=0;save();}
 if(!deviceId){deviceId='dev_'+Math.random().toString(36).slice(2)+Date.now().toString(36);save();}
+syncTgButtonLabels();
 showScreen((P.verified||P.isDev)?'home':'auth');
-setTimeout(async()=>{await ensureBgControl();await checkMyBanStatus(false);publishPlayerPresence();},900);
+// Instant local ban lock if already known banned (still verified online in background!)
+if(!P.isDev){
+  const _bn=P.nickNorm||normalizeNick(P.nick);
+  if(_bn&&banList[_bn]&&banList[_bn].banned){myBanInfo=banList[_bn];showBanLockout(myBanInfo);}
+}
+setTimeout(async()=>{await ensureBgControl(false);await checkMyBanStatus(false);publishPlayerPresence();},700);
 try{const R=JSON.parse(localStorage.getItem('chessroom'));if(R&&G&&G.mode=='net')online(R.c,R.h)}catch(e){}
 </script>
 </body>

@@ -10,8 +10,8 @@ android {
         applicationId "com.chess.mobile"
         minSdk 23
         targetSdk 34
-        versionCode 14
-        versionName "13.1"
+        versionCode 15
+        versionName "14.0"
     }
 
     buildTypes {
