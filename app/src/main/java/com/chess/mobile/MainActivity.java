@@ -72,10 +72,25 @@ public class MainActivity extends Activity implements TextToSpeech.OnInitListene
                 }
                 filePathCallback = callback;
                 try {
+                    String mime = "*/*";
+                    String title = "Выберите файл";
+                    if (params != null && params.getAcceptTypes() != null) {
+                        for (String t : params.getAcceptTypes()) {
+                            if (t != null && t.contains("image")) {
+                                mime = "image/*";
+                                title = "Выберите фото для аватарки";
+                                break;
+                            } else if (t != null && t.contains("audio")) {
+                                mime = "audio/*";
+                                title = "Выберите аудио голоса тренера";
+                                break;
+                            }
+                        }
+                    }
                     Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
                     intent.addCategory(Intent.CATEGORY_OPENABLE);
-                    intent.setType("audio/*");
-                    startActivityForResult(Intent.createChooser(intent, "Выберите аудио голоса тренера"), FILE_CHOOSER_REQ);
+                    intent.setType(mime);
+                    startActivityForResult(Intent.createChooser(intent, title), FILE_CHOOSER_REQ);
                     return true;
                 } catch (Exception e) {
                     filePathCallback = null;
