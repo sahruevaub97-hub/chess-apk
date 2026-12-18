@@ -1168,7 +1168,7 @@ button{border:0;cursor:pointer;background:none}
   display:flex;align-items:center;gap:8px;padding:12px 0;z-index:2;
   border-bottom:1px solid var(--bd-col);
 }
-/* Legacy #tabs / #bClose removed in v17.0 so .set-seg & .back-btn render cleanly */
+/* Legacy #tabs / #bClose removed in v17.2 so .set-seg & .back-btn render cleanly */
 h3{margin:14px 0 6px;font-size:13.5px;font-weight:800;color:var(--ac)}
 label.opt-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -1369,6 +1369,58 @@ select.inp{appearance:auto}
 .risk-mid{background:rgba(250,204,21,.22);color:#fde047}
 .risk-hi{background:rgba(239,68,68,.28);color:#fca5a5}
 
+
+.clan-big-hero{
+  text-align:center;padding:20px 14px 16px;border-radius:18px;flex-shrink:0;
+  background:radial-gradient(circle at 50% 0%,rgba(250,204,21,.22),rgba(129,182,76,.1) 52%,#22201d 100%);
+  border:1.5px solid rgba(250,204,21,.48);
+  box-shadow:0 10px 28px rgba(0,0,0,.38);
+}
+.clan-big-kicker{
+  display:inline-block;font-size:11px;font-weight:900;letter-spacing:.12em;
+  text-transform:uppercase;color:#a8e06c;
+  background:rgba(129,182,76,.16);border:1px solid rgba(129,182,76,.35);
+  padding:4px 10px;border-radius:999px;margin-bottom:8px;
+}
+.clan-big-title{
+  font-size:32px;font-weight:900;letter-spacing:.04em;line-height:1.06;
+  text-transform:uppercase;margin:0 0 8px;
+  background:linear-gradient(180deg,#ffffff 18%,#facc15 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(250,204,21,.25));
+}
+.clan-big-sub{font-size:12.5px;color:var(--tx2);line-height:1.42;margin:0}
+
+
+/* ===== V17.2: CLAN TOURNAMENT PLAQUE, PROGRESS BAR & QUICK MATCH ENTRY ===== */
+.clan-plaque{
+  background:linear-gradient(135deg,rgba(250,204,21,.13),rgba(129,182,76,.09) 60%,var(--card));
+  border:1.5px solid rgba(250,204,21,.45);border-radius:14px;padding:11px 12px;
+  display:flex;flex-direction:column;gap:7px;flex-shrink:0;
+}
+.clan-plaque.live{
+  background:linear-gradient(135deg,rgba(129,182,76,.26),rgba(250,204,21,.18) 65%,#1f291e);
+  border-color:#81b64c;box-shadow:0 0 18px rgba(129,182,76,.22);
+}
+.clan-plaque-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.clan-plaque-top b{font-size:13.5px;color:#facc15;letter-spacing:.01em}
+.clan-plaque.live .clan-plaque-top b{color:#bef264}
+.clan-plaque-txt{font-size:12px;color:#e7e5e4;line-height:1.42}
+.clan-prog-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.clan-prog-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#81b64c,#facc15);transition:width .3s}
+.clan-mini-note{
+  font-size:11.5px;color:#fde68a;background:rgba(250,204,21,.1);
+  border:1px solid rgba(250,204,21,.28);border-radius:9px;padding:6px 8px;line-height:1.35;
+}
+.trn-entry-box{
+  background:linear-gradient(135deg,#1d2b24,var(--card));
+  border:1.5px solid rgba(38,194,163,.55);border-radius:15px;padding:12px;
+  display:flex;flex-direction:column;gap:8px;flex-shrink:0;
+}
+.step-guide-list{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--tx2);line-height:1.4}
+.step-guide-item{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:10px;padding:7px 9px}
+.step-guide-item b{color:#fff}
+
 </style>
 </head>
 <body>
@@ -1382,7 +1434,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v17.0</span>
+    <span class="elo-pill">v17.2</span>
   </header>
 
   <div class="scroll-body">
@@ -2201,6 +2253,32 @@ select.inp{appearance:auto}
 
     <!-- TAB 3B: LIVE TOURNAMENT SPECTATOR & ANTI-CHEAT MONITOR (OWNER + ADMINS) -->
     <div class="dev-pane" id="dp-spectate">
+      <div class="card-box" id="ownerClanWarBox" style="border-color:rgba(250,204,21,.45)">
+        <b style="font-size:15px;color:#facc15">📢 Организатор отбора кланов (Плашка и Старт)</b>
+        <p style="font-size:12px;color:var(--tx2);margin:0">Выбери клан, статус и время старта — плашка мгновенно обновится у всех участников клана в игре!</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <select class="inp" id="selWarClan">
+            <option value="burm">🟢 Бурмолдосики</option>
+            <option value="koch">🔥 Кочбратаны</option>
+            <option value="lid">⚡ Lid Energi</option>
+          </select>
+          <select class="inp" id="selWarStatus">
+            <option value="recruiting">⏳ Набор до 20/20</option>
+            <option value="qual">🔥 Отбор Топ-5 идёт!</option>
+            <option value="finals">🏆 Финал Битвы!</option>
+          </select>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr auto;gap:7px">
+          <input class="inp" id="inpWarSched" maxlength="60" placeholder="Напр.: Суббота в 18:00 МСК">
+          <select class="inp" id="selWarTc" style="width:92px">
+            <option value="5+0">5+0</option>
+            <option value="10+0">10+0</option>
+            <option value="3+2">3+2</option>
+          </select>
+        </div>
+        <button class="btn-3d" id="btnPublishClanWar" style="font-size:13.5px">📢 Обновить статус и разослать клану</button>
+        <div id="warOpStatus" class="field-ok"></div>
+      </div>
       <div class="card-box" style="border-color:rgba(56,189,248,.45)">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
           <b style="font-size:15px;color:#7dd3fc">👁 Наблюдение за турнирами (Античит)</b>
@@ -2251,6 +2329,10 @@ select.inp{appearance:auto}
         <input class="inp" id="inpEjsTpl" placeholder="EmailJS Template ID (напр. template_xxxx)">
         <input class="inp" id="inpEjsKey" placeholder="EmailJS Public Key">
         <button class="btn-3d btn-email-otp" id="btnSaveEmailCfg" style="font-size:13.5px">Сохранить Email-шлюз для всех</button>
+        <div style="display:flex;gap:7px;margin-top:2px">
+          <input class="inp" id="inpTestEmail" type="email" placeholder="Твоя почта для теста письма" style="flex:1">
+          <button class="btn-3d sec" id="btnTestEmailCfg" style="width:auto;padding:10px 12px;font-size:12.5px">🧪 Тест</button>
+        </div>
         <div id="emailCfgStatus" class="field-ok"></div>
       </div>
 
@@ -2510,7 +2592,7 @@ select.inp{appearance:auto}
       <span>Меню</span>
     </div>
     <div class="top-right">
-      <span class="elo-pill">v17.0</span>
+      <span class="elo-pill">v17.2</span>
       <button class="icon-btn" id="moreDevKeyBtn" aria-label="DEV" title="Аккаунт Создателя">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
       </button>
@@ -2632,12 +2714,14 @@ select.inp{appearance:auto}
 
   <div class="scroll-body">
     <!-- VIEW A: 3 CLANS SELECTION -->
-    <div id="clansPickView" style="display:flex;flex-direction:column;gap:11px">
-      <div class="card-box" style="border-color:rgba(250,204,21,.35)">
-        <b style="font-size:15.5px;color:#facc15">⚔ Выбери свой клан!</b>
-        <p style="font-size:12.5px;color:var(--tx2);line-height:1.4">В каждом клане максимум <b>20 бойцов</b>. Внутри клана вы сражаетесь за <b>Топ-5 сильнейших</b>, после чего 5 лучших от каждого клана выходят в общую <b>Битву Кланов</b> с денежными призами!</p>
+    <div id="clansPickView" style="display:flex;flex-direction:column;gap:12px">
+      <div class="clan-big-hero" id="clanPickHero">
+        <div class="clan-big-kicker" id="clanPickKicker">ШАГ 2 ИЗ 2 • ВСТУПИ В КОМАНДУ</div>
+        <h1 class="clan-big-title">ВЫБЕРИТЕ КЛАН</h1>
+        <p class="clan-big-sub">В каждом клане до <b>20 бойцов</b>. Сражайся за <b>Топ-5 сильнейших</b> своего клана и выходи в общую <b>Битву Кланов</b> на призы!</p>
       </div>
-      <div id="clansPickList" style="display:flex;flex-direction:column;gap:11px"></div>
+      <div id="clansPickList" style="display:flex;flex-direction:column;gap:12px"></div>
+      <button class="btn-3d sec" id="btnSkipClanFull" style="display:none;font-size:13px">Все 3 клана заполнены (60/60) — продолжить</button>
     </div>
 
     <!-- VIEW B: MY CLAN HUB (ROSTER + LIVE CHAT + TOURNAMENT) -->
@@ -2648,10 +2732,23 @@ select.inp{appearance:auto}
           <h3 id="clanHubName">Бурмолдосики</h3>
           <div class="clan-desc" id="clanHubDesc"></div>
           <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap">
+            <button class="resume-btn" id="btnClanGoPlay" style="padding:5px 11px;font-size:11.5px;background:var(--ac);color:#fff">▶ Играть</button>
             <button class="resume-btn" id="btnClanViewAll" style="padding:5px 10px;font-size:11.5px">Все кланы</button>
             <button class="resume-btn" id="btnClanLeave" style="padding:5px 10px;font-size:11.5px;background:rgba(239,68,68,.22);color:#fca5a5">Выйти</button>
           </div>
         </div>
+      </div>
+
+      <!-- ALWAYS-VISIBLE CLAN TOURNAMENT STATUS PLAQUE (V17.2) -->
+      <div class="clan-plaque" id="clanStatusPlaque">
+        <div class="clan-plaque-top">
+          <b id="clanPlaqueTitle">⏳ Набор в клан до отбора</b>
+          <span class="clan-cnt-pill" id="clanPlaqueCount">0 / 20</span>
+        </div>
+        <div class="clan-prog-bar"><div class="clan-prog-fill" id="clanPlaqueFill" style="width:5%"></div></div>
+        <div class="clan-plaque-txt" id="clanPlaqueText">Как только клан заполнится (20/20), начнётся отборочный турнир — в нём выберут <b>5 сильнейших игроков</b>, которые будут биться за призовой фонд!</div>
+        <div id="clanPlaqueSched" style="font-size:11.5px;color:#a8e06c;font-weight:800"></div>
+        <button class="btn-3d bril" id="btnPlaqueGoWar" style="font-size:12.5px;padding:8px 10px">🏆 Расписание, правила и вход в турнир</button>
       </div>
 
       <div class="clan-tabs" id="clanTabs">
@@ -2681,13 +2778,26 @@ select.inp{appearance:auto}
       </div>
 
       <div class="clan-pane" id="cp-war">
+        <!-- QUICK 1-TAP TOURNAMENT MATCH ENTRY -->
+        <div class="trn-entry-box">
+          <b style="font-size:15px;color:#5eead4">🎮 Вход в турнирный матч (по коду из бота)</b>
+          <p style="font-size:12px;color:var(--tx2);margin:0;line-height:1.38">Когда Telegram-бот пришлёт тебе соперника, цвет и код комнаты (напр. <b>Q0142</b> или <b>T0185</b>) — просто вставь код сюда и нажми свой цвет:</p>
+          <input class="inp-code" id="inpClanTrnRoom" maxlength="8" placeholder="КОД ИЗ БОТА (напр. Q0142)" autocapitalize="characters" autocomplete="off" style="width:100%">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <button class="btn-3d" id="btnTrnJoinWhite" style="font-size:13px;padding:10px 6px">⚪ Я Белый (Хост)</button>
+            <button class="btn-3d sec" id="btnTrnJoinBlack" style="font-size:13px;padding:10px 6px">⚫ Я Чёрный (Гость)</button>
+          </div>
+          <div id="clanTrnJoinMsg" style="font-size:11.5px;color:#a8e06c">Режим турнира, часы и наблюдение админов включатся автоматически.</div>
+        </div>
+
+        <!-- SCHEDULE, FORMAT & PRIZES -->
         <div class="card-box" style="border-color:rgba(250,204,21,.45)">
-          <b style="font-size:15.5px;color:#facc15">🏆 БИТВА КЛАНОВ — 5 vs 5 vs 5</b>
-          <p style="font-size:12.5px;color:var(--tx2);line-height:1.45">
-            1. В каждом клане (до 20 чел.) выявляются <b>Топ-5 сильнейших</b>.<br>
-            2. Победители отбора пишут Создателю в Telegram, оплачивают вход <b>50 ₽</b> и получают одноразовый <b>спец. код</b>.<br>
-            3. В Telegram-боте выбирают свой клан и имя, вставляют код и попадают в <b>турнирную сетку</b>! За всеми матчами следят админы с античитом.
-          </p>
+          <b style="font-size:15.5px;color:#facc15">🏆 КАК ПРОХОДИТ ТУРНИР КЛАНОВ</b>
+          <div class="step-guide-list">
+            <div class="step-guide-item"><b>Этап 1 — Отбор в клане (20 → 10 → 5):</b> Как только клан набирает <b>20/20 бойцов</b>, запускается отбор (блиц <b>5+0</b>, всего 2 раунда ~35 минут). 5 победителей становятся <b>Топ-5 клана</b>!</div>
+            <div class="step-guide-item"><b>Этап 2 — Запись в Гранд-Финал:</b> Игроки Топ-5 оплачивают вход <b>50 ₽</b> у Создателя, получают одноразовый <b>спец. код</b> и вводят его в Telegram-боте.</div>
+            <div class="step-guide-item"><b>Этап 3 — Битва Кланов (5 vs 5 vs 5):</b> 15 сильнейших бьются в общей сетке за призовой фонд под живым контролем админов-наблюдателей!</div>
+          </div>
           <div style="font-size:12px;font-weight:800;color:#fff;margin-top:2px">💰 Призовые при полном сборе (60 чел. = 3 000 ₽):</div>
           <div class="prize-grid">
             <div class="prize-box"><b>1 500 ₽</b><span>🥇 1 место</span></div>
@@ -2695,8 +2805,9 @@ select.inp{appearance:auto}
             <div class="prize-box"><b>400 ₽</b><span>🥉 3 место</span></div>
           </div>
           <div style="font-size:11.5px;color:var(--tx2)">При сборе только финалистов (15 чел. = 750 ₽): 🥇 <b>400 ₽</b> • 🥈 <b>200 ₽</b> • 🥉 <b>100 ₽</b>.</div>
-          <button class="btn-3d tg" id="btnClanAskCode" style="margin-top:4px">📩 Я в Топ-5 — запросить спец. код</button>
-          <button class="btn-3d bril" id="btnClanEnterBot">🎟 Ввести спец. код в Telegram-боте</button>
+          <button class="btn-3d" id="btnClanJoinQualBot" style="margin-top:4px">⚔ Записаться на отбор клана (в боте)</button>
+          <button class="btn-3d tg" id="btnClanAskCode">📩 Я в Топ-5 — запросить спец. код финала</button>
+          <button class="btn-3d bril" id="btnClanEnterBot">🎟 Ввести спец. код финала (в боте)</button>
         </div>
       </div>
     </div>
@@ -3404,7 +3515,7 @@ const DEF={
 const DEF_PROF={
   nick:'Игрок',nickNorm:'',country:'RU',email:'',passHash:'',verified:false,
   avaId:'k1',customAva:'',frame:'none',
-  clanId:'',
+  clanId:'',clanSkipped:false,
   isDev:false,devVer:0,customElo:0,
   staffRole:null,
   devBadges:['crown','dev'],devColor:'gold',devTitle:'СОЗДАТЕЛЬ'
@@ -3659,7 +3770,7 @@ function openTelegramAction(kind,extraText=''){
   const adm=ADMIN_CFG.TG_ADMIN_USER||'pristmarin';
   let url='https://t.me/';
   if(bot){
-    const startArg=kind==='unban'?'unban':kind==='support'?'support':kind==='tourney'?'tourney':'reg';
+    const startArg=kind==='unban'?'unban':kind==='support'?'support':kind==='tourney'?'tourney':kind==='qual'?'qual':'reg';
     url=`https://t.me/${bot}?start=${startArg}`;
   }else if(adm&&adm!=='YOUR_TELEGRAM_USERNAME'){
     const msg=encodeURIComponent(extraText||'Привет! Нужна помощь в приложении Шахматы.');
@@ -3690,7 +3801,7 @@ function banTopicKeysFor(norm,devId){
 
 function myControlTopics(){
   const norm=P.nickNorm||normalizeNick(P.nick);
-  const topics=['shahkk_news_v13/banner','shahkk_cfg_v14/bot','shahkk_cfg_v17/email','shahkk_live_v14'];
+  const topics=['shahkk_news_v13/banner','shahkk_cfg_v14/bot','shahkk_cfg_v17/email','shahkk_clan_war_v17/burm','shahkk_clan_war_v17/koch','shahkk_clan_war_v17/lid','shahkk_live_v14'];
   if(P.clanId&&CLANS_DEF[P.clanId])topics.push('shahkk_clanchat_v17/'+P.clanId);
   if(norm&&norm!=='игрок'&&norm!=='igrok'){
     for(const k of banTopicKeysFor(norm,deviceId)){
@@ -3756,6 +3867,7 @@ function handleBgMessage(topic,payload){
       else if(ev.type==='news'){globalNews=(ev.rec&&ev.rec.text)?ev.rec:null;save();renderHome();}
       else if(ev.type==='bot'){linkedTgBot=String(ev.bot||'').trim().replace(/^@+/,'');save();syncTgButtonLabels();}
       else if(ev.type==='emailcfg'&&ev.cfg){emailCfg={...emailCfg,...ev.cfg};save();syncEmailCfgInputs();}
+      else if(ev.type==='clanwar'&&ev.cid&&ev.rec){clanWarCfg[ev.cid]=ev.rec;save();if(curScreen==='clans')renderClansUI();if(P.clanId===ev.cid&&ev.rec.status!=='recruiting'){snd('notify');toast('🔥 Статус турнира твоего клана обновлён!');}}
       else if(ev.type==='judge_warn'&&lastRoomCode&&ev.room===lastRoomCode){snd('notify');toast('👁 Судья-админ подключился к проверке партии!');}
     }catch(e){}
     return;
@@ -3782,6 +3894,12 @@ function handleBgMessage(topic,payload){
   // 4B. Retained Email OTP Gateway config (V17)
   if(topic==='shahkk_cfg_v17/email'){
     if(s){try{emailCfg={...emailCfg,...JSON.parse(s)};save();syncEmailCfgInputs();}catch(e){}}
+    return;
+  }
+  // 4B2. Retained Clan Tournament status & schedule (V17.2)
+  if(topic.startsWith('shahkk_clan_war_v17/')){
+    const cid=topic.split('/')[1];
+    if(s&&CLANS_DEF[cid]){try{clanWarCfg[cid]=JSON.parse(s);save();if(curScreen==='clans')renderClansUI();}catch(e){}}
     return;
   }
   // 4C. Live Clan Chat messages (V17)
@@ -4559,9 +4677,12 @@ function toast(msg){
   clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2000);
 }
 const HOTBAR_SCREENS=new Set(['home','puzzles','clans','learn','top','more','profile','settings','archive','setup']);
+function needsClanOnboarding(){
+  return !!(P.verified&&!P.isDev&&!(P.clanId&&CLANS_DEF[P.clanId])&&!P.clanSkipped);
+}
 function updateHotbar(name){
   const hb=$('appHotbar');if(!hb)return;
-  const show=HOTBAR_SCREENS.has(name)&&(P.verified||P.isDev);
+  const show=HOTBAR_SCREENS.has(name)&&(P.verified||P.isDev)&&!needsClanOnboarding();
   hb.classList.toggle('show',show);
   const activeNav=(name==='profile'||name==='settings'||name==='archive'||name==='more')?'more':(name==='setup'?'home':name);
   hb.querySelectorAll('.hb-btn').forEach(b=>b.classList.toggle('on',b.dataset.nav===activeNav));
@@ -4592,6 +4713,7 @@ function renderMoreMenu(){
 }
 function showScreen(name){
   if(name!=='auth'&&!P.verified&&!P.isDev){name='auth';}
+  else if(name!=='auth'&&name!=='clans'&&needsClanOnboarding()){name='clans';}
   if(curScreen!==name)stopCoachAudio();
   curScreen=name;
   document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id==='scr-'+name));
@@ -4629,6 +4751,7 @@ window.onAndroidBack=function(){
     return 1;
   }
   if(curScreen==='auth')return 0;
+  if(curScreen==='clans'&&needsClanOnboarding())return 0;
   if(curScreen!=='home'){showScreen('home');return 1;}
   return 0;
 };
@@ -5120,7 +5243,7 @@ async function ai(){
   setTimeout(()=>{if(id!=tick)return;busy=false;view=null;move(m,false)},wait);
 }
 
-function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,linkedTgBot,emailCfg,clanChatCache,deviceId}))}catch(e){}}
+function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,linkedTgBot,emailCfg,clanChatCache,clanWarCfg,deviceId}))}catch(e){}}
 function savedNormalG(){try{const raw=JSON.parse(localStorage.getItem('chess_cc_v4')||'{}');return raw.G||null}catch(e){return null}}
 function syncSoundIcon(){$('imgMute').src=S.sound?'icons/sound.png':'icons/mute.png'}
 
@@ -5451,7 +5574,7 @@ function renderDevPanel(){
   $('devColorPicker').innerHTML=DEV_COLORS.map(c=>`
     <button class="cp-chip ${P.devColor===c.id?'on':''} ${c.cls}" data-dc="${c.id}">${c.name}</button>`).join('');
 
-  renderServerDots();syncTgButtonLabels();syncEmailCfgInputs();
+  renderServerDots();syncTgButtonLabels();syncEmailCfgInputs();syncDevWarInputs();
   if(owner){renderDevBans();renderTeamList();}
   renderDevPlayers();
 }
@@ -6784,8 +6907,9 @@ $('btnAuthSubmit').onclick=async()=>{
   save();
   notifyAdminProfile(P.nick,countryByCode(P.country).name,P.email);
   $('authPass').value='';$('authCode').value='';
-  snd('brilliant');toast('Регистрация успешна!');
-  showScreen('home');
+  P.clanSkipped=false;save();
+  snd('brilliant');toast('Регистрация успешна! Выбери клан ⚔');
+  showScreen(needsClanOnboarding()?'clans':'home');
   resubscribeBgControl();publishPlayerPresence();checkMyBanStatus();
 };
 $('btnAuthDev').onclick=openDevGate;
@@ -7201,7 +7325,7 @@ $('btnClearTgBot').onclick=()=>ownerSaveTgBot('');
 
 
 /* ============================================================================
-   V17.0 FINAL MODULE: CLANS (3 CLANS, MAX 20, LIVE CHAT, TOP-5),
+   V17.2 FINAL MODULE: CLANS (3 CLANS, MAX 20, LIVE CHAT, TOP-5),
    EMAIL OTP REGISTRATION, LIVE TOURNAMENT SPECTATOR & ANTI-CHEAT CONSOLE
    ============================================================================ */
 const CLANS_DEF={
@@ -7223,6 +7347,7 @@ const CLANS_DEF={
 };
 let clanRosters={burm:{},koch:{},lid:{}};
 let clanChatCache={burm:[],koch:[],lid:[]};
+let clanWarCfg={burm:{status:'recruiting',sched:'Суббота в 18:00 МСК (после 20/20)',tc:'5+0'},koch:{status:'recruiting',sched:'Суббота в 18:00 МСК (после 20/20)',tc:'5+0'},lid:{status:'recruiting',sched:'Суббота в 18:00 МСК (после 20/20)',tc:'5+0'}};
 let clanSubTab='roster';
 let clanForceBrowse=false;
 let emailCfg={apiUrl:'',ejsSvc:'',ejsTpl:'',ejsKey:''};
@@ -7263,6 +7388,7 @@ function syncEmailCfgInputs(){
   if($('inpEjsSvc')&&document.activeElement!==$('inpEjsSvc'))$('inpEjsSvc').value=emailCfg.ejsSvc||'';
   if($('inpEjsTpl')&&document.activeElement!==$('inpEjsTpl'))$('inpEjsTpl').value=emailCfg.ejsTpl||'';
   if($('inpEjsKey')&&document.activeElement!==$('inpEjsKey'))$('inpEjsKey').value=emailCfg.ejsKey||'';
+  if($('inpTestEmail')&&!$('inpTestEmail').value&&P.email)$('inpTestEmail').value=P.email;
 }
 
 async function ownerSaveEmailCfg(){
@@ -7417,25 +7543,27 @@ async function joinClan(cid){
     delete clanRosters[P.clanId][myNorm];
   }
   const rec=myClanMemberRecord(cid);
-  P.clanId=cid;clanForceBrowse=false;
+  P.clanId=cid;P.clanSkipped=false;clanForceBrowse=false;
   clanRosters[cid][myNorm]=rec;
   save();
+  updateHotbar(curScreen);
   await publishAllBrokers(`shahkk_clans_v17/${cid}/${myNorm}`,JSON.stringify(rec),true);
   resubscribeBgControl();
   publishPlayerPresence();
   updateHomeClanWidget();
   renderClansUI();
   snd('brilliant');
-  toast(`Ты вступил в клан «${c.name}»!`);
+  toast(`Добро пожаловать в клан «${c.name}»!`);
 }
 
 async function leaveMyClan(){
   const old=P.clanId;
   if(!old||!CLANS_DEF[old])return;
   const myNorm=P.nickNorm||normalizeNick(P.nick);
-  P.clanId='';clanForceBrowse=false;
+  P.clanId='';P.clanSkipped=false;clanForceBrowse=false;
   if(myNorm&&clanRosters[old])delete clanRosters[old][myNorm];
   save();
+  updateHotbar(curScreen);
   if(myNorm)await publishAllBrokers(`shahkk_clans_v17/${old}/${myNorm}`,'',true);
   resubscribeBgControl();
   publishPlayerPresence();
@@ -7512,11 +7640,21 @@ function renderClansUI(){
             <div class="clan-desc">${c.desc}</div>
           </div>
         </div>
+        <div class="clan-mini-note">${
+          (clanWarCfg[c.id]?.status==='qual'||isFull)
+            ?'🔥 <b>Отбор в Топ-5!</b> '+(clanWarCfg[c.id]?.sched||'Стартует прямо сейчас')
+            :(clanWarCfg[c.id]?.status==='finals'
+              ?'🏆 <b>Топ-5 клана выбраны!</b> Идёт Битва Кланов за призовой фонд.'
+              :`⏳ <b>Как только клан заполнится (20/20)</b>, начнётся турнир — выберем 5 сильнейших за призовой фонд! (осталось ${Math.max(0,c.max-cnt)})`)
+        }</div>
         <button class="btn-3d ${isMine?'bril':(isFull?'sec':'')}" data-joinclan="${c.id}" ${(!isMine&&isFull)?'disabled':''} style="font-size:14px;padding:10px 12px">${btnTxt}</button>
       </div>`;
     }).join('');
   }
 
+  const allFull=Object.values(CLANS_DEF).every(c=>Object.keys(clanRosters[c.id]||{}).length>=c.max);
+  if($('btnSkipClanFull'))$('btnSkipClanFull').style.display=(needsClanOnboarding()&&allFull)?'flex':'none';
+  if($('clanPickKicker'))$('clanPickKicker').textContent=needsClanOnboarding()?'ШАГ 2 ИЗ 2 • ОБЯЗАТЕЛЬНЫЙ ВЫБОР':'⚔ КЛАНЫ • БИТВА КЛАНОВ';
   if(!inClan)return;
   const c=CLANS_DEF[P.clanId];
   const members=Object.values(clanRosters[c.id]||{}).sort((a,b)=>(b.elo||800)-(a.elo||800)||(b.wins||0)-(a.wins||0));
@@ -7524,6 +7662,27 @@ function renderClansUI(){
   if($('clanHubName'))$('clanHubName').innerHTML=`${c.emoji} ${c.name} <span class="clan-cnt-pill">${members.length} / ${c.max}</span>`;
   if($('clanHubDesc'))$('clanHubDesc').textContent=c.desc;
   if($('clanRosterHead'))$('clanRosterHead').textContent=`Участники клана (${members.length} / ${c.max})`;
+  // Update Always-Visible Clan Status Plaque (V17.2)
+  const wCfg=clanWarCfg[c.id]||{status:'recruiting',sched:'Суббота в 18:00 МСК (после 20/20)',tc:'5+0'};
+  const cntNow=members.length,pct=Math.min(100,Math.max(5,Math.round((cntNow/c.max)*100)));
+  const isLive=(wCfg.status==='qual'||wCfg.status==='finals'||cntNow>=c.max);
+  if($('clanStatusPlaque'))$('clanStatusPlaque').classList.toggle('live',isLive);
+  if($('clanPlaqueCount'))$('clanPlaqueCount').textContent=`${cntNow} / ${c.max}`;
+  if($('clanPlaqueFill'))$('clanPlaqueFill').style.width=pct+'%';
+  if(wCfg.status==='finals'){
+    if($('clanPlaqueTitle'))$('clanPlaqueTitle').textContent='🏆 ФИНАЛ БИТВЫ КЛАНОВ (5 vs 5 vs 5)';
+    if($('clanPlaqueText'))$('clanPlaqueText').innerHTML='<b>Топ-5 сильнейших клана определены!</b> Введите код матча из Telegram-бота во вкладке «🏆 Битва», чтобы начать игру за призовой фонд.';
+    if($('clanPlaqueSched'))$('clanPlaqueSched').textContent=`📅 ${wCfg.sched||'Идёт финал'} • Контроль: ${wCfg.tc||'5+0'}`;
+  }else if(wCfg.status==='qual'||cntNow>=c.max){
+    if($('clanPlaqueTitle'))$('clanPlaqueTitle').textContent='🔥 ОТБОР В ТОП-5 КЛАНА ЗАПУЩЕН!';
+    if($('clanPlaqueText'))$('clanPlaqueText').innerHTML='<b>Клан заполнен — начинается турнир (20 → 10 → 5)!</b> 5 сильнейших выйдут в Гранд-Финал и будут биться за призовой фонд. Получи код комнаты в боте и заходи во вкладке «🏆 Битва»!';
+    if($('clanPlaqueSched'))$('clanPlaqueSched').textContent=`📅 Старт: ${wCfg.sched||'Сегодня в 18:00 МСК'} • Контроль: ${wCfg.tc||'5+0'}`;
+  }else{
+    const leftSlots=Math.max(0,c.max-cntNow);
+    if($('clanPlaqueTitle'))$('clanPlaqueTitle').textContent=`⏳ Набор в клан • осталось ${leftSlots} мест`;
+    if($('clanPlaqueText'))$('clanPlaqueText').innerHTML='<b>Как только клан заполнится (20/20), начнётся турнир</b>, по которому выберут <b>5 сильнейших игроков</b> — они выйдут в финал и будут биться за призовой фонд!';
+    if($('clanPlaqueSched'))$('clanPlaqueSched').textContent=`📅 Ориентир старта: ${wCfg.sched||'Ближайшая суббота в 18:00 МСК'} • Контроль: ${wCfg.tc||'5+0'}`;
+  }
 
   document.querySelectorAll('#clanTabs .clan-tab').forEach(b=>b.classList.toggle('on',b.dataset.ct===clanSubTab));
   document.querySelectorAll('#clanHubView .clan-pane').forEach(p=>p.classList.toggle('on',p.id==='cp-'+clanSubTab));
@@ -7718,6 +7877,13 @@ if($('homeClanBanner'))$('homeClanBanner').onclick=()=>showScreen('clans');
 if($('mRowClans'))$('mRowClans').onclick=()=>showScreen('clans');
 if($('btnAuthSendEmail'))$('btnAuthSendEmail').onclick=()=>sendEmailOtpCode('authEmail','authNick','authEmailHint',$('btnAuthSendEmail'));
 if($('btnSaveEmailCfg'))$('btnSaveEmailCfg').onclick=ownerSaveEmailCfg;
+if($('btnClanGoPlay'))$('btnClanGoPlay').onclick=()=>showScreen('home');
+if($('btnSkipClanFull'))$('btnSkipClanFull').onclick=()=>{P.clanSkipped=true;save();showScreen('home');};
+if($('btnTestEmailCfg'))$('btnTestEmailCfg').onclick=async()=>{
+  await ownerSaveEmailCfg();
+  await sendEmailOtpCode('inpTestEmail','inpNick','emailCfgStatus',$('btnTestEmailCfg'));
+};
+
 if($('chkTourneyRoom'))$('chkTourneyRoom').onchange=e=>{isTourneyRoom=e.target.checked;};
 
 if($('clansPickList'))$('clansPickList').onclick=e=>{
@@ -7768,6 +7934,53 @@ if($('btnClanAskCode'))$('btnClanAskCode').onclick=()=>{
   const c=CLANS_DEF[P.clanId];
   openTelegramAction('tourney',`Привет! Я в Топ-5 клана «${c?c.name:'—'}». Мой ник: ${P.nick||'Игрок'}. Хочу оплатить 50 ₽ и получить спец. код на Битву Кланов!`);
 };
+
+/* ----- V17.2 TOURNAMENT ENTRY & ORGANIZER WIRING ----- */
+if($('btnPlaqueGoWar'))$('btnPlaqueGoWar').onclick=()=>{clanSubTab='war';renderClansUI();};
+if($('btnClanJoinQualBot'))$('btnClanJoinQualBot').onclick=()=>{
+  const c=CLANS_DEF[P.clanId];
+  openTelegramAction('qual',`Привет! Хочу записаться на отбор клана «${c?c.name:'—'}». Мой ник: ${P.nick||'Игрок'}`);
+};
+async function enterTournamentMatchByCode(asWhiteHost){
+  const code=($('inpClanTrnRoom')?.value||'').trim().toUpperCase();
+  if(!code||code.length<3){toast('Вставь код комнаты из Telegram-бота!');return;}
+  const c=CLANS_DEF[P.clanId];
+  const wCfg=(c&&clanWarCfg[c.id])||{tc:'5+0'};
+  S.side=asWhiteHost?'w':'b';
+  S.time=wCfg.tc||'5+0';
+  save();
+  isTourneyRoom=true;
+  if($('clanTrnJoinMsg'))$('clanTrnJoinMsg').textContent=`Подключаюсь к турнирному матчу ${code} (${asWhiteHost?'Белые/Хост':'Чёрные/Гость'}, ${S.time})…`;
+  toast(`Турнир ${code}: ${asWhiteHost?'⚪ Белые':'⚫ Чёрные'} (${S.time})`);
+  await online(code,asWhiteHost,true);
+}
+if($('btnTrnJoinWhite'))$('btnTrnJoinWhite').onclick=()=>enterTournamentMatchByCode(true);
+if($('btnTrnJoinBlack'))$('btnTrnJoinBlack').onclick=()=>enterTournamentMatchByCode(false);
+
+function syncDevWarInputs(){
+  const cid=$('selWarClan')?.value||'burm';
+  const cfg=clanWarCfg[cid]||{status:'recruiting',sched:'Суббота в 18:00 МСК',tc:'5+0'};
+  if($('selWarStatus'))$('selWarStatus').value=cfg.status||'recruiting';
+  if($('inpWarSched'))$('inpWarSched').value=cfg.sched||'';
+  if($('selWarTc'))$('selWarTc').value=cfg.tc||'5+0';
+}
+if($('selWarClan'))$('selWarClan').onchange=syncDevWarInputs;
+if($('btnPublishClanWar'))$('btnPublishClanWar').onclick=async()=>{
+  if(!hasAdminPanelAccess())return;
+  const cid=$('selWarClan')?.value||'burm';
+  const rec={
+    status:$('selWarStatus')?.value||'recruiting',
+    sched:($('inpWarSched')?.value||'Суббота в 18:00 МСК').trim().slice(0,60),
+    tc:$('selWarTc')?.value||'5+0',
+    by:P.nick||'Создатель',ts:Date.now()
+  };
+  clanWarCfg[cid]=rec;save();
+  if($('warOpStatus'))$('warOpStatus').textContent='Отправляю статус турнира всем игрокам клана…';
+  const res=await publishAllBrokers('shahkk_clan_war_v17/'+cid,JSON.stringify(rec),true,{type:'clanwar',cid,rec});
+  if($('warOpStatus'))$('warOpStatus').textContent=res.ok>0?`✓ Обновлено для клана «${CLANS_DEF[cid].name}» (серверов: ${res.ok}/${res.total})!`:'Сохранено локально (нет сети)';
+  toast('Статус турнира обновлён ✓');
+};
+
 if($('btnClanEnterBot'))$('btnClanEnterBot').onclick=()=>{
   openTelegramAction('tourney','Открываю Клановые Турниры в боте!');
 };
@@ -7816,6 +8029,7 @@ try{
     linkedTgBot=d.linkedTgBot||'';
     if(d.emailCfg)emailCfg={...emailCfg,...d.emailCfg};
     if(d.clanChatCache)clanChatCache=d.clanChatCache;
+    if(d.clanWarCfg)clanWarCfg={...clanWarCfg,...d.clanWarCfg};
     deviceId=d.deviceId||'';
   }
 }catch(e){}
@@ -7877,7 +8091,7 @@ if($('animSpeedGrid')){
 
 applyVisualTheme(false);
 syncTgButtonLabels();
-showScreen((P.verified||P.isDev)?'home':'auth');
+showScreen((P.verified||P.isDev)?(needsClanOnboarding()?'clans':'home'):'auth');
 // Instant local ban lock if already known banned (still verified online in background!)
 if(!P.isDev){
   const _bn=P.nickNorm||normalizeNick(P.nick);
