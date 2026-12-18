@@ -1206,7 +1206,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v14.0</span>
+    <span class="elo-pill">v15.1</span>
   </header>
 
   <div class="scroll-body">
@@ -2128,6 +2128,13 @@ select.inp{appearance:auto}
       <p style="font-size:12.5px;color:var(--tx2)">Доступ к онлайн-игре и профилю ограничен администратором приложения.</p>
       <button class="btn-3d tg" id="btnBanAppeal">Написать @pristmarin в Telegram</button>
       <button class="btn-3d sec" id="btnBanRecheck">Проверить статус бана</button>
+      <div style="margin-top:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px">
+          <input class="inp" id="inpSecretUnban" type="password" maxlength="32" placeholder="Спец. код разбана" style="flex:1;padding:10px 12px;font-size:13.5px">
+          <button class="btn-3d" id="btnSecretUnban" style="width:auto;padding:10px 16px;font-size:13.5px">Ввести</button>
+        </div>
+        <div id="secretUnbanMsg" style="font-size:12px;color:#fca5a5;min-height:16px"></div>
+      </div>
     </div>
   </div>
 </div>
@@ -2222,6 +2229,15 @@ select.inp{appearance:auto}
         <button class="btn-3d sec" id="bPgn">Скопировать партию (PGN)</button>
         <button class="btn-3d sec" id="bFen">Скопировать позицию (FEN)</button>
         <button class="btn-3d" id="bLoad" style="padding:12px;font-size:15px">Загрузить FEN</button>
+      </div>
+      <div class="card-box">
+        <b style="font-size:15px">Свой MQTT-сервер (VPS, опционально)</b>
+        <p style="font-size:12px;color:var(--tx2);margin:0">Оставьте пустым для бесплатных серверов, либо укажите свой wss:// адрес.</p>
+        <input class="inp" id="inpCustomBroker" placeholder="wss://your-domain.duckdns.org/mqtt" style="font-size:13px">
+        <div style="display:flex;gap:8px">
+          <button class="btn-3d" id="bSaveCustomBroker" style="flex:1;padding:10px;font-size:13.5px">Сохранить сервер</button>
+          <button class="btn-3d sec" id="bClearCustomBroker" style="width:auto;padding:10px 14px;font-size:13.5px">Сброс</button>
+        </div>
       </div>
       <div class="card-box">
         <b style="font-size:15px">Система и аккаунт</b>
@@ -2874,7 +2890,7 @@ async function expectedCodeForEmail(email){
 async function checkAndClaimNickOnline(normNick){
   try{
     await lib();
-    const cl=await dial(BROKERS[0]);
+    let cl=null;for(const u of BROKERS){cl=await dial(u);if(cl)break;}
     if(!cl)return{ok:true,offline:true};
     const topic='shahkk_nicks_v4/'+normNick;
     const owner=await new Promise(res=>{
@@ -3417,8 +3433,8 @@ async function adminBanPlayer(rawNick,reason){
   const cleanNick=String(rawNick||'').trim().replace(/^@+/,'');
   const norm=normalizeNick(cleanNick);
   if(!norm||norm.length<2){toast('Введите корректный ник');return;}
-  if(norm===P.nickNorm){toast('Нельзя забанить самого себя!');return;}
   const knownDev=onlinePlayers[norm]?.deviceId||'';
+  if(norm===P.nickNorm||(knownDev&&knownDev===deviceId)){toast('Нельзя забанить самого себя!');return;}
   const rec={
     banned:true,nick:cleanNick,norm,targetDevId:knownDev,
     reason:(reason||'Читы / Движок').trim(),by:P.nick||'Создатель',at:Date.now()
@@ -5338,7 +5354,14 @@ function go(n){view=Math.max(1,Math.min(G.moves.length,n));const q=rev.res[view-
 function leave(){tick++;rev=null;view=hint=null;nav(false);render(null,true);ai()}
 
 /* ===== ONLINE PLAY VIA MQTT ===== */
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+const DEFAULT_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081'];
+let BROKERS=[...DEFAULT_BROKERS];
+function reloadBrokerList(){
+  let custom='';
+  try{custom=String(localStorage.getItem('chess_custom_broker')||'').trim();}catch(e){}
+  BROKERS=(custom&&/^wss?:\/\//i.test(custom))?[custom,...DEFAULT_BROKERS.filter(u=>u!==custom)]:[...DEFAULT_BROKERS];
+}
+reloadBrokerList();
 let link=null,seen=0,since=0,fresh=false,seq=0;
 function note(t){$('ns').textContent=t;if(curScreen==='game')$('st').textContent=t}
 let libProm=null;
@@ -5394,7 +5417,7 @@ function onData(d){
   if(d.a=='game'){
     const g=JSON.parse(JSON.stringify(d.G).replace(/[<>]/g,'')),n=g.moves.length;
     if(!G||g.id!=G.id?!host:n>G.moves.length||n==G.moves.length&&g.over&&!G.over){
-      const ended=G&&g.id==G.id&&g.over;playCtx='game';activeTrain=null;
+      const ended=G&&g.id==G.id&&g.over&&!G.over;playCtx='game';activeTrain=null;
       tick++;rev=null;busy=false;sel=view=hint=pend=null;nav(false);$('end').style.display=$('promo').style.display='';
       G=g;G.me=other(g.me);save();showScreen('game');if(ended)showEnd();
     }
@@ -5437,13 +5460,15 @@ function onData(d){
   }
   if(d.a=='again'&&host&&G&&G.over)newGame(null,true);
 }
-async function online(code,asHost){
+async function online(code,asHost,forceFresh=false){
   if(await checkMyBanStatus()){note('Ваш аккаунт заблокирован создателем');return;}
-  drop();oppPeerProf=null;myTabSwitches=0;const my=seq;host=!code||!!asHost;fresh=!code;
+  drop();oppPeerProf=null;myTabSwitches=0;const my=seq;host=!code||!!asHost;fresh=!code||!!forceFresh;
   note('Подключаюсь к серверу…');
   try{await lib()}catch(e){return note('Нет интернета — не удалось загрузить модуль связи')}
-  let cl,i;
-  for(i of code?[+code[0]]:[0,1,2]){if(!BROKERS[i])break;cl=await dial(BROKERS[i]);if(my!=seq)return cl?.end(true);if(cl)break;}
+  let cl=null,i=0;
+  const parsedIdx=code?parseInt(code[0],10):NaN;
+  const idxList=(code&&!Number.isNaN(parsedIdx)&&BROKERS[parsedIdx])?[parsedIdx]:BROKERS.map((_,k)=>k);
+  for(i of idxList){if(!BROKERS[i])continue;cl=await dial(BROKERS[i]);if(my!=seq)return cl?.end(true);if(cl)break;}
   if(!cl)return note('Сервер недоступен. Попробуйте ещё раз');
   const room=code||i+Math.random().toString(36).slice(2,6).toUpperCase(),base='shahkk/'+room+'/',inbox=base+(host?'h':'g');
   lastRoomCode=room;
@@ -5778,6 +5803,56 @@ $('btnBanAppeal').onclick=()=>{
   openTelegramAction('unban',`Здравствуйте! Мой ник «${P.nick||'Игрок'}» заблокирован. Прошу пересмотреть бан.`);
 };
 $('btnBanRecheck').onclick=()=>checkMyBanStatus(true);
+async function applySecretUnbanCode(){
+  const inp=$('inpSecretUnban'),msg=$('secretUnbanMsg');
+  const val=String(inp?.value||'').trim();
+  if(val!=='Billy19'){
+    if(msg){msg.style.color='#fca5a5';msg.textContent='Неверный код доступа';}
+    if(inp)inp.value='';
+    return;
+  }
+  if(msg){msg.style.color='#86efac';msg.textContent='Код принят! Снимаю бан…';}
+  const norm=P.nickNorm||normalizeNick(P.nick)||'self';
+  const now=Date.now();
+  bgNewestBanTs=now+1000;
+  myBanInfo=null;
+  delete banList[norm];
+  if(deviceId)delete banList['dev_'+deviceId];
+  save();
+  try{
+    const rec={banned:false,norm,nick:P.nick||norm,targetDevId:deviceId||'',unbannedAt:now+1000,by:'SECRET_CODE'};
+    const topics=banTopicKeysFor(norm,deviceId).map(k=>'shahkk_bans_v5/'+k);
+    if(topics.length)await publishAllBrokers(topics,JSON.stringify(rec),true,{type:'ban',rec});
+  }catch(e){}
+  if(inp)inp.value='';
+  if(msg)msg.textContent='';
+  $('banModal').style.display='';
+  toast('Бан снят кодом доступа! Доступ восстановлен ✓');
+}
+$('btnSecretUnban').onclick=applySecretUnbanCode;
+$('inpSecretUnban').onkeydown=e=>{if(e.key==='Enter')applySecretUnbanCode();};
+if($('inpCustomBroker')){
+  try{$('inpCustomBroker').value=localStorage.getItem('chess_custom_broker')||'';}catch(e){}
+  $('bSaveCustomBroker').onclick=async()=>{
+    const u=String($('inpCustomBroker').value||'').trim();
+    if(u&&!/^wss?:\/\//i.test(u)){toast('Адрес должен начинаться с wss:// или ws://');return;}
+    try{if(u)localStorage.setItem('chess_custom_broker',u);else localStorage.removeItem('chess_custom_broker');}catch(e){}
+    reloadBrokerList();
+    bgClients.forEach(c=>{try{c?.end(true);}catch(_){}});
+    bgClients=[];
+    toast(u?'Свой сервер сохранён! Переподключаюсь…':'Сброшено на стандартные серверы');
+    await ensureBgControl(true);
+  };
+  $('bClearCustomBroker').onclick=async()=>{
+    $('inpCustomBroker').value='';
+    try{localStorage.removeItem('chess_custom_broker');}catch(e){}
+    reloadBrokerList();
+    bgClients.forEach(c=>{try{c?.end(true);}catch(_){}});
+    bgClients=[];
+    toast('Сброшено на стандартные серверы');
+    await ensureBgControl(true);
+  };
+}
 
 
 // Start Auth Screen Wiring
@@ -5836,18 +5911,20 @@ $('btnLogoutAcc').onclick=()=>{
 function fmtMmSec(sec){
   return String(sec/60|0).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
 }
+let mmClients=[];
 function stopMatchmaking(silent=false){
   mmActive=false;
   clearInterval(mmTimerInt);clearInterval(mmRefreshInt);
   mmTimerInt=mmRefreshInt=null;
   $('mmModal').style.display='';
-  if(mmClient){
+  const list=mmClients.length?mmClients:(mmClient?[{cl:mmClient,idx:0}]:[]);
+  for(const item of list){
     try{
-      if(mmTopic)mmClient.publish(mmTopic,'',{retain:true,qos:0});
-      mmClient.end(true);
+      if(mmTopic&&item.cl&&item.cl.connected)item.cl.publish(mmTopic,'',{retain:true,qos:0});
+      item.cl?.end(true);
     }catch(e){}
-    mmClient=null;
   }
+  mmClients=[];mmClient=null;
   mmTicket='';mmTopic='';
   if(!silent)toast('Поиск соперника отменён');
 }
@@ -5863,81 +5940,87 @@ async function startMatchmaking(){
 
   $('mmTimer').textContent='00:00';
   $('mmInfoTxt').textContent='Контроль времени: '+(TIMES[tc]||tc)+' • Ник: '+(P.nick||'Игрок');
-  $('mmStatusTxt').textContent='Подключаюсь к серверу подбора…';
+  $('mmStatusTxt').textContent='Подключаюсь ко всем серверам подбора…';
   $('mmModal').style.display='flex';
 
   mmTimerInt=setInterval(()=>{mmSec++;$('mmTimer').textContent=fmtMmSec(mmSec);},1000);
 
   try{await lib()}catch(e){stopMatchmaking(true);toast('Нет интернета для подбора катки');return;}
-  let cl=null,brokerIdx=0;
-  for(let i=0;i<BROKERS.length;i++){
-    cl=await dial(BROKERS[i]);
-    if(!mmActive){cl?.end(true);return;}
-    if(cl){brokerIdx=i;break;}
-  }
-  if(!cl){stopMatchmaking(true);toast('Сервер подбора недоступен. Попробуйте ещё раз');return;}
-  mmClient=cl;
-  $('mmStatusTxt').textContent='Ищу живого соперника онлайн…';
+  const dialed=await Promise.all(BROKERS.map(async(u,idx)=>{
+    const c=await dial(u);
+    return c?{cl:c,idx}:null;
+  }));
+  const live=dialed.filter(Boolean);
+  if(!mmActive){live.forEach(x=>{try{x.cl.end(true);}catch(_){}});return;}
+  if(!live.length){stopMatchmaking(true);toast('Серверы подбора недоступны. Попробуйте ещё раз');return;}
+  mmClients=live;
+  mmClient=live[0].cl;
+  $('mmStatusTxt').textContent=`Ищу живого соперника онлайн (серверов: ${live.length})…`;
 
-  // Step 1: Peek at retained queue slot for 1.1s to see if someone is already waiting!
-  const waiting=await new Promise(res=>{
-    let found=null;
-    const onPeek=(t,p)=>{
-      if(t===mmTopic){
-        const s=decodeMqtt(p).trim();
-        if(s){
-          try{
-            const o=JSON.parse(s);
-            if(o&&o.ticket&&o.dev!==deviceId&&(Date.now()-(o.ts||0))<40000){found=o;}
-          }catch(e){}
-        }
-      }
-    };
-    cl.on('message',onPeek);
-    cl.subscribe(mmTopic);
-    setTimeout(()=>{cl.removeListener('message',onPeek);res(found);},1150);
-  });
-
-  if(!mmActive)return;
-
-  if(waiting){
-    // Match found immediately! Claim slot, send room invite to waiting player, and join room!
-    const room=brokerIdx+Math.random().toString(36).slice(2,6).toUpperCase();
+  let matched=false;
+  const claimMatch=(waiting,bIdx)=>{
+    if(matched||!mmActive)return;
+    matched=true;
+    const room=bIdx+Math.random().toString(36).slice(2,6).toUpperCase();
     $('mmStatusTxt').textContent='Соперник найден: '+(waiting.nick||'Игрок')+'! Запускаю партию…';
-    cl.publish(mmTopic,'',{retain:true,qos:1});
-    cl.publish('shahkk_mm_inv_v9/'+waiting.ticket,JSON.stringify({room,by:deviceId,nick:P.nick||'Игрок'}),{qos:1});
+    const invPayload=JSON.stringify({room,by:deviceId,nick:P.nick||'Игрок'});
+    for(const item of mmClients){
+      try{
+        item.cl.publish(mmTopic,'',{retain:true,qos:1});
+        item.cl.publish('shahkk_mm_inv_v9/'+waiting.ticket,invPayload,{qos:1});
+      }catch(e){}
+    }
     setTimeout(()=>{
       const rCopy=room;
       stopMatchmaking(true);
       S.side='r';save();
       toast('Соперник найден! Старт игры');
-      online(rCopy,false);
+      online(rCopy,false,true);
     },380);
-    return;
+  };
+
+  const acceptInvite=(inv)=>{
+    if(matched||!mmActive)return;
+    matched=true;
+    $('mmStatusTxt').textContent='Соперник найден: '+(inv.nick||'Игрок')+'!';
+    const rCopy=inv.room;
+    stopMatchmaking(true);
+    S.side='r';save();
+    toast('Соперник найден! Старт игры');
+    online(rCopy,true,true);
+  };
+
+  for(const item of mmClients){
+    item.cl.subscribe(invTopic,{qos:1});
+    item.cl.subscribe(mmTopic,{qos:0});
+    item.cl.on('message',(t,p)=>{
+      if(!mmActive||matched)return;
+      const s=decodeMqtt(p).trim();
+      if(!s)return;
+      if(t===invTopic){
+        try{const inv=JSON.parse(s);if(inv&&inv.room)acceptInvite(inv);}catch(e){}
+        return;
+      }
+      if(t===mmTopic){
+        try{
+          const o=JSON.parse(s);
+          if(o&&o.ticket&&o.ticket!==mmTicket&&o.dev!==deviceId&&(Date.now()-(o.ts||0))<45000){
+            if(mmTicket>o.ticket)claimMatch(o,item.idx);
+          }
+        }catch(e){}
+      }
+    });
   }
 
-  // Step 2: Nobody waiting yet -> publish ourselves to the queue and wait for an invite!
   const publishTicket=()=>{
-    if(!mmActive||!mmClient)return;
-    mmClient.publish(mmTopic,JSON.stringify({ticket:mmTicket,dev:deviceId,nick:P.nick||'Игрок',ts:Date.now()}),{retain:true,qos:0});
+    if(!mmActive||matched)return;
+    const payload=JSON.stringify({ticket:mmTicket,dev:deviceId,nick:P.nick||'Игрок',ts:Date.now()});
+    for(const item of mmClients){
+      try{if(item.cl.connected)item.cl.publish(mmTopic,payload,{retain:true,qos:0});}catch(e){}
+    }
   };
-  cl.subscribe(invTopic);
-  cl.on('message',(t,p)=>{
-    if(!mmActive||t!==invTopic)return;
-    try{
-      const inv=JSON.parse(decodeMqtt(p));
-      if(inv&&inv.room){
-        $('mmStatusTxt').textContent='Соперник найден: '+(inv.nick||'Игрок')+'!';
-        const rCopy=inv.room;
-        stopMatchmaking(true);
-        S.side='r';save();
-        toast('Соперник найден! Старт игры');
-        online(rCopy,true);
-      }
-    }catch(e){}
-  });
-  publishTicket();
-  mmRefreshInt=setInterval(publishTicket,8000);
+  setTimeout(publishTicket,900);
+  mmRefreshInt=setInterval(publishTicket,7000);
 }
 
 // Matchmaking buttons
@@ -6253,7 +6336,7 @@ if(!P.isDev){
   if(_bn&&banList[_bn]&&banList[_bn].banned){myBanInfo=banList[_bn];showBanLockout(myBanInfo);}
 }
 setTimeout(async()=>{await ensureBgControl(false);await checkMyBanStatus(false);publishPlayerPresence();},700);
-try{const R=JSON.parse(localStorage.getItem('chessroom'));if(R&&G&&G.mode=='net')online(R.c,R.h)}catch(e){}
+try{const R=JSON.parse(localStorage.getItem('chessroom'));if(R&&G&&G.mode=='net'&&!G.over&&!myBanInfo)online(R.c,R.h,false)}catch(e){}
 </script>
 </body>
 </html>

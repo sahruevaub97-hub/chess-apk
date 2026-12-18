@@ -8,14 +8,16 @@ android {
 
     defaultConfig {
         applicationId "com.chess.mobile"
-        minSdk 23
+        minSdk 24
         targetSdk 34
-        versionCode 15
-        versionName "14.0"
+        versionCode 16
+        versionName "15.1"
     }
 
     buildTypes {
-        release { minifyEnabled false }
+        release {
+            minifyEnabled false
+        }
     }
 
     compileOptions {
@@ -25,5 +27,6 @@ android {
 }
 
 dependencies {
+    implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.webkit:webkit:1.11.0'
 }
