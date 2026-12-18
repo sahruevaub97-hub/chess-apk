@@ -85,7 +85,7 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (webView != null) {
-            webView.evaluateJavascript("window.handleAndroidBack ? window.handleAndroidBack() : 0", val -> {
+            webView.evaluateJavascript("(window.onAndroidBack ? window.onAndroidBack() : (window.handleAndroidBack ? window.handleAndroidBack() : 0))", val -> {
                 if (!"1".equals(val) && !"true".equals(val)) {
                     runOnUiThread(() -> MainActivity.super.onBackPressed());
                 }

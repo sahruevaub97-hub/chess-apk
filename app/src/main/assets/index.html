@@ -877,16 +877,16 @@ button{border:0;cursor:pointer;background:none}
 
 /* ================= V10: COACH BURMALDASIK, COACH GAME & ELO SLIDER ================= */
 .coach-switch{
-  display:inline-flex;gap:4px;background:rgba(0,0,0,.35);
+  display:flex;flex-wrap:wrap;gap:3px;background:rgba(0,0,0,.35);
   padding:3px;border-radius:9px;margin-bottom:6px;border:1px solid var(--bd-col);
 }
 .coach-sw-btn{
-  padding:4px 9px;border-radius:7px;font-size:11px;font-weight:800;
+  padding:4px 7px;border-radius:7px;font-size:10.5px;font-weight:800;
   color:var(--tx2);transition:background .12s, color .12s;
 }
 .coach-sw-btn.on{background:var(--ac);color:#fff}
 
-.coach-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.coach-pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .coach-pick-card{
   display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;
   padding:11px 8px;border-radius:14px;background:var(--card);
@@ -1193,6 +1193,115 @@ select.inp{appearance:auto}
   z-index:50;transition:transform .2s ease-out;white-space:nowrap;will-change:transform;
 }
 #toast.show{transform:translate3d(-50%,0,0)}
+
+/* ================= V16: BOTTOM HOTBAR, UNIFIED MENU & THEMES/PIECES ================= */
+.screen.has-hotbar{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+#appHotbar{
+  position:fixed;left:0;right:0;bottom:0;z-index:25;
+  display:none;grid-template-columns:repeat(5,1fr);
+  background:#211f1c;border-top:1px solid rgba(255,255,255,.09);
+  padding:5px 4px calc(6px + env(safe-area-inset-bottom));
+  box-shadow:0 -4px 18px rgba(0,0,0,.38);
+}
+#appHotbar.show{display:grid}
+.hb-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:3px 2px;color:#9e9b96;font-size:10.5px;font-weight:700;
+  transition:color .14s, transform .1s;
+}
+.hb-btn svg{width:22px;height:22px;display:block}
+.hb-btn.on{color:var(--ac)}
+.hb-btn:active{transform:scale(.92)}
+
+/* Unified "Ещё" Menu */
+.more-hero{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#2a2824,#3a3733);
+  border:1px solid var(--bd-col);border-radius:16px;padding:12px 14px;
+  cursor:pointer;
+}
+.more-hero:active{transform:scale(.985)}
+.more-hero-ava{
+  width:52px;height:52px;border-radius:13px;overflow:hidden;flex-shrink:0;
+  border:2px solid var(--ac);background:#1c1b19;
+}
+.more-hero-ava img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.more-hero-meta{flex:1;min-width:0}
+.more-hero-meta b{display:block;font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more-hero-meta span{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
+.more-sec-ttl{
+  font-size:12.5px;font-weight:900;color:var(--tx2);
+  text-transform:uppercase;letter-spacing:.04em;
+  margin:6px 2px -4px;
+}
+.more-list{
+  background:var(--bg2);border:1px solid var(--bd-col);border-radius:16px;overflow:hidden;
+}
+.more-row{
+  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+  padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06);
+  transition:background .1s;
+}
+.more-row:last-child{border-bottom:0}
+.more-row:active{background:rgba(255,255,255,.07)}
+.more-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  display:grid;place-items:center;overflow:hidden;
+}
+.more-ico img{width:100%;height:100%;object-fit:cover;display:block}
+.more-ico svg{width:20px;height:20px}
+.more-row-txt{flex:1;min-width:0}
+.more-row-txt b{display:block;font-size:15px;font-weight:800;color:var(--tx)}
+.more-row-txt span{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px}
+.more-badge{
+  font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;
+  background:rgba(129,182,76,.18);color:#b7e782;flex-shrink:0;
+}
+.more-chev{width:16px;height:16px;color:var(--tx2);opacity:.65;flex-shrink:0}
+
+/* Themes & Piece Styles Studio */
+.mini-preview-wrap{
+  border-radius:14px;overflow:hidden;border:2px solid var(--bd-col);
+  display:grid;grid-template-columns:repeat(6,1fr);aspect-ratio:6/2;width:100%;
+  box-shadow:0 6px 18px rgba(0,0,0,.32);
+}
+.mini-sq{display:grid;place-items:center;background:var(--l)}
+.mini-sq.d{background:var(--dk)}
+.mini-sq img{width:86%;height:86%;object-fit:contain;display:block}
+.pstyle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.pstyle-card{
+  display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;
+  background:var(--card);border:2px solid transparent;text-align:left;
+}
+.pstyle-card.on{border-color:var(--ac);background:rgba(129,182,76,.16)}
+.pstyle-prev{
+  width:46px;height:36px;border-radius:9px;background:var(--dk);
+  display:flex;align-items:center;justify-content:center;gap:1px;padding:2px;flex-shrink:0;
+}
+.pstyle-prev img{width:21px;height:21px;object-fit:contain}
+.pstyle-card b{display:block;font-size:13px;font-weight:800;line-height:1.15}
+.pstyle-card span{display:block;font-size:10.5px;color:var(--tx2);margin-top:2px}
+.btheme-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.btheme-btn{
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:7px 5px;
+  border-radius:12px;background:var(--card);border:2px solid transparent;
+}
+.btheme-btn.on{border-color:var(--ac);background:rgba(129,182,76,.16)}
+.btheme-sw{
+  width:42px;height:42px;border-radius:8px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;
+  border:1px solid rgba(255,255,255,.15);
+}
+.btheme-btn span{font-size:11px;font-weight:800;color:var(--tx);text-align:center}
+.anim-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.anim-chip{
+  padding:9px 10px;border-radius:11px;background:var(--card);
+  border:2px solid transparent;text-align:left;
+}
+.anim-chip.on{border-color:var(--ac);background:rgba(129,182,76,.16)}
+.anim-chip b{display:block;font-size:13px;font-weight:800}
+.anim-chip span{display:block;font-size:10.5px;color:var(--tx2);margin-top:1px}
+
 </style>
 </head>
 <body>
@@ -1206,7 +1315,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v15.1</span>
+    <span class="elo-pill">v16.0</span>
   </header>
 
   <div class="scroll-body">
@@ -1261,7 +1370,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 1: HOME LOBBY ==================== -->
-<section class="screen" id="scr-home">
+<section class="screen has-hotbar" id="scr-home">
   <header class="topbar">
     <div class="brand">
       <div class="brand-logo">
@@ -1300,7 +1409,8 @@ select.inp{appearance:auto}
       <div class="billy-hero-txt">
         <div class="coach-switch" id="homeCoachSwitch">
           <button class="coach-sw-btn on" data-cid="burmaldasik">Бурмалдасик</button>
-          <button class="coach-sw-btn" data-cid="tamaev">Асхаб Тамаев</button>
+          <button class="coach-sw-btn" data-cid="tamaev">Тамаев</button>
+          <button class="coach-sw-btn" data-cid="mikhail">Михаил</button>
         </div>
         <h2 id="homeCoachName">Тренер Бурмалдасик</h2>
         <p id="homeBillySub">«Первый ход, окей! Погнали катать!»</p>
@@ -1399,7 +1509,7 @@ select.inp{appearance:auto}
         <div class="mode-ico" style="padding:0;overflow:hidden"><img id="goCoachIco" src="coach/burmaldasik_px.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
         <div class="mode-meta">
           <b>Игра с тренером</b>
-          <span>Бурмалдасик или Асхаб Тамаев • ползунок ELO</span>
+          <span>Бурмалдасик, Тамаев или Михаил • ползунок ELO</span>
         </div>
         <svg class="mode-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -1434,7 +1544,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 2: SETUP / BOTS ==================== -->
-<section class="screen" id="scr-setup">
+<section class="screen has-hotbar" id="scr-setup">
   <header class="topbar">
     <button class="back-btn" id="setupBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1492,8 +1602,13 @@ select.inp{appearance:auto}
           </button>
           <button class="coach-pick-card" data-cid="tamaev">
             <img src="coach/tamaev_px.jpg" alt="Асхаб Тамаев" style="image-rendering:pixelated">
-            <b>Асхаб Тамаев</b>
-            <span>7 фраз • живая озвучка</span>
+            <b>Тамаев</b>
+            <span>7 фраз (RU)</span>
+          </button>
+          <button class="coach-pick-card" data-cid="mikhail">
+            <img src="coach/mikhail_px.jpg" alt="Михаил" style="image-rendering:pixelated">
+            <b>Михаил</b>
+            <span>7 фраз (RU)</span>
           </button>
         </div>
       </div>
@@ -1598,7 +1713,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 3: PUZZLES LIST ==================== -->
-<section class="screen" id="scr-puzzles">
+<section class="screen has-hotbar" id="scr-puzzles">
   <header class="topbar">
     <button class="back-btn" id="puzBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1631,7 +1746,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 4: LEARN / LESSONS ==================== -->
-<section class="screen" id="scr-learn">
+<section class="screen has-hotbar" id="scr-learn">
   <header class="topbar">
     <button class="back-btn" id="learnBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -1655,7 +1770,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 5: PROFILE & TELEGRAM VERIFICATION ==================== -->
-<section class="screen" id="scr-profile">
+<section class="screen has-hotbar" id="scr-profile">
   <header class="topbar">
     <button class="back-btn" id="profBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -2047,7 +2162,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 9: GLOBAL LEADERBOARD (TOP-20) ==================== -->
-<section class="screen" id="scr-top">
+<section class="screen has-hotbar" id="scr-top">
   <header class="topbar">
     <button class="back-btn" id="topBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -2070,7 +2185,7 @@ select.inp{appearance:auto}
 </section>
 
 <!-- ==================== SCREEN 10: GAME ARCHIVE (LAST 20 GAMES) ==================== -->
-<section class="screen" id="scr-archive">
+<section class="screen has-hotbar" id="scr-archive">
   <header class="topbar">
     <button class="back-btn" id="archBack">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -2181,7 +2296,7 @@ select.inp{appearance:auto}
 <div id="toast"></div>
 
 <!-- ==================== SCREEN 8: REDESIGNED FULL-SCREEN SETTINGS ==================== -->
-<section class="screen" id="scr-settings">
+<section class="screen has-hotbar" id="scr-settings">
   <header class="topbar">
     <button class="back-btn" id="bClose">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -2194,6 +2309,28 @@ select.inp{appearance:auto}
   <div class="set-seg" id="tabs"></div>
 
   <div class="set-scroll">
+    <div id="themesPane" style="display:none;flex-direction:column;gap:12px">
+      <div class="card-box">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <b style="font-size:15px">Предпросмотр доски и фигур</b>
+          <span id="curStyleLabel" class="elo-pill" style="font-size:11px">Классика</span>
+        </div>
+        <div class="mini-preview-wrap" id="themeMiniBoard"></div>
+      </div>
+      <div class="card-box">
+        <b style="font-size:15px">Стиль шахматных фигур (10 наборов)</b>
+        <div class="pstyle-grid" id="pieceStyleGrid"></div>
+      </div>
+      <div class="card-box">
+        <b style="font-size:15px">Цветовая тема доски (8 тем)</b>
+        <div class="btheme-grid" id="boardThemeGrid"></div>
+      </div>
+      <div class="card-box">
+        <b style="font-size:15px">Плавность движения фигур</b>
+        <div class="anim-chips" id="animSpeedGrid"></div>
+      </div>
+    </div>
+
     <div id="opts" style="display:flex;flex-direction:column;gap:12px"></div>
 
     <div id="voicePane" style="display:none;flex-direction:column;gap:12px">
@@ -2208,7 +2345,12 @@ select.inp{appearance:auto}
           </button>
           <button class="coach-pick-card" data-cid="tamaev">
             <img src="coach/tamaev_px.jpg" alt="Асхаб Тамаев" style="width:62px;height:62px;image-rendering:pixelated">
-            <b>Асхаб Тамаев</b>
+            <b>Тамаев</b>
+            <span>7 фраз (RU)</span>
+          </button>
+          <button class="coach-pick-card" data-cid="mikhail">
+            <img src="coach/mikhail_px.jpg" alt="Михаил" style="width:62px;height:62px;image-rendering:pixelated">
+            <b>Михаил</b>
             <span>7 фраз (RU)</span>
           </button>
         </div>
@@ -2248,6 +2390,141 @@ select.inp{appearance:auto}
     </div>
   </div>
 </section>
+
+
+<!-- ==================== SCREEN 9: UNIFIED "ЕЩЁ" MENU (V16) ==================== -->
+<section class="screen has-hotbar" id="scr-more">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo"><img src="coach/billy_alt_ava.jpg" alt="Шахматы"></div>
+      <span>Меню</span>
+    </div>
+    <div class="top-right">
+      <span class="elo-pill">v16.0</span>
+      <button class="icon-btn" id="moreDevKeyBtn" aria-label="DEV" title="Аккаунт Создателя">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="scroll-body">
+    <div class="more-hero" id="moreProfHero">
+      <div class="more-hero-ava" id="moreHeroFrame"><img id="moreHeroAva" src="avatars/k1.jpg" alt=""></div>
+      <div class="more-hero-meta">
+        <b id="moreHeroNick">Игрок</b>
+        <span id="moreHeroSub">800 ELO • Новичок • 0 партий</span>
+      </div>
+      <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="more-sec-ttl">Учётная запись</div>
+    <div class="more-list">
+      <button class="more-row" id="mRowProfile">
+        <div class="more-ico" style="background:#3a3733"><img id="moreRowAva" src="avatars/k1.jpg" alt="" style="image-rendering:pixelated"></div>
+        <div class="more-row-txt"><b>Профиль и аватары</b><span>Ник, страна, своё фото, верификация</span></div>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowStats">
+        <div class="more-ico" style="background:rgba(56,189,248,.18);color:#38bdf8">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="12" width="4" height="8" rx="1.2"/><rect x="10" y="7" width="4" height="13" rx="1.2"/><rect x="16" y="4" width="4" height="16" rx="1.2"/></svg>
+        </div>
+        <div class="more-row-txt"><b>Статистика и ТОП-20</b><span>Рейтинг ELO, лига и рекорды Штурма</span></div>
+        <span class="more-badge" id="mBadgeElo">800</span>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowAchs">
+        <div class="more-ico" style="background:rgba(250,204,21,.2);color:#facc15">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="more-row-txt"><b>Награды и рамки</b><span>Ачивки и светящиеся рамки аватара</span></div>
+        <span class="more-badge" id="mBadgeAchs">0/8</span>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowDev" style="display:none">
+        <div class="more-ico" style="background:rgba(250,204,21,.24);color:#facc15">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/></svg>
+        </div>
+        <div class="more-row-txt"><b id="mRowDevTitle">Панель Создателя (DEV)</b><span>Баны, радар, новости, роли и стиль</span></div>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="more-sec-ttl">Оформление и тренеры</div>
+    <div class="more-list">
+      <button class="more-row" id="mRowThemes">
+        <div class="more-ico" style="background:rgba(129,182,76,.22);color:#9ae05c">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="1.5" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg>
+        </div>
+        <div class="more-row-txt"><b>Темы и стили фигур</b><span>10 наборов фигур, 8 досок и плавность</span></div>
+        <span class="more-badge" id="mBadgeStyle">Классика</span>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowCoaches">
+        <div class="more-ico" style="background:#3a3733"><img id="moreCoachAva" src="coach/burmaldasik_px.jpg" alt="" style="image-rendering:pixelated"></div>
+        <div class="more-row-txt"><b>Тренеры и озвучка</b><span>Бурмалдасик, Тамаев, Михаил • фразы</span></div>
+        <span class="more-badge" id="mBadgeCoach">Бурмалдасик</span>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowSettings">
+        <div class="more-ico" style="background:rgba(186,183,178,.18);color:#d6d3cd">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div class="more-row-txt"><b>Настройки игры и звука</b><span>Звук доски, подсказки, управление</span></div>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <div class="more-sec-ttl">Инструменты и поддержка</div>
+    <div class="more-list">
+      <button class="more-row" id="mRowArchive">
+        <div class="more-ico" style="background:rgba(38,194,163,.18);color:#26c2a3">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <div class="more-row-txt"><b>Архив и разбор партий</b><span>История последних 20 сыгранных игр</span></div>
+        <span class="more-badge" id="mBadgeArch">0 игр</span>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowSystem">
+        <div class="more-ico" style="background:rgba(168,85,247,.18);color:#c084fc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="6" rx="2"/><rect x="2" y="14" width="20" height="6" rx="2"/><circle cx="6" cy="7" r="1" fill="currentColor"/><circle cx="6" cy="17" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="more-row-txt"><b>FEN / PGN и свой сервер</b><span>Импорт позиций, VPS MQTT, сброс</span></div>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+      <button class="more-row" id="mRowSupport">
+        <div class="more-ico" style="background:rgba(129,182,76,.22);color:#81b64c">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-2h2zm1.07-7.75l-.9.92A3.4 3.4 0 0 0 12.5 13h-2v-.5a4 4 0 0 1 1.17-2.83l1.24-1.26A2 2 0 0 0 13.5 7a1.5 1.5 0 0 0-3 0h-2a3.5 3.5 0 0 1 7 0 3.18 3.18 0 0 1-.43 2.25z"/></svg>
+        </div>
+        <div class="more-row-txt"><b>Служба поддержки</b><span>Помощь, идеи и разбан в Telegram</span></div>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL BOTTOM HOTBAR (V16) -->
+<nav id="appHotbar" aria-label="Навигация">
+  <button class="hb-btn on" data-nav="home">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a3.2 3.2 0 0 0-2.1 5.6c-.8.7-1.4 1.7-1.4 2.9 0 1.1.5 2 1.2 2.6L7.5 19H6v2h12v-2h-1.5l-2.2-4.9c.7-.6 1.2-1.5 1.2-2.6 0-1.2-.6-2.2-1.4-2.9A3.2 3.2 0 0 0 12 3z"/></svg>
+    <span>Главная</span>
+  </button>
+  <button class="hb-btn" data-nav="puzzles">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
+    <span>Задачи</span>
+  </button>
+  <button class="hb-btn" data-nav="learn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
+    <span>Учёба</span>
+  </button>
+  <button class="hb-btn" data-nav="top">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+    <span>Лидеры</span>
+  </button>
+  <button class="hb-btn" data-nav="more">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2.2H3V6zm0 4.9h18v2.2H3v-2.2zm0 4.9h18V18H3v-2.2z"/></svg>
+    <span>Ещё</span>
+  </button>
+</nav>
 
 <!-- MATCHMAKING SEARCH RADAR MODAL -->
 <div id="mmModal">
@@ -2383,6 +2660,26 @@ const COACHES={
       proigral: {s:8.03, d:1.18, ru:'«Прикинь, я проиграл...»',lbl:'Прикинь, я проиграл',   when:'Тренер проиграл'},
       shah:     {s:9.28, d:1.25, ru:'«Шах, да это!»',          lbl:'Шах, да это',           when:'Мы поставили тренеру шах'}
     }
+  },
+  mikhail:{
+    id:'mikhail',
+    name:'Михаил',
+    genName:'Михаилом',
+    title:'ТРЕНЕР МИХАИЛ',
+    card:'coach/mikhail_px.jpg',
+    ava:'coach/mikhail_px.jpg',
+    mp3:'voice/mikhail_voice.m4a',
+    greet:'«Не гони, родной! Погнали играть!»',
+    keys:['first','eat','shah','blunder_eat','we_eat','prospal','lose'],
+    clips:{
+      eat:         {s:0.00,  d:1.42, ru:'«Йей! Забрал фигуру!»',        lbl:'Тренер съел фигуру',  when:'Михаил съедает твою фигуру'},
+      shah:        {s:2.02,  d:1.43, ru:'«Oh, shit! Шах тебе!»',        lbl:'Михаил ставит шах',   when:'Михаил ставит тебе шах'},
+      blunder_eat: {s:4.18,  d:2.71, ru:'«Суба, братик мой, субашич!»', lbl:'Зевнул фигуру',       when:'Ты зевнул фигуру, а он её съел'},
+      lose:        {s:7.55,  d:3.92, ru:'«Как я вообще проиграл?!»',    lbl:'Михаил проиграл',     when:'Тренер проигрывает партию'},
+      we_eat:      {s:12.03, d:2.22, ru:'«Аааа! Мою фигуру съел!»',     lbl:'Мы съели фигуру',     when:'Ты съедаешь фигуру Михаила'},
+      first:       {s:14.77, d:1.30, ru:'«Не гони, родной!»',           lbl:'Не гони, родной',     when:'Самый первый ход партии'},
+      prospal:     {s:16.86, d:2.55, ru:'«А?! Проспал фигуру!»',        lbl:'Михаил проспал',      when:'Михаил проспал фигуру'}
+    }
   }
 };
 
@@ -2400,7 +2697,7 @@ const coachBufs={},coachLoadFlag={};
 let curCoachSrc=null,voicePlaySeq=0;
 let lastCoachLine={cid:'burmaldasik',clipKey:'first',ru:COACHES.burmaldasik.greet};
 let coachRot={burmEat:0,burmBad:0,burmLose:0,preview:0};
-let lastVoicePly=-1,lastPoherPly=-9,lastGoodCallMove=-9;
+let lastVoicePly=-1,lastPoherPly=-9,lastGoodCallMove=-9,lastHumanHungSq=-1,lastHumanHungPly=-9,lastHumanBlunderPly=-9;
 
 function preloadCoachVoice(cid){
   const co=COACHES[cid];if(!co||coachBufs[cid]||coachLoadFlag[cid])return;
@@ -2415,6 +2712,7 @@ function preloadCoachVoice(cid){
 function preloadAllCoaches(){
   preloadCoachVoice('burmaldasik');
   preloadCoachVoice('tamaev');
+  preloadCoachVoice('mikhail');
 }
 
 function stopCoachAudio(){
@@ -2483,6 +2781,8 @@ function speakCoachEvent(ev,customRu=null,isBril=false){
     if(cid==='burmaldasik'){
       const k=['epeny','bot'][coachRot.burmBad++%2];
       coachSpeak(cid,k,customRu||co.clips[k].ru,false);
+    }else if(cid==='mikhail'){
+      coachSpeak(cid,'blunder_eat',customRu||co.clips.blunder_eat.ru,false);
     }else{
       coachSpeak(cid,'chobylo',customRu||co.clips.chobylo.ru,false);
     }
@@ -2490,6 +2790,7 @@ function speakCoachEvent(ev,customRu=null,isBril=false){
   }
   if(ev==='puzzle_ok'||ev==='lesson_done'){
     if(cid==='tamaev')coachSpeak(cid,'magnus',customRu||co.clips.magnus.ru,isBril);
+    else if(cid==='mikhail')coachSpeak(cid,'we_eat',customRu||co.clips.we_eat.ru,isBril);
     else coachSpeak(cid,'mashina',customRu||co.clips.mashina.ru,isBril);
     return;
   }
@@ -2658,14 +2959,148 @@ function detectOpening(moves){
   return '';
 }
 
-/* ===== ASSETS PRELOAD & CHESS.COM AUDIO ===== */
-const PIECE_SRC={
+/* ===== V16: 10 PIECE STYLES, 8 BOARD THEMES & VIDEO MOVE AUDIO ===== */
+const PNG_PIECE_SRC={
   K:'pieces/wK.png',Q:'pieces/wQ.png',R:'pieces/wR.png',B:'pieces/wB.png',N:'pieces/wN.png',P:'pieces/wP.png',
   k:'pieces/bK.png',q:'pieces/bQ.png',r:'pieces/bR.png',b:'pieces/bB.png',n:'pieces/bN.png',p:'pieces/bP.png'
 };
-for(const src of Object.values(PIECE_SRC)){const im=new Image();im.src=src;}
+for(const src of Object.values(PNG_PIECE_SRC)){const im=new Image();im.src=src;}
 
-const SFX_FILES={move:'sfx/move.wav',cap:'sfx/capture.wav',castle:'sfx/castle.wav',check:'sfx/check.wav',promo:'sfx/promote.wav',notify:'sfx/notify.wav',brilliant:'sfx/brilliant.wav'};
+const PIECE_STYLES=[
+  {id:'classic',    name:'Классика',      sub:'Оригинальные PNG',     geom:'png'},
+  {id:'neo',        name:'Neo',           sub:'Современный плоский',  geom:'neo',    wf:'#ffffff', ws:'#22201d', wd:'#d4d0c8', bf:'#35322e', bs:'#121110', bd:'#b8b4ad'},
+  {id:'wood',       name:'Дерево',        sub:'Дуб и тёмный орех',    geom:'staunt', wf:'#f3d5a5', ws:'#5e3a1a', wd:'#c79a5b', bf:'#6b3e22', bs:'#291408', bd:'#d9ae77'},
+  {id:'pixel',      name:'Пиксель 8-bit', sub:'Ретро пиксель-арт',    geom:'pixel',  wf:'#f8fafc', ws:'#1e293b', wd:'#cbd5e1', bf:'#334155', bs:'#020617', bd:'#94a3b8'},
+  {id:'neon',       name:'Кибер-Неон',    sub:'Циан и пурпур',        geom:'neo',    wf:'#0e2f38', ws:'#22d3ee', wd:'#67e8f9', bf:'#2d0e36', bs:'#e879f9', bd:'#f0abfc', glow:true},
+  {id:'royal',      name:'Королевский',   sub:'Золото и обсидиан',    geom:'staunt', wf:'#fde047', ws:'#713f12', wd:'#ca8a04', bf:'#1e1b24', bs:'#f59e0b', bd:'#fbbf24'},
+  {id:'glass',      name:'Хрусталь',      sub:'Лёд и изумруд',        geom:'neo',    wf:'#bae6fd', ws:'#0369a1', wd:'#e0f2fe', bf:'#065f46', bs:'#34d399', bd:'#6ee7b7'},
+  {id:'minimal',    name:'Минимализм',    sub:'Чистая геометрия',     geom:'min',    wf:'#f5f5f4', ws:'#1c1917', wd:'#a8a29e', bf:'#1c1917', bs:'#0c0a09', bd:'#e7e5e4'},
+  {id:'tournament', name:'Турнирный',     sub:'Строгая гравюра',      geom:'staunt', wf:'#fafafa', ws:'#111111', wd:'#333333', bf:'#18181b', bs:'#000000', bd:'#f4f4f5'},
+  {id:'crimson',    name:'Рубин',         sub:'Платина и рубин',      geom:'neo',    wf:'#e2e8f0', ws:'#334155', wd:'#94a3b8', bf:'#991b1b', bs:'#450a0a', bd:'#fca5a5'}
+];
+
+const BOARD_THEMES=[
+  {id:'green',  name:'Зелёная',  l:'#ebecd0', dk:'#739552', ll:'#f5f682', ld:'#b9ca43', sl:'#f6f669', sd:'#bbcb2b'},
+  {id:'wood',   name:'Орех',     l:'#f0d9b5', dk:'#b58863', ll:'#f7ec74', ld:'#d6b94c', sl:'#fae85b', sd:'#ceb03b'},
+  {id:'blue',   name:'Синяя',    l:'#dee3e6', dk:'#4b7399', ll:'#9bc7f2', ld:'#5d96cf', sl:'#7fb8f0', sd:'#4a85bf'},
+  {id:'purple', name:'Неон',     l:'#e5dcf5', dk:'#6c4b9e', ll:'#c4b5fd', ld:'#8b5cf6', sl:'#d8b4fe', sd:'#7c3aed'},
+  {id:'marble', name:'Мрамор',   l:'#eef1f4', dk:'#7d8796', ll:'#cde3ff', ld:'#7ca6d6', sl:'#b5d5ff', sd:'#6993c7'},
+  {id:'walnut', name:'Махагон',  l:'#ead4bd', dk:'#8c4738', ll:'#f7cf78', ld:'#c47e45', sl:'#f5c258', sd:'#b86f34'},
+  {id:'dark',   name:'Графит',   l:'#63666a', dk:'#383a3d', ll:'#9ca85c', ld:'#6d783d', sl:'#adb85e', sd:'#7c883c'},
+  {id:'sand',   name:'Песок',    l:'#f4ead5', dk:'#c4a473', ll:'#f9e67a', ld:'#d8be52', sl:'#f7dc5c', sd:'#cca93a'}
+];
+
+const ANIM_SPEEDS=[
+  {id:'smooth', name:'Плавно (как в видео)', sub:'420 мс • мягкое скольжение', ms:420},
+  {id:'slow',   name:'Неспешно',             sub:'540 мс • кинематографично',  ms:540},
+  {id:'fast',   name:'Быстро',               sub:'220 мс • для пули и блица',  ms:220},
+  {id:'none',   name:'Мгновенно',            sub:'0 мс • без анимации',        ms:0}
+];
+
+function buildSvgPieceDataUri(st, code){
+  const isW=(code===code.toUpperCase());
+  const k=code.toLowerCase();
+  const f=isW?st.wf:st.bf, s=isW?st.ws:st.bs, d=isW?st.wd:st.bd;
+  const sw=st.glow?2.4:2.2;
+  const filt=st.glow?`<defs><filter id="gl"><feDropShadow dx="0" dy="0" stdDeviation="2.1" flood-color="${s}"/></filter></defs>`:'';
+  const gAttr=st.glow?' filter="url(#gl)"':'';
+  if(st.geom==='pixel'){
+    const PX={
+      p:['0000000000000000','0000001111000000','0000012222100000','0000012222100000','0000001221000000','0000012222100000','0000001221000000','0000001221000000','0000012222100000','0000122222210000','0000122222210000','0001222222221000','0001111111111000','0012222222222100','0011111111111100','0000000000000000'],
+      r:['0000000000000000','0011101111011100','0012101221012100','0012111221112100','0012222222222100','0001222222221000','0000122222210000','0000122222210000','0000122222210000','0000122222210000','0001222222221000','0001222222221000','0011111111111100','0012222222222100','0011111111111100','0000000000000000'],
+      n:['0000000000000000','0000001111000000','0000012222100000','0000122122210000','0001222222221000','0012222222221000','0012211222221000','0001101222210000','0000012222210000','0000122222210000','0001222222210000','0001222222221000','0011111111111100','0012222222222100','0011111111111100','0000000000000000'],
+      b:['0000000110000000','0000001221000000','0000012222100000','0000122112210000','0000122222210000','0000122112210000','0000012222100000','0000001221000000','0000012222100000','0000012222100000','0000122222210000','0001222222221000','0011111111111100','0012222222222100','0011111111111100','0000000000000000'],
+      q:['0000000110000000','0010001221000100','0121012222101210','0012112222112100','0012222222222100','0001222222221000','0001222222221000','0000122222210000','0000122222210000','0001222222221000','0001222222221000','0011111111111100','0012222222222100','0012222222222100','0011111111111100','0000000000000000'],
+      k:['0000000110000000','0000001221000000','0000011221100000','0000000110000000','0001111111111000','0012222112222100','0012222222222100','0012222222222100','0001222222221000','0000122222210000','0001222222221000','0011111111111100','0012222222222100','0012222222222100','0011111111111100','0000000000000000']
+    };
+    const grid=PX[k];
+    let rects='';
+    for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+      const c=grid[y][x];
+      if(c==='1')rects+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${s}"/>`;
+      else if(c==='2')rects+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${f}"/>`;
+    }
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">${rects}</svg>`;
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  }
+  if(st.geom==='min'){
+    const MIN={
+      p:`<circle cx="22.5" cy="14" r="5.2"/><path d="M13 38h19l-4-16H17z"/><rect x="10" y="36" width="25" height="4" rx="2"/>`,
+      r:`<path d="M11 10h5v4h4v-4h5v4h4v-4h5v8H11z"/><rect x="14" y="18" width="17" height="15"/><rect x="10" y="34" width="25" height="6" rx="2"/>`,
+      n:`<path d="M14 36V20l-4 1 3-9 9-4 7 4 4 11-5 13z"/><rect x="10" y="35" width="25" height="5" rx="2"/><circle cx="19" cy="15" r="1.6" fill="${d}" stroke="none"/>`,
+      b:`<circle cx="22.5" cy="8.5" r="2.8"/><path d="M22.5 11.5L13 24l3 11h13l3-11z"/><line x1="22.5" y1="16" x2="22.5" y2="23" stroke="${d}" stroke-width="2"/><rect x="10" y="35" width="25" height="5" rx="2"/>`,
+      q:`<path d="M9 14l6 12 7.5-15L30 26l6-12-3 21H12z"/><circle cx="9" cy="12" r="2.2"/><circle cx="22.5" cy="9" r="2.4"/><circle cx="36" cy="12" r="2.2"/><rect x="10" y="35" width="25" height="5" rx="2"/>`,
+      k:`<path d="M22.5 5v9M18 9h9" stroke="${s}" stroke-width="3" stroke-linecap="round"/><path d="M12 18c0-4 6-4 10.5 1 4.5-5 10.5-5 10.5-1 0 6-3 12-4 17H16c-1-5-4-11-4-17z"/><rect x="10" y="35" width="25" height="5" rx="2"/>`
+    };
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">${filt}<g fill="${f}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round"${gAttr}>${MIN[k]}</g></svg>`;
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  }
+  if(st.geom==='neo'){
+    const NEO={
+      p:`<circle cx="22.5" cy="13" r="5.5"/><path d="M16 20c0-1.5 13-1.5 13 0l-2 3 4 11H14l4-11z"/><rect x="10" y="34" width="25" height="5.5" rx="2.5"/>`,
+      r:`<path d="M11 9h5v4h4V9h5v4h4V9h5v7l-3 3v14l3 3v3H11v-3l3-3V19l-3-3z"/><line x1="14" y1="19" x2="31" y2="19" stroke="${d}" stroke-width="1.8"/><line x1="14" y1="33" x2="31" y2="33" stroke="${d}" stroke-width="1.8"/>`,
+      n:`<path d="M13 39h20v-4H13zm2-4c1-6 4-9 6-12-3 1-6 2-8 1-1-1 0-4 2-6l-2-1 5-6c3-2 7-2 10 0 4 3 6 8 6 15 0 4-1 7-2 9z"/><circle cx="19.5" cy="15.5" r="1.5" fill="${d}" stroke="none"/>`,
+      b:`<circle cx="22.5" cy="8.5" r="2.7"/><path d="M22.5 11.5c-5.5 3.5-8.5 8.5-7 15.5h14c1.5-7-1.5-12-7-15.5z"/><path d="M14 27h17l-1.5 6H15.5z"/><rect x="10" y="34" width="25" height="5.5" rx="2.5"/><path d="M22.5 16v6M19.5 19h6" stroke="${d}" stroke-width="2" stroke-linecap="round"/>`,
+      q:`<circle cx="8.5" cy="13" r="2.4"/><circle cx="15" cy="10" r="2.4"/><circle cx="22.5" cy="8.5" r="2.6"/><circle cx="30" cy="10" r="2.4"/><circle cx="36.5" cy="13" r="2.4"/><path d="M10 16l5 11 0-14 7.5 13L30 13v14l5-11-3 17H13z"/><rect x="10.5" y="34" width="24" height="5.5" rx="2.5"/>`,
+      k:`<path d="M22.5 5v8M18.5 8.5h8" stroke="${s}" stroke-width="2.8" stroke-linecap="round"/><path d="M22.5 14c-6-4.5-13-1-11.5 6.5 1 5 4.5 9 5.5 12.5h12c1-3.5 4.5-7.5 5.5-12.5 1.5-7.5-5.5-11-11.5-6.5z"/><line x1="22.5" y1="15" x2="22.5" y2="30" stroke="${d}" stroke-width="1.8"/><rect x="10.5" y="34" width="24" height="5.5" rx="2.5"/>`
+    };
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45">${filt}<g fill="${f}" stroke="${s}" stroke-width="${sw}" stroke-linejoin="round"${gAttr}>${NEO[k]}</g></svg>`;
+    return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+  }
+  const grad=`<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${f}"/><stop offset="100%" stop-color="${d}"/></linearGradient>`;
+  const ST_P={
+    p:`<path d="M22.5 9a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9zm-4 10c-2 2.5-3 6-3 10.5h14c0-4.5-1-8-3-10.5z"/><path d="M11 33.5c0-2 23-2 23 0v5H11z"/>`,
+    r:`<path d="M9 39h27v-3H9zm3-3v-4h21v4zm-1-22V9h4v2h5V9h5v2h5V9h4v5l-3 3v12l3 3H11l3-3V17z"/><line x1="14" y1="17" x2="31" y2="17" stroke="${s}" stroke-width="1.6"/>`,
+    n:`<path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21"/><path d="M24 18c.4 2.9-5.6 7.4-8 9-3 2-2.8 4.3-5 4-1-.9 1.4-3 0-3-1 0 .2 1.2-1 2-1 0-4 1-4-4 0-2 6-12 6-12s1.9-1.9 2-3.5c-.7-1-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.8-2 2.5-3c1 0 1 3 1 3"/><circle cx="15.5" cy="15" r="1.4" fill="${s}" stroke="none"/>`,
+    b:`<path d="M9 36c3.4-1 10.1.4 13.5-2 3.4 2.4 10.1 1 13.5 2 0 0 1.6.5 3 2-.7 1-1.6 1-3 .5-3.4-1-10.1.5-13.5-1-3.4 1.5-10.1 0-13.5 1-1.4.5-2.3.5-3-.5 1.4-1.5 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/><path d="M19.5 18h6M22.5 15v6" stroke="${s}" stroke-width="1.8" stroke-linecap="round"/>`,
+    q:`<circle cx="6" cy="12" r="2.3"/><circle cx="14" cy="9" r="2.3"/><circle cx="22.5" cy="8" r="2.5"/><circle cx="31" cy="9" r="2.3"/><circle cx="39" cy="12" r="2.3"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/>`,
+    k:`<path d="M22.5 11.6V6M20 8h5" stroke="${s}" stroke-width="2.4" stroke-linecap="round"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z"/>`
+  };
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45"><defs>${grad}</defs><g fill="url(#g)" stroke="${s}" stroke-width="1.8" stroke-linejoin="round">${ST_P[k]}</g></svg>`;
+  return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg);
+}
+
+const PIECE_STYLE_CACHE={};
+function getPieceMapForStyle(styleId){
+  const st=PIECE_STYLES.find(x=>x.id===styleId)||PIECE_STYLES[0];
+  if(st.geom==='png')return PNG_PIECE_SRC;
+  if(!PIECE_STYLE_CACHE[st.id]){
+    const m={};
+    for(const ch of ['K','Q','R','B','N','P','k','q','r','b','n','p']){
+      m[ch]=buildSvgPieceDataUri(st,ch);
+    }
+    PIECE_STYLE_CACHE[st.id]=m;
+  }
+  return PIECE_STYLE_CACHE[st.id];
+}
+
+let PIECE_SRC={...PNG_PIECE_SRC};
+function applyVisualTheme(repaintBoard=true){
+  const bt=BOARD_THEMES.find(x=>x.id===S.boardTheme)||BOARD_THEMES[0];
+  const r=document.documentElement.style;
+  r.setProperty('--l',bt.l);r.setProperty('--dk',bt.dk);
+  r.setProperty('--last-l',bt.ll);r.setProperty('--last-d',bt.ld);
+  r.setProperty('--sel-l',bt.sl);r.setProperty('--sel-d',bt.sd);
+  PIECE_SRC=getPieceMapForStyle(S.pieceStyle||'classic');
+  if(repaintBoard&&typeof cellNodes!=='undefined'&&cellNodes.length){
+    for(const n of cellNodes)n.p='';
+    if(G)render(null,false);
+  }
+}
+
+const SFX_FILES={
+  move:'sfx/move_vid.m4a',
+  move_opp:'sfx/move_opp_vid.m4a',
+  cap:'sfx/cap_vid.m4a',
+  move_fb:'sfx/move.wav',
+  cap_fb:'sfx/capture.wav',
+  castle:'sfx/castle.wav',
+  check:'sfx/check.wav',
+  promo:'sfx/promote.wav',
+  notify:'sfx/notify.wav',
+  brilliant:'sfx/brilliant.wav'
+};
+const SFX_OFFSET={move:0.032,move_opp:0.030,cap:0.030};
 let AC=null,sfxBuf={},sfxLoading=false;
 function ensureAudio(){
   if(!AC){const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return null;AC=new Ctx();}
@@ -2682,8 +3117,33 @@ function ensureAudio(){
 function snd(k){
   if(!S.sound)return;
   const c=ensureAudio();if(!c)return;
-  const buf=sfxBuf[k]||sfxBuf.move;
-  if(buf){try{const src=c.createBufferSource();src.buffer=buf;src.connect(c.destination);src.start(0)}catch(e){}}
+  let key=k;
+  let buf=sfxBuf[key];
+  if(!buf){
+    if(k==='move_opp')buf=sfxBuf.move||sfxBuf.move_fb;
+    else if(k==='move')buf=sfxBuf.move_fb;
+    else if(k==='cap')buf=sfxBuf.cap_fb||sfxBuf.move_fb;
+    else buf=sfxBuf.move||sfxBuf.move_fb;
+    key='';
+  }
+  if(buf){
+    try{
+      const src=c.createBufferSource();
+      src.buffer=buf;
+      const off=(key&&SFX_OFFSET[key]&&buf.duration>SFX_OFFSET[key]+0.05)?SFX_OFFSET[key]:0;
+      if(off>0){
+        const g=c.createGain();
+        const t0=c.currentTime;
+        g.gain.setValueAtTime(0.001,t0);
+        g.gain.linearRampToValueAtTime(1.0,t0+0.004);
+        src.connect(g).connect(c.destination);
+        src.start(t0,off);
+      }else{
+        src.connect(c.destination);
+        src.start(0);
+      }
+    }catch(e){}
+  }
 }
 addEventListener('pointerdown',()=>{if(S.sound)ensureAudio()},{passive:true});
 
@@ -2691,6 +3151,7 @@ addEventListener('pointerdown',()=>{if(S.sound)ensureAudio()},{passive:true});
 const DEF={
   mode:'ai',level:1,side:'w',time:'10+0',variant:'std',
   coachId:'burmaldasik',coachElo:1000,
+  pieceStyle:'classic',boardTheme:'green',animSpeed:'smooth',
   coachVoice:true,coachBar:true,
   coords:true,dots:true,last:true,check:true,threat:false,eval:true,
   confirm:false,autoq:false,ru:true,sound:true,vib:true,drag:true,auto:false,face:false
@@ -2781,9 +3242,9 @@ function checkAchievements(fastWin=false){
 const TIMES={'0':'Без часов','1+0':'1 мин','3+2':'3+2','5+0':'5 мин','10+0':'10 мин','15+10':'15+10','30+0':'30 мин'};
 const SET_GROUPS=[
   {title:'Тренер и Звук',items:[
-    ['coachVoice','Озвучка тренера','Живой голос Бурмалдасика или Асхаба Тамаева'],
+    ['coachVoice','Озвучка тренера','Живой голос Бурмалдасика, Тамаева или Михаила'],
     ['coachBar','Панель тренера на доске','Аватар и реплики выбранного тренера'],
-    ['sound','Звуки доски (Chess.com)','Стук фигур, взятия, шах и бриллиант !!'],
+    ['sound','Звуки доски (из видео)','Стук фигур, взятия, шах и бриллиант !!'],
     ['vib','Вибрация при ходах','Лёгкий отклик телефона при игре']
   ]},
   {title:'Доска и Подсказки',items:[
@@ -2801,7 +3262,7 @@ const SET_GROUPS=[
     ['ru','Русская нотация ходов','Кр, Ф, Л, С, К вместо английских букв']
   ]}
 ];
-const SET_TABS=['Игра','Голос','FEN / PGN'];
+const SET_TABS=['Темы','Игра','Тренеры','Система'];
 const G_={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},V={p:100,n:320,b:330,r:500,q:900,k:0},RU={k:'Кр',q:'Ф',r:'Л',b:'С',n:'К',p:'п'};
 const glyph=l=>G_[l]+'\uFE0E';
 
@@ -3836,11 +4297,43 @@ function toast(msg){
   const t=$('toast');t.textContent=msg;t.classList.add('show');
   clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2000);
 }
+const HOTBAR_SCREENS=new Set(['home','puzzles','learn','top','more','profile','settings','archive','setup']);
+function updateHotbar(name){
+  const hb=$('appHotbar');if(!hb)return;
+  const show=HOTBAR_SCREENS.has(name)&&(P.verified||P.isDev);
+  hb.classList.toggle('show',show);
+  const activeNav=(name==='profile'||name==='settings'||name==='archive'||name==='more')?'more':(name==='setup'?'home':name);
+  hb.querySelectorAll('.hb-btn').forEach(b=>b.classList.toggle('on',b.dataset.nav===activeNav));
+}
+function renderMoreMenu(){
+  const dElo=getDisplayElo(P,ST),lg=leagueForElo(dElo);
+  const acC=selectedCoach();
+  const stObj=PIECE_STYLES.find(x=>x.id===S.pieceStyle)||PIECE_STYLES[0];
+  const avaSrc=getAvatarSrc(P);
+  if($('moreHeroAva'))$('moreHeroAva').src=avaSrc;
+  if($('moreRowAva'))$('moreRowAva').src=avaSrc;
+  if($('moreHeroFrame'))$('moreHeroFrame').className='more-hero-ava '+frameClass(P.frame);
+  if($('moreHeroNick'))$('moreHeroNick').textContent=P.nick||'Игрок';
+  if($('moreHeroSub'))$('moreHeroSub').textContent=`${dElo} ELO • ${lg.name} • Партий: ${ST.played}`;
+  if($('mBadgeElo'))$('mBadgeElo').textContent=dElo+' ELO';
+  if($('mBadgeAchs'))$('mBadgeAchs').textContent=`${ST.achs.length}/${ACHIEVEMENTS.length}`;
+  if($('mBadgeStyle'))$('mBadgeStyle').textContent=stObj.name;
+  if($('mBadgeCoach'))$('mBadgeCoach').textContent=acC.name;
+  if($('moreCoachAva'))$('moreCoachAva').src=acC.ava;
+  if($('mBadgeArch'))$('mBadgeArch').textContent=`${(ST.archive||[]).length} игр`;
+  const devRow=$('mRowDev');
+  if(devRow){
+    const canAdm=hasAdminPanelAccess();
+    devRow.style.display=canAdm?'flex':'none';
+    if(canAdm&&$('mRowDevTitle'))$('mRowDevTitle').textContent=P.isDev?'Панель Создателя (DEV)':'Панель Админа';
+  }
+}
 function showScreen(name){
   if(name!=='auth'&&!P.verified&&!P.isDev){name='auth';}
   if(curScreen!==name)stopCoachAudio();
   curScreen=name;
   document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id==='scr-'+name));
+  updateHotbar(name);
   if(name==='auth')renderAuth();
   if(name==='home')renderHome();
   if(name==='setup')renderSetup();
@@ -3850,6 +4343,7 @@ function showScreen(name){
   if(name==='dev')renderDevPanel();
   if(name==='top')loadLeaderboard();
   if(name==='archive')renderArchive();
+  if(name==='more')renderMoreMenu();
   if(name==='settings')renderMenu();
   if(name==='game'){render(null,true);if(playCtx==='game'&&G)ai();}
 }
@@ -4163,13 +4657,25 @@ function move(m,fromDrag=false){
   sel=hint=pend=null;arrows=[];drawArrows();
   G.over=result();
   if(G.over){premove=null;recordStats();}
-  snd(chkNow?'check':m.p?'promo':cap?'cap':m.x=='c'?'castle':'move');
+  snd(chkNow?'check':m.p?'promo':cap?'cap':m.x=='c'?'castle':(isHumanMove?'move':'move_opp'));
   if(S.vib&&navigator.vibrate)navigator.vibrate(G.over?[50,40,90]:cap?28:12);
 
   const cid=curCoachId();
   const ply=G.moves.length;
   const capturedVal=sBefore.b[m.to]?(V[sBefore.b[m.to].toLowerCase()]||0):(m.x==='e'?100:0);
   const hungCoachPiece=isHumanMove&&cap&&capturedVal>=300&&!att(sBefore.b,m.to,other(sBefore.t));
+
+  // Track if the human just placed/blundered a piece under attack (for Mikhail rule #3)
+  if(isHumanMove){
+    const sAfter=cur();
+    const mvPc=sAfter.b[m.to];
+    const mvVal=mvPc?(V[mvPc.toLowerCase()]||0):0;
+    const oppAttacks=att(sAfter.b,m.to,sAfter.t);
+    const weDefend=att(sAfter.b,m.to,other(sAfter.t));
+    if(mvVal>=100&&oppAttacks&&(!weDefend||mvVal>=300)){
+      lastHumanHungSq=m.to;lastHumanHungPly=ply;
+    }
+  }
 
   save();render(fromDrag?null:m,true);
 
@@ -4220,9 +4726,52 @@ function move(m,fromDrag=false){
             }
           });
         }
+      }else if(cid==='mikhail'){
+        // Mikhail rules: #6 first move, #7 Mikhail slept on piece, #5 we eat Mikhail's piece
+        if(ply===1){
+          lastVoicePly=ply;
+          coachSpeak('mikhail','first');
+        }else if(hungCoachPiece&&(ply-lastPoherPly)>=2){
+          lastVoicePly=ply;lastPoherPly=ply;
+          coachSpeak('mikhail','prospal');
+        }else if(cap){
+          lastVoicePly=ply;
+          coachSpeak('mikhail','we_eat');
+        }
+        const myPly=ply;
+        askWorker('live',{s:sBefore,m}).then(d=>{
+          if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==myPly||G.over)return;
+          if(d.res.blunder)lastHumanBlunderPly=myPly;
+          if(d.res.bril&&lastVoicePly!==myPly){
+            lastVoicePly=myPly;
+            triggerBrilliantReport(mvSan);
+          }
+        });
       }
     }else if(G.mode==='coach'||G.mode==='ai'){
-      if(cap){
+      if(cid==='mikhail'){
+        // Mikhail rules: #2 Mikhail gives check, #3 we blundered & he eats it, #1 Mikhail eats piece, #7 Mikhail slept
+        const wasOurBlunder=(m.to===lastHumanHungSq&&ply===lastHumanHungPly+1)||(ply===lastHumanBlunderPly+1);
+        if(chkNow){
+          lastVoicePly=ply;
+          coachSpeak('mikhail','shah');
+        }else if(cap&&wasOurBlunder){
+          lastVoicePly=ply;
+          coachSpeak('mikhail','blunder_eat');
+        }else if(cap){
+          lastVoicePly=ply;
+          coachSpeak('mikhail','eat');
+        }else{
+          const botPly=ply;
+          askWorker('live',{s:sBefore,m}).then(d=>{
+            if(!d||!d.res||playCtx!=='game'||!G||G.moves.length!==botPly||G.over||lastVoicePly===botPly)return;
+            if(d.res.drop>15&&(botPly-lastPoherPly)>=3){
+              lastVoicePly=botPly;lastPoherPly=botPly;
+              coachSpeak('mikhail','prospal');
+            }
+          });
+        }
+      }else if(cap){
         lastVoicePly=ply;
         if(cid==='burmaldasik'){
           const eatKey=['am','havayu','sebastya'][coachRot.burmEat++%3];
@@ -4853,25 +5402,30 @@ function render(anim=null,fullBars=false){
   }
 
   if(anim){
-    const sz=board.offsetWidth/8;
-    const glideSq=(fromIdx,toIdx)=>{
-      const v=fl?63-toIdx:toIdx,u=fl?63-fromIdx:fromIdx;
-      const cell=cellNodes[v].el,img=cellNodes[v].img;
-      if(!img||!img.classList.contains('vis'))return;
-      const dx=((u&7)-(v&7))*sz,dy=((u>>3)-(v>>3))*sz;
-      const rot=(S.face&&G.mode=='two'&&s.b[toIdx]&&!white(s.b[toIdx]))?' rotate(180deg)':'';
-      if(img.getAnimations)img.getAnimations().forEach(a=>a.cancel());
-      cell.classList.add('moving');
-      const wa=img.animate([
-        {transform:`translate3d(${dx}px,${dy}px,0)${rot}`},
-        {transform:`translate3d(0,0,0)${rot}`}
-      ],{duration:280,easing:'cubic-bezier(.22,1,.36,1)'});
-      wa.onfinish=wa.oncancel=()=>cell.classList.remove('moving');
-    };
-    glideSq(anim.f,anim.to);
-    if(anim.x==='c'){
-      const lng=anim.to<anim.f;
-      glideSq(lng?anim.f-4:anim.f+3,lng?anim.f-1:anim.f+1);
+    const spObj=ANIM_SPEEDS.find(x=>x.id===S.animSpeed)||ANIM_SPEEDS[0];
+    const durMs=spObj.ms;
+    if(durMs>0){
+      const sz=board.offsetWidth/8;
+      const glideSq=(fromIdx,toIdx)=>{
+        const v=fl?63-toIdx:toIdx,u=fl?63-fromIdx:fromIdx;
+        const cell=cellNodes[v].el,img=cellNodes[v].img;
+        if(!img||!img.classList.contains('vis'))return;
+        const dx=((u&7)-(v&7))*sz,dy=((u>>3)-(v>>3))*sz;
+        const rot=(S.face&&G.mode=='two'&&s.b[toIdx]&&!white(s.b[toIdx]))?' rotate(180deg)':'';
+        if(img.getAnimations)img.getAnimations().forEach(a=>a.cancel());
+        cell.classList.add('moving');
+        const wa=img.animate([
+          {transform:`translate3d(${dx}px,${dy}px,0) scale(1.03)${rot}`,offset:0},
+          {transform:`translate3d(${(dx*0.18).toFixed(1)}px,${(dy*0.18).toFixed(1)}px,0) scale(1.06)${rot}`,offset:0.55},
+          {transform:`translate3d(0,0,0) scale(1)${rot}`,offset:1}
+        ],{duration:durMs,easing:'cubic-bezier(.22,.85,.32,1)'});
+        wa.onfinish=wa.oncancel=()=>cell.classList.remove('moving');
+      };
+      glideSq(anim.f,anim.to);
+      if(anim.x==='c'){
+        const lng=anim.to<anim.f;
+        glideSq(lng?anim.f-4:anim.f+3,lng?anim.f-1:anim.f+1);
+      }
     }
   }
 
@@ -5097,9 +5651,46 @@ function openMenu(startTab=0){
 function closeMenu(){
   if(curScreen==='settings')showScreen(prevScreenBeforeSettings||'home');
 }
+function renderThemesStudio(){
+  const stObj=PIECE_STYLES.find(x=>x.id===S.pieceStyle)||PIECE_STYLES[0];
+  if($('curStyleLabel'))$('curStyleLabel').textContent=stObj.name;
+  const previewPieces=['r','n','b','q','k','p','R','N','B','Q','K','P'];
+  if($('themeMiniBoard')){
+    $('themeMiniBoard').innerHTML=previewPieces.map((ch,idx)=>{
+      const dark=((Math.floor(idx/6)+idx)&1)===1;
+      return `<div class="mini-sq ${dark?'d':''}"><img src="${PIECE_SRC[ch]}" alt=""></div>`;
+    }).join('');
+  }
+  if($('pieceStyleGrid')){
+    $('pieceStyleGrid').innerHTML=PIECE_STYLES.map(st=>{
+      const pm=getPieceMapForStyle(st.id);
+      return `<button class="pstyle-card ${S.pieceStyle===st.id?'on':''}" data-ps="${st.id}">
+        <div class="pstyle-prev"><img src="${pm.N}" alt=""><img src="${pm.q}" alt=""></div>
+        <div><b>${st.name}</b><span>${st.sub}</span></div>
+      </button>`;
+    }).join('');
+  }
+  if($('boardThemeGrid')){
+    $('boardThemeGrid').innerHTML=BOARD_THEMES.map(bt=>`
+      <button class="btheme-btn ${S.boardTheme===bt.id?'on':''}" data-bt="${bt.id}">
+        <div class="btheme-sw">
+          <div style="background:${bt.l}"></div><div style="background:${bt.dk}"></div>
+          <div style="background:${bt.dk}"></div><div style="background:${bt.l}"></div>
+        </div>
+        <span>${bt.name}</span>
+      </button>`).join('');
+  }
+  if($('animSpeedGrid')){
+    $('animSpeedGrid').innerHTML=ANIM_SPEEDS.map(sp=>`
+      <button class="anim-chip ${(S.animSpeed||'smooth')===sp.id?'on':''}" data-as="${sp.id}">
+        <b>${sp.name}</b><span>${sp.sub}</span>
+      </button>`).join('');
+  }
+}
 function renderMenu(){
   $('tabs').innerHTML=SET_TABS.map((lbl,i)=>`<button data-t="${i}" class="${i==tab?'go':''}">${lbl}</button>`).join('');
-  if(tab===0){
+  if(tab===0)renderThemesStudio();
+  if(tab===1){
     $('opts').innerHTML=SET_GROUPS.map(gr=>`
       <div class="set-group">
         <div class="set-group-head">${gr.title}</div>
@@ -5110,10 +5701,11 @@ function renderMenu(){
           </label>`).join('')}
       </div>`).join('');
   }
-  $('opts').style.display=tab===0?'flex':'none';
-  $('voicePane').style.display=tab===1?'flex':'none';
-  $('extra').style.display=tab===2?'flex':'none';
-  if(tab===1)renderVoiceStudio();
+  $('themesPane').style.display=tab===0?'flex':'none';
+  $('opts').style.display=tab===1?'flex':'none';
+  $('voicePane').style.display=tab===2?'flex':'none';
+  $('extra').style.display=tab===3?'flex':'none';
+  if(tab===2)renderVoiceStudio();
 }
 function renderVoiceStudio(){
   const acC=selectedCoach();
@@ -5129,7 +5721,7 @@ $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t!=null){tab=+t;renderMenu()
 $('opts').oninput=e=>{const x=e.target,k=x.dataset.k;if(!k)return;S[k]=x.checked;save();render(null,true);renderHome()};
 $('bClose').onclick=closeMenu;
 $('bSetCheckBan').onclick=()=>checkMyBanStatus(true);
-$('bReset').onclick=()=>{S={...DEF};save();renderMenu();render(null,true);renderHome();toast('Настройки сброшены')};
+$('bReset').onclick=()=>{S={...DEF};applyVisualTheme(true);save();renderMenu();render(null,true);renderHome();toast('Настройки сброшены')};
 
 function copyTxt(t,msg){
   const x=$('io');if(x)x.value=t;
@@ -5275,6 +5867,8 @@ function showEnd(){
       }else if(endCid==='tamaev'){
         if(k==='lose')coachSpeak('tamaev','zasadil');
         else if(k==='win')coachSpeak('tamaev','proigral');
+      }else if(endCid==='mikhail'){
+        if(k==='win')coachSpeak('mikhail','lose');
       }
     }
     e.className=k;
@@ -5517,7 +6111,7 @@ $('goOnline').onclick=()=>{setupTab='net';showScreen('setup')};
 $('goPuzzles').onclick=()=>showScreen('puzzles');
 $('goLearn').onclick=()=>showScreen('learn');
 $('homeProfile').onclick=()=>showScreen('profile');
-$('homeSettings').onclick=()=>openMenu(0);
+$('homeSettings').onclick=()=>showScreen('more');
 $('btnBillyGreet').onclick=()=>{
   const co=selectedCoach();
   const k=co.keys[coachRot.preview++%co.keys.length];
@@ -5531,7 +6125,7 @@ $('btnResume').onclick=()=>{
 
 // Setup
 $('setupBack').onclick=()=>showScreen('home');
-$('setupSettings').onclick=()=>openMenu(0);
+$('setupSettings').onclick=()=>openMenu(1);
 $('setupTabs').onclick=e=>{const b=e.target.closest('.setup-tab');if(b){setupTab=b.dataset.st;renderSetup()}};
 $('botList').onclick=e=>{const b=e.target.closest('.bot-item');if(b){S.level=+b.dataset.lv;save();renderSetup()}};
 const bindSide=el=>el.onclick=e=>{const b=e.target.closest('.side-btn');if(b){S.side=b.dataset.side;save();renderSetup()}};
@@ -5624,7 +6218,7 @@ $('btnHome').onclick=()=>{
   else if(playCtx==='lesson')showScreen('learn');
   else showScreen('home');
 };
-$('bMenuTop').onclick=()=>openMenu(0);
+$('bMenuTop').onclick=()=>openMenu(1);
 $('btnMute').onclick=()=>{S.sound=!S.sound;save();syncSoundIcon();toast(S.sound?'Звук включён':'Звук выключен')};
 $('btnReplayCoach').onclick=()=>{const cid=lastCoachLine.cid||curCoachId(),k=lastCoachLine.clipKey||COACHES[cid].keys[0];playCoachClip(cid,k,true);};
 
@@ -6079,10 +6673,11 @@ function selectActiveCoach(cid){
     .forEach(el=>el.classList.toggle('on',el.dataset.cid===cid));
   if(curScreen==='home')renderHome();
   else if(curScreen==='setup')renderSetup();
+  else if(curScreen==='more')renderMoreMenu();
   else if(curScreen==='settings')renderVoiceStudio();
   if(changed)save();
   preloadCoachVoice(cid);
-  const sampleKey=cid==='burmaldasik'?'first':'magnus';
+  const sampleKey=cid==='burmaldasik'?'first':cid==='mikhail'?'first':'magnus';
   coachSpeak(cid,sampleKey,COACHES[cid].greet,false,false);
 }
 $('homeCoachSwitch').onclick=e=>{const b=e.target.closest('[data-cid]');if(b)selectActiveCoach(b.dataset.cid);};
@@ -6328,6 +6923,60 @@ try{
 // Security reset: revoke old pre-v13 DEV key sessions automatically!
 if(P.isDev&&P.devVer!==ADMIN_CFG.DEV_VERSION){P.isDev=false;P.devVer=0;save();}
 if(!deviceId){deviceId='dev_'+Math.random().toString(36).slice(2)+Date.now().toString(36);save();}
+
+/* ===== V16 WIRING: HOTBAR, UNIFIED "ЕЩЁ" MENU & THEMES/PIECES ===== */
+if($('appHotbar')){
+  $('appHotbar').onclick=e=>{
+    const b=e.target.closest('.hb-btn');if(!b)return;
+    const nav=b.dataset.nav;
+    if(nav)showScreen(nav);
+  };
+}
+if($('moreProfHero'))$('moreProfHero').onclick=()=>showScreen('profile');
+if($('mRowProfile'))$('mRowProfile').onclick=()=>showScreen('profile');
+if($('mRowStats'))$('mRowStats').onclick=()=>showScreen('top');
+if($('mRowAchs'))$('mRowAchs').onclick=()=>{
+  showScreen('profile');
+  setTimeout(()=>{const g=$('achGrid');if(g)g.scrollIntoView({behavior:'smooth',block:'center'});},120);
+};
+if($('mRowDev'))$('mRowDev').onclick=()=>showScreen('dev');
+if($('mRowThemes'))$('mRowThemes').onclick=()=>openMenu(0);
+if($('mRowSettings'))$('mRowSettings').onclick=()=>openMenu(1);
+if($('mRowCoaches'))$('mRowCoaches').onclick=()=>openMenu(2);
+if($('mRowSystem'))$('mRowSystem').onclick=()=>openMenu(3);
+if($('mRowArchive'))$('mRowArchive').onclick=()=>showScreen('archive');
+if($('mRowSupport'))$('mRowSupport').onclick=()=>openTelegramAction('support',`Привет! Нужна помощь в Шахматах. Мой ник: ${P.nick||'Игрок'}`);
+if($('moreDevKeyBtn'))$('moreDevKeyBtn').onclick=()=>$('btnDevKeyIcon')?.click();
+
+if($('pieceStyleGrid')){
+  $('pieceStyleGrid').onclick=e=>{
+    const b=e.target.closest('[data-ps]');if(!b)return;
+    S.pieceStyle=b.dataset.ps;
+    applyVisualTheme(true);save();renderThemesStudio();
+    const st=PIECE_STYLES.find(x=>x.id===S.pieceStyle);
+    toast('Стиль фигур: '+(st?st.name:S.pieceStyle));
+  };
+}
+if($('boardThemeGrid')){
+  $('boardThemeGrid').onclick=e=>{
+    const b=e.target.closest('[data-bt]');if(!b)return;
+    S.boardTheme=b.dataset.bt;
+    applyVisualTheme(true);save();renderThemesStudio();
+    const bt=BOARD_THEMES.find(x=>x.id===S.boardTheme);
+    toast('Тема доски: '+(bt?bt.name:S.boardTheme));
+  };
+}
+if($('animSpeedGrid')){
+  $('animSpeedGrid').onclick=e=>{
+    const b=e.target.closest('[data-as]');if(!b)return;
+    S.animSpeed=b.dataset.as;
+    save();renderThemesStudio();
+    const sp=ANIM_SPEEDS.find(x=>x.id===S.animSpeed);
+    toast('Плавность: '+(sp?sp.name:S.animSpeed));
+  };
+}
+
+applyVisualTheme(false);
 syncTgButtonLabels();
 showScreen((P.verified||P.isDev)?'home':'auth');
 // Instant local ban lock if already known banned (still verified online in background!)
