@@ -1168,7 +1168,7 @@ button{border:0;cursor:pointer;background:none}
   display:flex;align-items:center;gap:8px;padding:12px 0;z-index:2;
   border-bottom:1px solid var(--bd-col);
 }
-/* Legacy #tabs / #bClose removed in v16.1 so .set-seg & .back-btn render cleanly */
+/* Legacy #tabs / #bClose removed in v17.0 so .set-seg & .back-btn render cleanly */
 h3{margin:14px 0 6px;font-size:13.5px;font-weight:800;color:var(--ac)}
 label.opt-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -1312,6 +1312,63 @@ select.inp{appearance:auto}
 .anim-chip b{display:block;font-size:13px;font-weight:800}
 .anim-chip span{display:block;font-size:10.5px;color:var(--tx2);margin-top:1px}
 
+
+/* ===== V17 FINAL: CLANS, EMAIL OTP, TOURNAMENT SPECTATOR & ANTI-CHEAT ===== */
+.clan-card-pick{background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;position:relative;overflow:hidden}
+.clan-card-pick.burm{border-color:rgba(129,182,76,.55);background:linear-gradient(145deg,rgba(129,182,76,.14),var(--card) 58%)}
+.clan-card-pick.koch{border-color:rgba(249,115,22,.55);background:linear-gradient(145deg,rgba(249,115,22,.14),var(--card) 58%)}
+.clan-card-pick.lid{border-color:rgba(34,211,238,.55);background:linear-gradient(145deg,rgba(34,211,238,.14),var(--card) 58%)}
+.clan-head-row{display:flex;align-items:center;gap:12px}
+.clan-emblem{width:76px;height:76px;border-radius:16px;object-fit:cover;flex-shrink:0;border:2px solid rgba(255,255,255,.16);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.clan-meta{flex:1;min-width:0}
+.clan-meta h3{font-size:17px;font-weight:900;margin:0 0 3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.clan-cnt-pill{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff}
+.clan-cnt-pill.full{background:rgba(239,68,68,.25);color:#fca5a5}
+.clan-desc{font-size:12.5px;color:var(--tx2);line-height:1.42}
+.clan-hub-hero{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--bd);border-radius:16px;padding:12px;flex-shrink:0}
+.clan-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card2);padding:5px;border-radius:12px;border:1px solid var(--bd);flex-shrink:0}
+.clan-tab{background:transparent;border:none;color:var(--tx2);font-size:12px;font-weight:800;padding:8px 4px;border-radius:9px;cursor:pointer}
+.clan-tab.on{background:var(--ac);color:#fff}
+.clan-pane{display:none;flex-direction:column;gap:10px;flex-shrink:0}
+.clan-pane.on{display:flex}
+.clan-mem-row{display:flex;align-items:center;gap:9px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:9px 10px}
+.clan-mem-row.top5{border-color:rgba(250,204,21,.45);background:linear-gradient(90deg,rgba(250,204,21,.08),var(--card) 55%)}
+.clan-rank-num{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(255,255,255,.08);color:var(--tx2);flex-shrink:0}
+.clan-mem-row.top5 .clan-rank-num{background:rgba(250,204,21,.22);color:#facc15}
+.top5-pill{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:6px;background:rgba(250,204,21,.2);color:#facc15;letter-spacing:.3px}
+.clan-chat-box{background:#1b1917;border:1px solid var(--bd);border-radius:14px;padding:10px;min-height:220px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+.chat-msg{background:#2a2825;border-radius:11px;padding:8px 10px;max-width:88%;align-self:flex-start;border:1px solid rgba(255,255,255,.05)}
+.chat-msg.me{background:#2d4026;border-color:rgba(129,182,76,.35);align-self:flex-end}
+.chat-msg-head{font-size:10.5px;font-weight:800;color:#facc15;margin-bottom:2px;display:flex;align-items:center;gap:5px}
+.chat-msg-txt{font-size:13px;color:#fff;word-break:break-word;line-height:1.35}
+.chat-inv-btn{margin-top:6px;background:var(--ac);border:none;color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:8px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.clan-chat-bar{display:flex;gap:7px;align-items:center}
+.clan-tag-mini{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;padding:1px 6px;border-radius:6px;background:rgba(129,182,76,.2);color:#bef264;vertical-align:middle}
+.clan-tag-mini.koch{background:rgba(249,115,22,.22);color:#fdba74}
+.clan-tag-mini.lid{background:rgba(34,211,238,.2);color:#67e8f9}
+.home-clan-banner{display:flex;align-items:center;gap:11px;background:linear-gradient(135deg,#2b241c,#1f2920);border:1.5px solid rgba(250,204,21,.4);border-radius:16px;padding:11px 12px;cursor:pointer;text-align:left;color:#fff;width:100%;flex-shrink:0}
+.home-clan-banner img{width:46px;height:46px;border-radius:12px;object-fit:cover;border:1.5px solid rgba(250,204,21,.5);flex-shrink:0}
+.prize-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.prize-box{background:rgba(255,255,255,.05);border:1px solid var(--bd);border-radius:11px;padding:8px 6px;text-align:center}
+.prize-box b{display:block;font-size:15px;color:#facc15}
+.prize-box span{font-size:10.5px;color:var(--tx2);font-weight:700}
+.btn-email-otp{background:linear-gradient(180deg,#2563eb,#1d4ed8);box-shadow:0 4px 0 #1e3a8a}
+.btn-email-otp:active{transform:translateY(2px);box-shadow:0 2px 0 #1e3a8a}
+#specModal{position:fixed;inset:0;background:rgba(0,0,0,.86);z-index:95;display:none;align-items:center;justify-content:center;padding:12px}
+.spec-card{width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--bg);border:1.5px solid rgba(56,189,248,.45);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.spec-board{width:100%;aspect-ratio:1/1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border-radius:10px;overflow:hidden;border:2px solid var(--bd)}
+.spec-sq{position:relative;display:flex;align-items:center;justify-content:center;background:var(--l)}
+.spec-sq.d{background:var(--dk)}
+.spec-sq img{width:92%;height:92%;object-fit:contain;pointer-events:none}
+.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ac-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 9px;font-size:11.5px;display:flex;flex-direction:column;gap:3px}
+.ac-card.warn{border-color:rgba(250,204,21,.55)}
+.ac-card.crit{border-color:rgba(239,68,68,.75);background:rgba(239,68,68,.1)}
+.risk-pill{display:inline-block;padding:2px 7px;border-radius:6px;font-weight:900;font-size:11px}
+.risk-low{background:rgba(129,182,76,.22);color:#bef264}
+.risk-mid{background:rgba(250,204,21,.22);color:#fde047}
+.risk-hi{background:rgba(239,68,68,.28);color:#fca5a5}
+
 </style>
 </head>
 <body>
@@ -1325,18 +1382,18 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v16.1</span>
+    <span class="elo-pill">v17.0</span>
   </header>
 
   <div class="scroll-body">
     <div class="auth-hero">
       <img class="auth-ava" src="coach/billy_card.jpg" alt="Тренер Билли">
       <h1>Добро пожаловать в Шахматы!</h1>
-      <p>Для начала игры создай аккаунт и подтверди его кодом от @pristmarin в Telegram.</p>
+      <p>Создай аккаунт за 15 секунд — получи 6-значный код прямо на свою почту (или через Telegram-бота).</p>
     </div>
 
     <div class="card-box">
-      <b style="font-size:15.5px">Регистрация игрока</b>
+      <b style="font-size:15.5px">Регистрация по почте (Email)</b>
 
       <div>
         <label class="field-lbl" for="authNick">Придумайте уникальный ник</label>
@@ -1351,7 +1408,7 @@ select.inp{appearance:auto}
 
       <div>
         <label class="field-lbl" for="authEmail">Электронная почта (Email)</label>
-        <input class="inp" id="authEmail" type="email" placeholder="example@mail.com" autocomplete="email">
+        <input class="inp" id="authEmail" type="email" placeholder="example@mail.ru" autocomplete="email">
       </div>
 
       <div>
@@ -1359,15 +1416,18 @@ select.inp{appearance:auto}
         <input class="inp" id="authPass" type="password" placeholder="••••••" autocomplete="new-password">
       </div>
 
-      <button class="btn-3d tg" id="btnAuthAskTg">Написать @pristmarin в Telegram за кодом</button>
+      <button class="btn-3d btn-email-otp" id="btnAuthSendEmail">📧 Отправить код на почту</button>
+      <div id="authEmailHint" style="font-size:11.5px;color:var(--tx2);line-height:1.35">Нажми кнопку выше — 6-значный код придёт на твой Email.</div>
 
       <div>
-        <label class="field-lbl" for="authCode">Код подтверждения из Telegram</label>
-        <input class="inp-code" id="authCode" maxlength="10" placeholder="CH-XXXXXX" autocapitalize="characters" autocomplete="off" style="width:100%">
+        <label class="field-lbl" for="authCode">Код подтверждения (с почты или из Telegram)</label>
+        <input class="inp-code" id="authCode" maxlength="10" placeholder="123456" autocapitalize="characters" autocomplete="off" style="width:100%">
       </div>
 
       <div id="authMsg" class="field-err"></div>
       <button class="btn-3d" id="btnAuthSubmit">Зарегистрироваться и играть</button>
+
+      <button class="btn-3d tg" id="btnAuthAskTg" style="font-size:13px;padding:10px 12px;margin-top:2px">Нет письма? Получить код в Telegram</button>
     </div>
 
     <div class="auth-divider"><span>Вход для команды</span></div>
@@ -1510,6 +1570,15 @@ select.inp{appearance:auto}
         <span>Разбор последних 20 игр</span>
       </button>
     </div>
+
+    <button class="home-clan-banner" id="homeClanBanner">
+      <img id="homeClanImg" src="clans/clan_burm.jpg" alt="Кланы">
+      <div class="mode-meta">
+        <b id="homeClanTitle">⚔ Кланы и Битва Кланов</b>
+        <span id="homeClanSub">Бурмолдосики • Кочбратаны • Lid Energi (до 20 чел.)</span>
+      </div>
+      <svg class="mode-arr" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
 
     <div class="section-ttl">Режимы игры</div>
     <div class="mode-list">
@@ -1694,6 +1763,7 @@ select.inp{appearance:auto}
           <div class="section-ttl" style="margin:10px 0 6px">Режим правил комнаты</div>
           <div class="var-row" id="varRowNet"></div>
         </div>
+        <label class="toggle-row" style="margin:6px 0 2px"><span>🏆 Турнирный матч (наблюдение админов)</span><input type="checkbox" id="chkTourneyRoom"></label>
         <button class="btn-3d" id="bHost">Создать комнату</button>
         <div class="room-code-box" id="roomCodeBox">
           <div>
@@ -1981,8 +2051,9 @@ select.inp{appearance:auto}
     <button class="dev-tab on" data-dt="style">Стиль</button>
     <button class="dev-tab" data-dt="team">Команда</button>
     <button class="dev-tab" data-dt="bans">Игроки</button>
+    <button class="dev-tab" data-dt="spectate">👁 Турнир</button>
     <button class="dev-tab" data-dt="news">Новости</button>
-    <button class="dev-tab" data-dt="codes">Бот TG</button>
+    <button class="dev-tab" data-dt="codes">Бот / Почта</button>
   </div>
 
   <div class="scroll-body">
@@ -2063,6 +2134,7 @@ select.inp{appearance:auto}
           <label class="perm-row"><span>Быстрые голосовые реакции (2с)</span><input type="checkbox" id="pmTaunts" checked></label>
           <label class="perm-row"><span>Публикация объявлений / новостей</span><input type="checkbox" id="pmNews"></label>
           <label class="perm-row"><span>Просмотр списка игроков (без бана)</span><input type="checkbox" id="pmRadar" checked></label>
+          <label class="perm-row"><span>👁 Наблюдение за турнирами (Античит)</span><input type="checkbox" id="pmSpectate" checked></label>
         </div>
         <button class="btn-3d bril" id="btnGrantRole">Выдать / обновить должность</button>
         <div id="roleOpStatus" class="field-ok"></div>
@@ -2127,6 +2199,24 @@ select.inp{appearance:auto}
       </div>
     </div>
 
+    <!-- TAB 3B: LIVE TOURNAMENT SPECTATOR & ANTI-CHEAT MONITOR (OWNER + ADMINS) -->
+    <div class="dev-pane" id="dp-spectate">
+      <div class="card-box" style="border-color:rgba(56,189,248,.45)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+          <b style="font-size:15px;color:#7dd3fc">👁 Наблюдение за турнирами (Античит)</b>
+          <button class="resume-btn" id="btnScanMatches" style="padding:6px 10px;font-size:11.5px">Обновить</button>
+        </div>
+        <p style="font-size:12px;color:var(--tx2)">Следи за любыми онлайн- и турнирными партиями в реальном времени: живая доска, сворачивания экрана, точность ходов по движку и индекс риска читов.</p>
+        <div style="display:flex;gap:7px">
+          <input class="inp-code" id="inpSpecRoom" maxlength="8" placeholder="КОД КОМНАТЫ" autocapitalize="characters" autocomplete="off" style="flex:1">
+          <button class="btn-3d bril" id="btnOpenSpecRoom" style="width:auto;padding:10px 14px;font-size:13.5px">👁 Смотреть</button>
+        </div>
+        <div id="specMatchesList" style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+          <span style="font-size:12px;color:var(--tx2)">Нажми «Обновить», чтобы найти активные партии онлайн.</span>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB 4: GLOBAL NEWS BANNER (OWNER + STAFF WITH NEWS PERM) -->
     <div class="dev-pane" id="dp-news">
       <div class="card-box">
@@ -2150,6 +2240,18 @@ select.inp{appearance:auto}
           <button class="btn-3d sec" id="btnClearTgBot" style="width:auto;padding:10px 12px;font-size:12.5px">Сброс</button>
         </div>
         <div id="botCfgStatus" class="field-ok"></div>
+      </div>
+
+      <div class="card-box" style="border-color:rgba(59,130,246,.45)">
+        <b style="font-size:15px;color:#93c5fd">📧 Настройка Email-кодов (Регистрация по почте)</b>
+        <p style="font-size:11.5px;color:var(--tx2)">Укажи ключи бесплатного <b>EmailJS</b> (200 писем/мес без сервера) ИЛИ адрес своего бота <code>http://IP:8085/send_email_code</code>. Настройка раздастся всем игрокам без пересборки APK!</p>
+        <input class="inp" id="inpEmailApiUrl" placeholder="URL бота (напр. http://IP:8085/send_email_code) — опционально">
+        <div style="font-size:11px;color:var(--tx2);font-weight:700;margin-top:2px">— ИЛИ ключи EmailJS (emailjs.com):</div>
+        <input class="inp" id="inpEjsSvc" placeholder="EmailJS Service ID (напр. service_xxxx)">
+        <input class="inp" id="inpEjsTpl" placeholder="EmailJS Template ID (напр. template_xxxx)">
+        <input class="inp" id="inpEjsKey" placeholder="EmailJS Public Key">
+        <button class="btn-3d btn-email-otp" id="btnSaveEmailCfg" style="font-size:13.5px">Сохранить Email-шлюз для всех</button>
+        <div id="emailCfgStatus" class="field-ok"></div>
       </div>
 
       <div class="card-box">
@@ -2408,7 +2510,7 @@ select.inp{appearance:auto}
       <span>Меню</span>
     </div>
     <div class="top-right">
-      <span class="elo-pill">v16.1</span>
+      <span class="elo-pill">v17.0</span>
       <button class="icon-btn" id="moreDevKeyBtn" aria-label="DEV" title="Аккаунт Создателя">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
       </button>
@@ -2427,6 +2529,12 @@ select.inp{appearance:auto}
 
     <div class="more-sec-ttl">Учётная запись</div>
     <div class="more-list">
+      <button class="more-row" id="mRowClans">
+        <div class="more-ico" style="background:rgba(250,204,21,.22);padding:0;overflow:hidden"><img id="moreClanImg" src="clans/clan_burm.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
+        <div class="more-row-txt"><b>Кланы и Битва Кланов</b><span>Бурмолдосики, Кочбратаны, Lid Energi</span></div>
+        <span class="more-badge" id="mBadgeClan">Выбрать</span>
+        <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
       <button class="more-row" id="mRowProfile">
         <div class="more-ico" style="background:#3a3733"><img id="moreRowAva" src="avatars/k1.jpg" alt="" style="image-rendering:pixelated"></div>
         <div class="more-row-txt"><b>Профиль и аватары</b><span>Ник, страна, своё фото, верификация</span></div>
@@ -2510,6 +2618,115 @@ select.inp{appearance:auto}
   </div>
 </section>
 
+<!-- ==================== SCREEN 10: CLANS & CLAN WARS (V17 FINAL) ==================== -->
+<section class="screen has-hotbar" id="scr-clans">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo"><img src="clans/clan_burm.jpg" alt="Кланы"></div>
+      <span>Кланы</span>
+    </div>
+    <div class="top-right">
+      <span class="elo-pill" id="clansTopPill">3 клана • до 20</span>
+    </div>
+  </header>
+
+  <div class="scroll-body">
+    <!-- VIEW A: 3 CLANS SELECTION -->
+    <div id="clansPickView" style="display:flex;flex-direction:column;gap:11px">
+      <div class="card-box" style="border-color:rgba(250,204,21,.35)">
+        <b style="font-size:15.5px;color:#facc15">⚔ Выбери свой клан!</b>
+        <p style="font-size:12.5px;color:var(--tx2);line-height:1.4">В каждом клане максимум <b>20 бойцов</b>. Внутри клана вы сражаетесь за <b>Топ-5 сильнейших</b>, после чего 5 лучших от каждого клана выходят в общую <b>Битву Кланов</b> с денежными призами!</p>
+      </div>
+      <div id="clansPickList" style="display:flex;flex-direction:column;gap:11px"></div>
+    </div>
+
+    <!-- VIEW B: MY CLAN HUB (ROSTER + LIVE CHAT + TOURNAMENT) -->
+    <div id="clanHubView" style="display:none;flex-direction:column;gap:11px">
+      <div class="clan-hub-hero" id="clanHubHero">
+        <img class="clan-emblem" id="clanHubImg" src="clans/clan_burm.jpg" alt="">
+        <div class="clan-meta">
+          <h3 id="clanHubName">Бурмолдосики</h3>
+          <div class="clan-desc" id="clanHubDesc"></div>
+          <div style="display:flex;gap:6px;margin-top:7px;flex-wrap:wrap">
+            <button class="resume-btn" id="btnClanViewAll" style="padding:5px 10px;font-size:11.5px">Все кланы</button>
+            <button class="resume-btn" id="btnClanLeave" style="padding:5px 10px;font-size:11.5px;background:rgba(239,68,68,.22);color:#fca5a5">Выйти</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="clan-tabs" id="clanTabs">
+        <button class="clan-tab on" data-ct="roster">👥 Состав (Топ-5)</button>
+        <button class="clan-tab" data-ct="chat">💬 Чат клана</button>
+        <button class="clan-tab" data-ct="war">🏆 Битва</button>
+      </div>
+
+      <div class="clan-pane on" id="cp-roster">
+        <div class="card-box" style="padding:10px 12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+            <b style="font-size:13.5px" id="clanRosterHead">Участники клана (0 / 20)</b>
+            <button class="resume-btn" id="btnClanRefresh" style="padding:5px 10px;font-size:11px">Обновить</button>
+          </div>
+          <p style="font-size:11.5px;color:var(--tx2)">Вызывай соклановцев на спарринг — <b>Топ-5 сильнейших</b> выходят на межклановый финал!</p>
+          <div id="clanRosterList" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+      </div>
+
+      <div class="clan-pane" id="cp-chat">
+        <div class="clan-chat-box" id="clanChatBox"></div>
+        <div class="clan-chat-bar">
+          <input class="inp" id="inpClanChat" maxlength="160" placeholder="Написать соклановцам…" style="flex:1">
+          <button class="btn-3d" id="btnSendClanChat" style="width:auto;padding:10px 15px;font-size:14px">➤</button>
+        </div>
+        <button class="btn-3d bril" id="btnClanChallengeChat" style="font-size:13.5px;padding:10px 12px">⚔ Создать комнату и кинуть вызов в чат</button>
+      </div>
+
+      <div class="clan-pane" id="cp-war">
+        <div class="card-box" style="border-color:rgba(250,204,21,.45)">
+          <b style="font-size:15.5px;color:#facc15">🏆 БИТВА КЛАНОВ — 5 vs 5 vs 5</b>
+          <p style="font-size:12.5px;color:var(--tx2);line-height:1.45">
+            1. В каждом клане (до 20 чел.) выявляются <b>Топ-5 сильнейших</b>.<br>
+            2. Победители отбора пишут Создателю в Telegram, оплачивают вход <b>50 ₽</b> и получают одноразовый <b>спец. код</b>.<br>
+            3. В Telegram-боте выбирают свой клан и имя, вставляют код и попадают в <b>турнирную сетку</b>! За всеми матчами следят админы с античитом.
+          </p>
+          <div style="font-size:12px;font-weight:800;color:#fff;margin-top:2px">💰 Призовые при полном сборе (60 чел. = 3 000 ₽):</div>
+          <div class="prize-grid">
+            <div class="prize-box"><b>1 500 ₽</b><span>🥇 1 место</span></div>
+            <div class="prize-box"><b>800 ₽</b><span>🥈 2 место</span></div>
+            <div class="prize-box"><b>400 ₽</b><span>🥉 3 место</span></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--tx2)">При сборе только финалистов (15 чел. = 750 ₽): 🥇 <b>400 ₽</b> • 🥈 <b>200 ₽</b> • 🥉 <b>100 ₽</b>.</div>
+          <button class="btn-3d tg" id="btnClanAskCode" style="margin-top:4px">📩 Я в Топ-5 — запросить спец. код</button>
+          <button class="btn-3d bril" id="btnClanEnterBot">🎟 Ввести спец. код в Telegram-боте</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE SPECTATOR & ANTI-CHEAT MODAL (V17) -->
+<div id="specModal">
+  <div class="spec-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div>
+        <b id="specTitle" style="font-size:15px;color:#7dd3fc">👁 Матч #-----</b>
+        <div id="specSub" style="font-size:11.5px;color:var(--tx2)">Ожидание данных…</div>
+      </div>
+      <button class="resume-btn" id="btnCloseSpec" style="padding:6px 11px;font-size:12px">Закрыть</button>
+    </div>
+    <div class="spec-board" id="specBoard"></div>
+    <div id="specMovesBox" style="background:#1b1917;border:1px solid var(--bd);border-radius:10px;padding:7px 9px;font-size:11.5px;color:var(--tx2);max-height:58px;overflow-y:auto">Ходов пока нет…</div>
+    <div class="ac-grid" id="specAcGrid"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+      <button class="btn-3d bril" id="btnSpecWarn" style="font-size:12.5px;padding:9px 8px">⚠ Проверка админа</button>
+      <button class="btn-3d sec" id="btnSpecCopy" style="font-size:12.5px;padding:9px 8px">📋 Отчёт (PGN)</button>
+    </div>
+    <div id="specOwnerBans" style="display:none;grid-template-columns:1fr 1fr;gap:7px">
+      <button class="btn-3d danger" id="btnSpecBanW" style="font-size:12px;padding:8px">🔨 Бан Белых</button>
+      <button class="btn-3d danger" id="btnSpecBanB" style="font-size:12px;padding:8px">🔨 Бан Чёрных</button>
+    </div>
+  </div>
+</div>
+
 <!-- GLOBAL BOTTOM HOTBAR (V16) -->
 <nav id="appHotbar" aria-label="Навигация">
   <button class="hb-btn on" data-nav="home">
@@ -2520,9 +2737,9 @@ select.inp{appearance:auto}
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 11H19V7a2 2 0 0 0-2-2h-4V3.5a2.5 2.5 0 0 0-5 0V5H4a2 2 0 0 0-2 2v3.8h1.5a2.7 2.7 0 0 1 0 5.4H2V20a2 2 0 0 0 2 2h3.8v-1.5a2.7 2.7 0 0 1 5.4 0V22H17a2 2 0 0 0 2-2v-4h1.5a2.5 2.5 0 0 0 0-5z"/></svg>
     <span>Задачи</span>
   </button>
-  <button class="hb-btn" data-nav="learn">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V16c0 2.21 3.13 4 7 4s7-1.79 7-4v-3.82l-7 3.82-7-3.82z"/></svg>
-    <span>Учёба</span>
+  <button class="hb-btn" data-nav="clans">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1 14.5l-3.5-3.5 1.41-1.41L11 13.67l4.59-4.59L17 10.5 11 16.5z"/></svg>
+    <span>Кланы</span>
   </button>
   <button class="hb-btn" data-nav="top">
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
@@ -2748,9 +2965,11 @@ function playCoachHtmlFallback(co,clip,mySeq){
     else{a.onloadedmetadata=go;a.load();}
   }catch(e){}
 }
+function isCoachMatchActive(){return playCtx==='game'&&!!G&&G.mode==='coach';}
 function playCoachClip(cid,clipKey,forceSound=false){
   const co=COACHES[cid];if(!co)return;
   const clip=co.clips[clipKey];if(!clip)return;
+  if(curScreen==='game'&&!isCoachMatchActive()&&!window._allowTauntVoice)return;
   if(!forceSound&&(!S.sound||!S.coachVoice))return;
   const c=ensureAudio();
   const mySeq=++voicePlaySeq;
@@ -2813,23 +3032,14 @@ function speakCoachEvent(ev,customRu=null,isBril=false){
   const cid=curCoachId();
   const co=COACHES[cid];
   if(ev==='puzzle_err'){
-    if(cid==='burmaldasik'){
-      const k=['epeny','bot'][coachRot.burmBad++%2];
-      coachSpeak(cid,k,customRu||co.clips[k].ru,false);
-    }else if(cid==='mikhail'){
-      coachSpeak(cid,'blunder_eat',customRu||co.clips.blunder_eat.ru,false);
-    }else{
-      coachSpeak(cid,'chobylo',customRu||co.clips.chobylo.ru,false);
-    }
+    coachShowSubtitle(cid,customRu||'Не совсем точно — попробуй найти сильнее!',false,'');
     return;
   }
   if(ev==='puzzle_ok'||ev==='lesson_done'){
-    if(cid==='tamaev')coachSpeak(cid,'magnus',customRu||co.clips.magnus.ru,isBril);
-    else if(cid==='mikhail')coachSpeak(cid,'we_eat',customRu||co.clips.we_eat.ru,isBril);
-    else coachSpeak(cid,'mashina',customRu||co.clips.mashina.ru,isBril);
+    coachShowSubtitle(cid,customRu||'Отличный ход! Задача решена ✓',isBril,'');
     return;
   }
-  coachShowSubtitle(cid,customRu||co.greet,isBril,'');
+  if(playCtx!=='game'||(G&&G.mode==='coach'))coachShowSubtitle(cid,customRu||co.greet,isBril,'');
 }
 
 /* ===== 4 BOTS (БУРМАЛДА, КАРАПУЗ, РИРА, БИЛЛИ) ===== */
@@ -3194,6 +3404,7 @@ const DEF={
 const DEF_PROF={
   nick:'Игрок',nickNorm:'',country:'RU',email:'',passHash:'',verified:false,
   avaId:'k1',customAva:'',frame:'none',
+  clanId:'',
   isDev:false,devVer:0,customElo:0,
   staffRole:null,
   devBadges:['crown','dev'],devColor:'gold',devTitle:'СОЗДАТЕЛЬ'
@@ -3448,7 +3659,7 @@ function openTelegramAction(kind,extraText=''){
   const adm=ADMIN_CFG.TG_ADMIN_USER||'pristmarin';
   let url='https://t.me/';
   if(bot){
-    const startArg=kind==='unban'?'unban':kind==='support'?'support':'reg';
+    const startArg=kind==='unban'?'unban':kind==='support'?'support':kind==='tourney'?'tourney':'reg';
     url=`https://t.me/${bot}?start=${startArg}`;
   }else if(adm&&adm!=='YOUR_TELEGRAM_USERNAME'){
     const msg=encodeURIComponent(extraText||'Привет! Нужна помощь в приложении Шахматы.');
@@ -3479,7 +3690,8 @@ function banTopicKeysFor(norm,devId){
 
 function myControlTopics(){
   const norm=P.nickNorm||normalizeNick(P.nick);
-  const topics=['shahkk_news_v13/banner','shahkk_cfg_v14/bot','shahkk_live_v14'];
+  const topics=['shahkk_news_v13/banner','shahkk_cfg_v14/bot','shahkk_cfg_v17/email','shahkk_live_v14'];
+  if(P.clanId&&CLANS_DEF[P.clanId])topics.push('shahkk_clanchat_v17/'+P.clanId);
   if(norm&&norm!=='игрок'&&norm!=='igrok'){
     for(const k of banTopicKeysFor(norm,deviceId)){
       topics.push('shahkk_bans_v5/'+k);
@@ -3543,6 +3755,8 @@ function handleBgMessage(topic,payload){
       else if(ev.type==='role'&&isRecordTargetingMe(ev.rec))applyIncomingRoleRecord(ev.rec);
       else if(ev.type==='news'){globalNews=(ev.rec&&ev.rec.text)?ev.rec:null;save();renderHome();}
       else if(ev.type==='bot'){linkedTgBot=String(ev.bot||'').trim().replace(/^@+/,'');save();syncTgButtonLabels();}
+      else if(ev.type==='emailcfg'&&ev.cfg){emailCfg={...emailCfg,...ev.cfg};save();syncEmailCfgInputs();}
+      else if(ev.type==='judge_warn'&&lastRoomCode&&ev.room===lastRoomCode){snd('notify');toast('👁 Судья-админ подключился к проверке партии!');}
     }catch(e){}
     return;
   }
@@ -3563,6 +3777,17 @@ function handleBgMessage(topic,payload){
     if(!s){globalNews=null;}
     else{try{const n=JSON.parse(s);globalNews=(n&&n.text)?n:null;}catch(e){}}
     save();renderHome();
+    return;
+  }
+  // 4B. Retained Email OTP Gateway config (V17)
+  if(topic==='shahkk_cfg_v17/email'){
+    if(s){try{emailCfg={...emailCfg,...JSON.parse(s)};save();syncEmailCfgInputs();}catch(e){}}
+    return;
+  }
+  // 4C. Live Clan Chat messages (V17)
+  if(topic.startsWith('shahkk_clanchat_v17/')){
+    const cid=topic.split('/')[1];
+    if(s&&CLANS_DEF[cid]){try{handleIncomingClanMsg(cid,JSON.parse(s));}catch(e){}}
     return;
   }
   // 5. Retained Telegram bot username config
@@ -3704,6 +3929,7 @@ async function publishPlayerPresence(){
       devBadges:styled?(P.devBadges||[]):[],
       devColor:styled?(P.devColor||'white'):'white',
       devTitle:P.isDev?(P.devTitle||'СОЗДАТЕЛЬ'):(isStaffOnly()?(P.staffRole.title||'АДМИН'):''),
+      clanId:P.clanId||'',
       elo:getDisplayElo(P,ST),rushBest:ST.rushBest||0,
       games:ST.played,wins:ST.wins,brilliants:ST.brilliants,
       tabSwitches:myTabSwitches,acFlags:myAcFlags,lastSeen:Date.now()
@@ -3747,7 +3973,7 @@ async function ownerGrantRole(rawNick,title,perms){
     perms:{
       check:!!(perms.check||/vip|вип/i.test(ttl)),
       badges:!!perms.badges,frames:!!perms.frames,
-      taunts:!!perms.taunts,news:!!perms.news,radar:!!perms.radar
+      taunts:!!perms.taunts,news:!!perms.news,radar:!!perms.radar,spectate:!!perms.spectate
     },
     grantedBy:P.nick||'Создатель',at:Date.now()
   };
@@ -4332,7 +4558,7 @@ function toast(msg){
   const t=$('toast');t.textContent=msg;t.classList.add('show');
   clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2000);
 }
-const HOTBAR_SCREENS=new Set(['home','puzzles','learn','top','more','profile','settings','archive','setup']);
+const HOTBAR_SCREENS=new Set(['home','puzzles','clans','learn','top','more','profile','settings','archive','setup']);
 function updateHotbar(name){
   const hb=$('appHotbar');if(!hb)return;
   const show=HOTBAR_SCREENS.has(name)&&(P.verified||P.isDev);
@@ -4356,6 +4582,7 @@ function renderMoreMenu(){
   if($('mBadgeCoach'))$('mBadgeCoach').textContent=acC.name;
   if($('moreCoachAva'))$('moreCoachAva').src=acC.ava;
   if($('mBadgeArch'))$('mBadgeArch').textContent=`${(ST.archive||[]).length} игр`;
+  updateHomeClanWidget();
   const devRow=$('mRowDev');
   if(devRow){
     const canAdm=hasAdminPanelAccess();
@@ -4379,11 +4606,13 @@ function showScreen(name){
   if(name==='top')loadLeaderboard();
   if(name==='archive')renderArchive();
   if(name==='more')renderMoreMenu();
+  if(name==='clans')renderClansScreen();
   if(name==='settings')renderMenu();
   if(name==='game'){render(null,true);if(playCtx==='game'&&G)ai();}
 }
 window.onAndroidBack=function(){
   if($('banModal').style.display==='flex')return 1;
+  if($('specModal')&&$('specModal').style.display==='flex'){closeSpectatorModal();return 1;}
   if($('actModal').style.display==='flex'){closeActModal(true);return 1;}
   if($('tauntModal').style.display==='flex'){$('tauntModal').style.display='';return 1;}
   if($('devLoginModal').style.display==='flex'){$('devLoginModal').style.display='';return 1;}
@@ -4392,6 +4621,7 @@ window.onAndroidBack=function(){
   if($('mmModal').style.display==='flex'){stopMatchmaking();return 1;}
   if(curScreen==='settings'){closeMenu();return 1;}
   if($('end').style.display==='flex'){$('end').style.display='';return 1;}
+  if(curScreen==='game'&&G&&G.mode==='net'&&conn)publishLiveMatchState();
   if(curScreen==='game'){
     if(playCtx==='puzzle')showScreen('puzzles');
     else if(playCtx==='lesson')showScreen('learn');
@@ -4419,8 +4649,8 @@ function triggerBrilliantReport(sanStr,customRu=null){
   $('brilModal').style.display='flex';
   coachShowSubtitle(co.id,ru,true,co.id==='tamaev'?'magnus':'');
   render();
-  if(co.id==='tamaev'){
-    setTimeout(()=>playCoachClip('tamaev','magnus'),360);
+  if(co.id==='tamaev'&&isCoachMatchActive()){
+    setTimeout(()=>{if(isCoachMatchActive())playCoachClip('tamaev','magnus');},360);
   }
 }
 $('btnCloseBril').onclick=()=>{$('brilModal').style.display=''};
@@ -4715,7 +4945,7 @@ function move(m,fromDrag=false){
   save();render(fromDrag?null:m,true);
 
   // STRICT EVENT-TO-CLIP ROUTING (ZERO OVERLAPS, ZERO WRONG MOMENTS)
-  if(!G.over&&G.mode!=='net'){
+  if(!G.over&&isCoachMatchActive()){
     if(isHumanMove){
       if(cid==='burmaldasik'){
         if(ply===1){
@@ -4783,7 +5013,7 @@ function move(m,fromDrag=false){
           }
         });
       }
-    }else if(G.mode==='coach'||G.mode==='ai'){
+    }else if(isCoachMatchActive()){
       if(cid==='mikhail'){
         // Mikhail rules: #2 Mikhail gives check, #3 we blundered & he eats it, #1 Mikhail eats piece, #7 Mikhail slept
         const wasOurBlunder=(m.to===lastHumanHungSq&&ply===lastHumanHungPly+1)||(ply===lastHumanBlunderPly+1);
@@ -4827,14 +5057,35 @@ function move(m,fromDrag=false){
     }
   }
 
-  // Anti-Cheat 2.0: track suspicious consecutive exact top-engine moves in online matches
-  if(G.mode==='net'&&isHumanMove&&!G.over&&G.moves.length>=6){
-    askWorker('live',{s:sBefore,m}).then(d=>{
-      if(!d||!d.res)return;
-      if(d.res.drop<=0.35){
-        if(++myTopLineStreak>=5){myAcFlags++;myTopLineStreak=0;publishPlayerPresence();}
-      }else myTopLineStreak=0;
-    });
+  // Anti-Cheat 2.5 (V17): accuracy %, engine streak, robotic tempo & live spectator broadcast
+  if(G.mode==='net'){
+    if(isHumanMove&&!G.over){
+      const nowT=Date.now();
+      if(acMatch.lastMoveAt){
+        const dt=(nowT-acMatch.lastMoveAt)/1000;
+        acMatch.times.push(dt);
+        if(acMatch.times.length>=5){
+          const rec=acMatch.times.slice(-5);
+          const avg=rec.reduce((a,b)=>a+b,0)/rec.length;
+          const dev=Math.max(...rec.map(x=>Math.abs(x-avg)));
+          if(avg>=2.2&&avg<=9.0&&dev<=1.1)acMatch.robotic++;
+        }
+      }
+      acMatch.lastMoveAt=nowT;
+      if(G.moves.length>=4){
+        askWorker('live',{s:sBefore,m}).then(d=>{
+          if(!d||!d.res)return;
+          acMatch.evalMoves++;
+          if(d.res.drop<=0.35){
+            acMatch.topMoves++;
+            if(++myTopLineStreak>acMatch.maxStreak)acMatch.maxStreak=myTopLineStreak;
+            if(myTopLineStreak>=5){myAcFlags++;publishPlayerPresence();}
+          }else myTopLineStreak=0;
+          publishLiveMatchState();
+        });
+      }
+    }
+    publishLiveMatchState();
   }
 
   ai();
@@ -4869,7 +5120,7 @@ async function ai(){
   setTimeout(()=>{if(id!=tick)return;busy=false;view=null;move(m,false)},wait);
 }
 
-function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,linkedTgBot,deviceId}))}catch(e){}}
+function save(){try{localStorage.setItem('chess_cc_v4',JSON.stringify({S,P,ST,G:playCtx==='game'?G:savedNormalG(),takenNicks,banList,staffRoles,globalNews,linkedTgBot,emailCfg,clanChatCache,deviceId}))}catch(e){}}
 function savedNormalG(){try{const raw=JSON.parse(localStorage.getItem('chess_cc_v4')||'{}');return raw.G||null}catch(e){return null}}
 function syncSoundIcon(){$('imgMute').src=S.sound?'icons/sound.png':'icons/mute.png'}
 
@@ -4899,6 +5150,7 @@ function renderHome(){
   hn.textContent=P.nick||'Игрок';
   hn.className='pn '+(styled?nickColorCls(P.devColor):'');
   $('homeVer').style.display=hasVipCheckmark(P)?'inline-grid':'none';
+  updateHomeClanWidget();
   $('homeProfile').classList.toggle('is-dev',!!P.isDev);
   $('homeProfile').classList.toggle('is-staff',isStaffOnly());
   $('homeDevBtn').classList.toggle('show',!!P.isDev);
@@ -5156,6 +5408,7 @@ function renderDevPanel(){
   if(hasPerm('badges'))allowedTabs.push('style');
   if(owner)allowedTabs.push('team');
   if(hasPerm('radar'))allowedTabs.push('bans');
+  if(hasPerm('spectate')||hasPerm('radar'))allowedTabs.push('spectate');
   if(hasPerm('news'))allowedTabs.push('news');
   if(owner)allowedTabs.push('codes');
   if(!allowedTabs.length)allowedTabs.push('style');
@@ -5198,7 +5451,7 @@ function renderDevPanel(){
   $('devColorPicker').innerHTML=DEV_COLORS.map(c=>`
     <button class="cp-chip ${P.devColor===c.id?'on':''} ${c.cls}" data-dc="${c.id}">${c.name}</button>`).join('');
 
-  renderServerDots();syncTgButtonLabels();
+  renderServerDots();syncTgButtonLabels();syncEmailCfgInputs();
   if(owner){renderDevBans();renderTeamList();}
   renderDevPlayers();
 }
@@ -5369,7 +5622,9 @@ function render(anim=null,fullBars=false){
   $('rushHud').classList.toggle('show',!!(rushState&&rushState.active));
   $('btnTauntOpen').style.display=(!isTrain&&G.mode==='net'&&conn)?'grid':'none';
   $('btnArrowMode').classList.toggle('active-tool',!!arrowMode);
-  $('coachBar').classList.toggle('hidden',!isTrain&&!S.coachBar);
+  const showCoachBar=isTrain||(G.mode==='coach'&&S.coachBar);
+  $('coachBar').classList.toggle('hidden',!showCoachBar);
+  if($('btnReplayCoach'))$('btnReplayCoach').style.display=isCoachMatchActive()?'grid':'none';
   $('btnHomeLbl').textContent=playCtx==='puzzle'?'Задачи':playCtx==='lesson'?'Учёба':'Главная';
   if(!rev){
     $('bar').style.display=isTrain?'none':'grid';
@@ -5895,7 +6150,7 @@ function showEnd(){
     const w=winner(),two=G.mode=='two',k=!w?'draw':two||w==G.me?'win':'lose',e=$('end');
     const ic=!w?'icons/draw.png':k=='win'?'icons/victory.png':'icons/defeat.png';
     const endCid=curCoachId();
-    if(w){
+    if(w&&isCoachMatchActive()){
       if(endCid==='burmaldasik'){
         if(k==='win'){
           const loseKey=['net','mashina'][coachRot.burmLose++%2];
@@ -6032,7 +6287,7 @@ function decodeMqtt(p){
   return String(p);
 }
 const dial=url=>new Promise(ok=>{const c=mqtt.connect(url,{connectTimeout:8000,reconnectPeriod:2000,keepalive:20,queueQoSZero:false}),t=setTimeout(()=>{c.end(true);ok(null)},9000);c.once('connect',()=>{clearTimeout(t);ok(c)})});
-function drop(){seq++;const l=link;link=conn=null;lastRoomCode='';if(l){l.send({a:'bye'});l.close()}renderSetup()}
+function drop(){clearLiveMatchState();seq++;const l=link;link=conn=null;lastRoomCode='';isTourneyRoom=false;resetAcMatch();if(l){l.send({a:'bye'});l.close()}renderSetup()}
 function sync(){if(G&&G.mode=='net')conn?.send({a:'game',G})}
 function onData(d){
   if(!link)return;
@@ -6129,8 +6384,9 @@ async function online(code,asHost,forceFresh=false){
   renderSetup();
   note(host?`Комната создана! Ждём друга по коду ${room}`:`Ищу комнату ${room}…`);
 }
+function myAcSummary(){const pct=acMatch.evalMoves?Math.round((acMatch.topMoves/acMatch.evalMoves)*100):0;let risk=0;risk+=Math.min(45,myTabSwitches*15);if(acMatch.evalMoves>=5&&pct>=82)risk+=Math.min(45,Math.round((pct-72)*2));risk+=Math.min(25,acMatch.maxStreak*4);risk+=Math.min(20,acMatch.robotic*8);return{tabs:myTabSwitches,evalM:acMatch.evalMoves,topM:acMatch.topMoves,pct,streak:acMatch.maxStreak,rob:acMatch.robotic,risk:Math.min(100,risk)};}
 function publicPeerProf(){
-  const st=hasStyleAccess();return{nick:P.nick||'Игрок',country:P.country,avaId:P.avaId||'k1',frame:P.frame||'none',elo:getDisplayElo(P,ST),customAva:(P.avaId==='custom'&&P.customAva&&P.customAva.length<18000)?P.customAva:'',verified:!!P.verified,hasCheck:hasVipCheckmark(P),isDev:!!P.isDev,staffTitle:isStaffOnly()?(P.staffRole.title||'АДМИН'):'',devBadges:st?P.devBadges:[],devColor:st?P.devColor:'white',devTitle:P.isDev?(P.devTitle||'DEV'):(isStaffOnly()?(P.staffRole.title||'АДМИН'):''),tabs:myTabSwitches};
+  const st=hasStyleAccess();return{nick:P.nick||'Игрок',country:P.country,avaId:P.avaId||'k1',frame:P.frame||'none',elo:getDisplayElo(P,ST),customAva:(P.avaId==='custom'&&P.customAva&&P.customAva.length<18000)?P.customAva:'',verified:!!P.verified,hasCheck:hasVipCheckmark(P),isDev:!!P.isDev,staffTitle:isStaffOnly()?(P.staffRole.title||'АДМИН'):'',devBadges:st?P.devBadges:[],devColor:st?P.devColor:'white',devTitle:P.isDev?(P.devTitle||'DEV'):(isStaffOnly()?(P.staffRole.title||'АДМИН'):''),clanId:P.clanId||'',tabs:myTabSwitches,ac:myAcSummary()};
 }
 function ping(){link?.send({a:'ping',id:G?G.id:'',n:G?G.moves.length:0,o:!!(G&&G.over),prof:publicPeerProf()})}
 setInterval(()=>{
@@ -6177,7 +6433,7 @@ $('qAuto').onchange=e=>{S.auto=e.target.checked;save()};
 $('qFace').onchange=e=>{S.face=e.target.checked;save()};
 $('btnStartSetup').onclick=()=>{if(conn)drop();S.mode=setupTab==='coach'?'coach':setupTab==='two'?'two':'ai';save();newGame(null,true)};
 $('bHost').onclick=()=>online();
-$('bJoin').onclick=()=>{const c=$('code').value.trim().toUpperCase();if(c)online(c);else toast('Введите код друга')};
+$('bJoin').onclick=()=>{const c=$('code').value.trim().toUpperCase();if(c){isTourneyRoom=c.startsWith('T')||!!($('chkTourneyRoom')?.checked);online(c);}else toast('Введите код друга')};
 $('bCopyRoom').onclick=()=>{if(lastRoomCode)copyTxt(lastRoomCode,'Код комнаты скопирован!')};
 $('bOff').onclick=()=>{drop();try{localStorage.removeItem('chessroom')}catch(e){}note('Отключено');toast('Вы отключились')};
 
@@ -6511,10 +6767,12 @@ $('btnAuthSubmit').onclick=async()=>{
   if(pass.length<6){errEl.textContent='Пароль должен быть не короче 6 символов';return;}
 
   const expected=await expectedCodeForEmail(mail);
-  if(code!==expected){
-    errEl.textContent='Неверный код! Напишите @pristmarin в Telegram, чтобы получить код для вашей почты.';
+  const validEmailOtp=!!(pendingEmailOtp&&pendingEmailOtp.email===mail&&Date.now()<pendingEmailOtp.exp&&code===pendingEmailOtp.code);
+  if(code!==expected&&!validEmailOtp){
+    errEl.textContent='Неверный или просроченный код! Нажми «📧 Отправить код на почту» или получи резервный код в Telegram.';
     return;
   }
+  pendingEmailOtp=null;
 
   errEl.className='field-ok';errEl.textContent='Проверяю уникальный ник…';
   const chk=await checkAndClaimNickOnline(nr.norm);
@@ -6806,7 +7064,7 @@ function showBoardTaunt(cid,clipKey,fromName){
   $('tauntPopTxt').textContent=cl.ru;
   const pop=$('tauntPop');pop.classList.add('show');
   clearTimeout(pop._tm);pop._tm=setTimeout(()=>pop.classList.remove('show'),2600);
-  playCoachClip(cid,clipKey,true);
+  window._allowTauntVoice=true;playCoachClip(cid,clipKey,true);window._allowTauntVoice=false;
 }
 $('btnTauntOpen').onclick=()=>{
   const list=[
@@ -6917,7 +7175,7 @@ $('btnGrantRole').onclick=()=>{
   ownerGrantRole($('inpRoleNick').value,ttl,{
     check:$('pmCheck').checked||/vip|вип/i.test(ttl),
     badges:$('pmBadges').checked,frames:$('pmFrames').checked,
-    taunts:$('pmTaunts').checked,news:$('pmNews').checked,radar:$('pmRadar').checked
+    taunts:$('pmTaunts').checked,news:$('pmNews').checked,radar:$('pmRadar').checked,spectate:$('pmSpectate')?$('pmSpectate').checked:true
   });
 };
 $('btnRefreshTeam').onclick=refreshTeamRadar;
@@ -6941,6 +7199,608 @@ $('btnCheckNickBan').onclick=()=>adminVerifyBanOnServers($('inpBanNick').value);
 $('btnSaveTgBot').onclick=()=>ownerSaveTgBot($('inpTgBotUser').value);
 $('btnClearTgBot').onclick=()=>ownerSaveTgBot('');
 
+
+/* ============================================================================
+   V17.0 FINAL MODULE: CLANS (3 CLANS, MAX 20, LIVE CHAT, TOP-5),
+   EMAIL OTP REGISTRATION, LIVE TOURNAMENT SPECTATOR & ANTI-CHEAT CONSOLE
+   ============================================================================ */
+const CLANS_DEF={
+  burm:{
+    id:'burm',name:'Бурмолдосики',emoji:'🟢',leader:'Бурмалдасик',
+    img:'clans/clan_burm.jpg',cls:'burm',max:20,
+    desc:'Жёсткий натиск, хитрые ловушки, бриллиантовые жертвы и настрой до последней пешки. Здесь не сдаются даже без ферзя!'
+  },
+  koch:{
+    id:'koch',name:'Кочбратаны',emoji:'🔥',leader:'Карапуз (Тамаев)',
+    img:'clans/clan_koch.jpg',cls:'koch',max:20,
+    desc:'Железная мощь, тотальный прессинг и сокрушительные атаки по центру. Выходят на доску, чтобы сносить королей и забирать главный куш!'
+  },
+  lid:{
+    id:'lid',name:'Lid Energi',emoji:'⚡',leader:'Михаил (Литвин)',
+    img:'clans/clan_lid.jpg',cls:'lid',max:20,
+    desc:'Бешеный темп, молниеносная тактика и заряд энергии на каждую партию. Никакой скуки — только скорость, хайп и красивая победа!'
+  }
+};
+let clanRosters={burm:{},koch:{},lid:{}};
+let clanChatCache={burm:[],koch:[],lid:[]};
+let clanSubTab='roster';
+let clanForceBrowse=false;
+let emailCfg={apiUrl:'',ejsSvc:'',ejsTpl:'',ejsKey:''};
+let pendingEmailOtp=null;
+let emailOtpCooldown=0,emailOtpTimer=0;
+let isTourneyRoom=false;
+let acMatch={evalMoves:0,topMoves:0,maxStreak:0,lastMoveAt:0,times:[],robotic:0};
+let liveMatchesMap={};
+let activeSpecRoom='';
+let specClient=null;
+
+function resetAcMatch(){
+  acMatch={evalMoves:0,topMoves:0,maxStreak:0,lastMoveAt:0,times:[],robotic:0};
+  myTopLineStreak=0;
+}
+
+function escHtml(s){
+  return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function clanTagHTML(cid){
+  const c=CLANS_DEF[cid];if(!c)return '';
+  return `<span class="clan-tag-mini ${c.cls}">${c.emoji} ${c.name}</span>`;
+}
+
+function updateHomeClanWidget(){
+  const c=CLANS_DEF[P.clanId];
+  if($('homeClanImg'))$('homeClanImg').src=c?c.img:'clans/clan_burm.jpg';
+  if($('homeClanTitle'))$('homeClanTitle').textContent=c?`${c.emoji} Клан: ${c.name}`:'⚔ Кланы и Битва Кланов';
+  if($('homeClanSub'))$('homeClanSub').textContent=c?'Состав, Топ-5, чат клана и турнир на призы':'Бурмолдосики • Кочбратаны • Lid Energi (до 20 чел.)';
+  if($('moreClanImg'))$('moreClanImg').src=c?c.img:'clans/clan_burm.jpg';
+  if($('mBadgeClan'))$('mBadgeClan').textContent=c?c.name:'Выбрать';
+}
+
+/* ----- EMAIL OTP REGISTRATION ----- */
+function syncEmailCfgInputs(){
+  if($('inpEmailApiUrl')&&document.activeElement!==$('inpEmailApiUrl'))$('inpEmailApiUrl').value=emailCfg.apiUrl||'';
+  if($('inpEjsSvc')&&document.activeElement!==$('inpEjsSvc'))$('inpEjsSvc').value=emailCfg.ejsSvc||'';
+  if($('inpEjsTpl')&&document.activeElement!==$('inpEjsTpl'))$('inpEjsTpl').value=emailCfg.ejsTpl||'';
+  if($('inpEjsKey')&&document.activeElement!==$('inpEjsKey'))$('inpEjsKey').value=emailCfg.ejsKey||'';
+}
+
+async function ownerSaveEmailCfg(){
+  if(!P.isDev)return;
+  const cfg={
+    apiUrl:($('inpEmailApiUrl')?.value||'').trim(),
+    ejsSvc:($('inpEjsSvc')?.value||'').trim(),
+    ejsTpl:($('inpEjsTpl')?.value||'').trim(),
+    ejsKey:($('inpEjsKey')?.value||'').trim(),
+    ts:Date.now()
+  };
+  emailCfg=cfg;save();
+  if($('emailCfgStatus'))$('emailCfgStatus').textContent='Рассылаю настройки почты всем игрокам…';
+  const res=await publishAllBrokers('shahkk_cfg_v17/email',JSON.stringify(cfg),true,{type:'emailcfg',cfg});
+  if($('emailCfgStatus'))$('emailCfgStatus').textContent=res.ok>0?`✓ Email-шлюз сохранён и отправлен всем (серверов: ${res.ok}/${res.total})!`:'Сохранено локально (нет сети)';
+  toast('Настройки Email сохранены ✓');
+}
+
+function startEmailCooldown(btn){
+  emailOtpCooldown=60;
+  clearInterval(emailOtpTimer);
+  const upd=()=>{
+    if(!btn)return;
+    if(emailOtpCooldown>0){
+      btn.disabled=true;
+      btn.textContent=`📧 Повторить через ${emailOtpCooldown} сек`;
+      emailOtpCooldown--;
+    }else{
+      clearInterval(emailOtpTimer);
+      btn.disabled=false;
+      btn.textContent='📧 Отправить код на почту';
+    }
+  };
+  upd();
+  emailOtpTimer=setInterval(upd,1000);
+}
+
+async function sendEmailOtpCode(mailInputId,nickInputId,hintId,btnEl){
+  const mail=($(mailInputId)?.value||'').trim().toLowerCase();
+  const nick=($(nickInputId)?.value||P.nick||'Игрок').trim();
+  const hint=$(hintId);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){
+    if(hint){hint.style.color='#fca5a5';hint.textContent='Сначала введите корректную почту (Email).';}
+    toast('Введите корректный Email');return;
+  }
+  const hasApi=!!(emailCfg&&emailCfg.apiUrl&&/^https?:\/\//i.test(emailCfg.apiUrl));
+  const hasEjs=!!(emailCfg&&emailCfg.ejsSvc&&emailCfg.ejsTpl&&emailCfg.ejsKey);
+  if(!hasApi&&!hasEjs){
+    if(hint){
+      hint.style.color='#fde047';
+      hint.textContent='Почтовый шлюз ещё не подключён создателем — нажми кнопку Telegram ниже, бот выдаст код за 2 секунды!';
+    }
+    toast('Используй резервный код в Telegram');
+    return;
+  }
+  const otp=String(100000+Math.floor(Math.random()*900000));
+  pendingEmailOtp={email:mail,code:otp,exp:Date.now()+600000};
+  if(hint){hint.style.color='#93c5fd';hint.textContent=`Отправляю 6-значный код на ${mail}…`;}
+  if(btnEl)btnEl.disabled=true;
+  try{
+    let ok=false,errTxt='';
+    if(hasApi){
+      const r=await fetch(emailCfg.apiUrl,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({email:mail,code:otp,nick})
+      });
+      const j=await r.json().catch(()=>({ok:r.ok}));
+      ok=!!(r.ok&&j.ok!==false);
+      errTxt=j.error||('HTTP '+r.status);
+    }else{
+      const r=await fetch('https://api.emailjs.com/api/v1.0/email/send',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          service_id:emailCfg.ejsSvc,
+          template_id:emailCfg.ejsTpl,
+          user_id:emailCfg.ejsKey,
+          template_params:{to_email:mail,email:mail,to_name:nick,nick,code:otp,passcode:otp}
+        })
+      });
+      ok=r.ok;
+      if(!ok)errTxt=await r.text().catch(()=>'Ошибка EmailJS');
+    }
+    if(ok){
+      if(hint){hint.style.color='#86efac';hint.textContent=`✓ Код отправлен на ${mail}! Проверь «Входящие» и «Спам».`;}
+      toast('Код отправлен на почту ✓');
+      startEmailCooldown(btnEl);
+    }else{
+      pendingEmailOtp=null;
+      if(btnEl)btnEl.disabled=false;
+      if(hint){hint.style.color='#fca5a5';hint.textContent=`Не удалось отправить письмо (${errTxt}). Воспользуйся кнопкой Telegram ниже.`;}
+    }
+  }catch(e){
+    pendingEmailOtp=null;
+    if(btnEl)btnEl.disabled=false;
+    if(hint){hint.style.color='#fca5a5';hint.textContent='Нет связи с почтовым сервером. Воспользуйся кнопкой Telegram ниже.';}
+  }
+}
+
+/* ----- CLANS ENGINE (3 CLANS, MAX 20, TOP-5, LIVE CHAT) ----- */
+async function syncAllClansFromNetwork(){
+  try{
+    const res=await scanAllBrokers(['shahkk_clans_v17/burm/+','shahkk_clans_v17/koch/+','shahkk_clans_v17/lid/+'],1800);
+    const next={burm:{},koch:{},lid:{}};
+    for(const item of res){
+      const parts=item.topic.split('/');
+      const cid=parts[1],norm=parts[2];
+      if(!CLANS_DEF[cid]||!norm)continue;
+      if(!item.text){delete next[cid][norm];continue;}
+      try{
+        const u=JSON.parse(item.text);
+        if(u&&u.active&&u.clanId===cid){
+          const prev=next[cid][norm];
+          if(!prev||(u.ts||0)>=(prev.ts||0))next[cid][norm]=u;
+        }
+      }catch(e){}
+    }
+    // Always keep myself in my chosen clan locally so UI is instant
+    if(P.clanId&&CLANS_DEF[P.clanId]){
+      const myNorm=P.nickNorm||normalizeNick(P.nick);
+      if(myNorm)next[P.clanId][myNorm]=myClanMemberRecord(P.clanId);
+    }
+    clanRosters=next;
+    renderClansUI();
+  }catch(e){}
+}
+
+function myClanMemberRecord(cid){
+  return {
+    active:true,clanId:cid,
+    nick:P.nick||'Игрок',norm:P.nickNorm||normalizeNick(P.nick)||deviceId,
+    country:P.country||'RU',elo:getDisplayElo(P,ST),wins:ST.wins||0,games:ST.played||0,
+    avaId:P.avaId||'k1',frame:P.frame||'none',isDev:!!P.isDev,
+    staffTitle:isStaffOnly()?(P.staffRole.title||'АДМИН'):'',ts:Date.now()
+  };
+}
+
+async function joinClan(cid){
+  const c=CLANS_DEF[cid];if(!c)return;
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  if(!myNorm||myNorm==='игрок'){toast('Сначала задай свой ник в профиле');return;}
+  toast('Проверяю свободные места…');
+  await syncAllClansFromNetwork();
+  const members=Object.values(clanRosters[cid]||{});
+  const alreadyIn=members.some(m=>m.norm===myNorm);
+  if(!alreadyIn&&members.length>=c.max){
+    toast(`Клан «${c.name}» уже заполнен (20 / 20)!`);
+    return;
+  }
+  // Remove from previous clan if switching
+  if(P.clanId&&P.clanId!==cid&&CLANS_DEF[P.clanId]){
+    await publishAllBrokers(`shahkk_clans_v17/${P.clanId}/${myNorm}`,'',true);
+    delete clanRosters[P.clanId][myNorm];
+  }
+  const rec=myClanMemberRecord(cid);
+  P.clanId=cid;clanForceBrowse=false;
+  clanRosters[cid][myNorm]=rec;
+  save();
+  await publishAllBrokers(`shahkk_clans_v17/${cid}/${myNorm}`,JSON.stringify(rec),true);
+  resubscribeBgControl();
+  publishPlayerPresence();
+  updateHomeClanWidget();
+  renderClansUI();
+  snd('brilliant');
+  toast(`Ты вступил в клан «${c.name}»!`);
+}
+
+async function leaveMyClan(){
+  const old=P.clanId;
+  if(!old||!CLANS_DEF[old])return;
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  P.clanId='';clanForceBrowse=false;
+  if(myNorm&&clanRosters[old])delete clanRosters[old][myNorm];
+  save();
+  if(myNorm)await publishAllBrokers(`shahkk_clans_v17/${old}/${myNorm}`,'',true);
+  resubscribeBgControl();
+  publishPlayerPresence();
+  updateHomeClanWidget();
+  renderClansUI();
+  toast('Вы вышли из клана');
+}
+
+function handleIncomingClanMsg(cid,msg){
+  if(!msg||!msg.id||!msg.text)return;
+  const arr=clanChatCache[cid]||(clanChatCache[cid]=[]);
+  if(arr.some(x=>x.id===msg.id))return;
+  arr.push(msg);
+  if(arr.length>50)arr.splice(0,arr.length-50);
+  save();
+  if(curScreen==='clans'&&P.clanId===cid&&clanSubTab==='chat')renderClanChat();
+}
+
+async function sendClanChatMessage(text,roomCode=''){
+  const cid=P.clanId;if(!cid||!CLANS_DEF[cid])return;
+  const clean=String(text||'').trim().slice(0,160);
+  if(!clean&&!roomCode)return;
+  const msg={
+    id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+    nick:P.nick||'Игрок',norm:P.nickNorm||normalizeNick(P.nick),
+    elo:getDisplayElo(P,ST),text:clean,room:roomCode||'',ts:Date.now()
+  };
+  handleIncomingClanMsg(cid,msg);
+  await publishAllBrokers('shahkk_clanchat_v17/'+cid,JSON.stringify(msg),false);
+}
+
+function renderClanChat(){
+  const box=$('clanChatBox');if(!box)return;
+  const arr=clanChatCache[P.clanId]||[];
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  if(!arr.length){
+    box.innerHTML='<div style="text-align:center;color:var(--tx2);font-size:12px;margin:auto">Чат клана пуст. Напиши привет соклановцам или кинь вызов на спарринг!</div>';
+    return;
+  }
+  box.innerHTML=arr.map(m=>{
+    const isMe=m.norm===myNorm;
+    const t=new Date(m.ts||Date.now());
+    const tm=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    const inv=m.room?`<div><button class="chat-inv-btn" data-joinroom="${escHtml(m.room)}">⚔ Войти в комнату ${escHtml(m.room)}</button></div>`:'';
+    return `<div class="chat-msg ${isMe?'me':''}">
+      <div class="chat-msg-head"><span>${escHtml(m.nick)}</span><span style="color:var(--tx2);font-weight:700">${m.elo||800} ELO • ${tm}</span></div>
+      <div class="chat-msg-txt">${escHtml(m.text)}</div>
+      ${inv}
+    </div>`;
+  }).join('');
+  box.scrollTop=box.scrollHeight;
+}
+
+function renderClansUI(){
+  updateHomeClanWidget();
+  const inClan=!!(P.clanId&&CLANS_DEF[P.clanId])&&!clanForceBrowse;
+  if($('clansPickView'))$('clansPickView').style.display=inClan?'none':'flex';
+  if($('clanHubView'))$('clanHubView').style.display=inClan?'flex':'none';
+
+  // Render 3 clan selection cards
+  const pickList=$('clansPickList');
+  if(pickList){
+    pickList.innerHTML=Object.values(CLANS_DEF).map(c=>{
+      const cnt=Object.keys(clanRosters[c.id]||{}).length;
+      const isFull=cnt>=c.max;
+      const isMine=P.clanId===c.id;
+      const btnTxt=isMine?'Открыть мой клан':(isFull?'Клан заполнен (20/20)':'Вступить в клан');
+      return `<div class="clan-card-pick ${c.cls}">
+        <div class="clan-head-row">
+          <img class="clan-emblem" src="${c.img}" alt="${c.name}">
+          <div class="clan-meta">
+            <h3>${c.emoji} ${c.name} <span class="clan-cnt-pill ${isFull?'full':''}">${cnt} / ${c.max}</span></h3>
+            <div style="font-size:11.5px;color:#facc15;font-weight:800;margin-bottom:3px">Лидер: ${c.leader}</div>
+            <div class="clan-desc">${c.desc}</div>
+          </div>
+        </div>
+        <button class="btn-3d ${isMine?'bril':(isFull?'sec':'')}" data-joinclan="${c.id}" ${(!isMine&&isFull)?'disabled':''} style="font-size:14px;padding:10px 12px">${btnTxt}</button>
+      </div>`;
+    }).join('');
+  }
+
+  if(!inClan)return;
+  const c=CLANS_DEF[P.clanId];
+  const members=Object.values(clanRosters[c.id]||{}).sort((a,b)=>(b.elo||800)-(a.elo||800)||(b.wins||0)-(a.wins||0));
+  if($('clanHubImg'))$('clanHubImg').src=c.img;
+  if($('clanHubName'))$('clanHubName').innerHTML=`${c.emoji} ${c.name} <span class="clan-cnt-pill">${members.length} / ${c.max}</span>`;
+  if($('clanHubDesc'))$('clanHubDesc').textContent=c.desc;
+  if($('clanRosterHead'))$('clanRosterHead').textContent=`Участники клана (${members.length} / ${c.max})`;
+
+  document.querySelectorAll('#clanTabs .clan-tab').forEach(b=>b.classList.toggle('on',b.dataset.ct===clanSubTab));
+  document.querySelectorAll('#clanHubView .clan-pane').forEach(p=>p.classList.toggle('on',p.id==='cp-'+clanSubTab));
+
+  const myNorm=P.nickNorm||normalizeNick(P.nick);
+  if($('clanRosterList')){
+    if(!members.length){
+      $('clanRosterList').innerHTML='<span style="font-size:12px;color:var(--tx2)">Загружаю участников клана…</span>';
+    }else{
+      $('clanRosterList').innerHTML=members.map((m,idx)=>{
+        const isTop5=idx<5;
+        const isMe=m.norm===myNorm;
+        const co=countryByCode(m.country);
+        return `<div class="clan-mem-row ${isTop5?'top5':''}">
+          <div class="clan-rank-num">${idx+1}</div>
+          <div class="adm-row-info">
+            <b>${co.flag} ${escHtml(m.nick)} ${isTop5?'<span class="top5-pill">ТОП-5</span>':''} ${isMe?'<span class="dev-title-tag">ТЫ</span>':''}</b>
+            <span>${Math.round(m.elo||800)} ELO • Побед: ${m.wins||0}</span>
+          </div>
+          ${isMe?'':`<button class="resume-btn" data-clanduel="${escHtml(m.nick)}" style="padding:6px 9px;font-size:11.5px">⚔ Вызвать</button>`}
+        </div>`;
+      }).join('');
+    }
+  }
+  renderClanChat();
+}
+
+function renderClansScreen(){
+  renderClansUI();
+  if(P.clanId&&CLANS_DEF[P.clanId]){
+    const myNorm=P.nickNorm||normalizeNick(P.nick);
+    if(myNorm)publishAllBrokers(`shahkk_clans_v17/${P.clanId}/${myNorm}`,JSON.stringify(myClanMemberRecord(P.clanId)),true);
+  }
+  syncAllClansFromNetwork();
+}
+
+/* ----- LIVE TOURNAMENT SPECTATOR & ANTI-CHEAT MONITOR (V17) ----- */
+function publishLiveMatchState(){
+  if(!G||G.mode!=='net'||!lastRoomCode||!conn)return;
+  if(G.over){clearLiveMatchState();return;}
+  try{
+    const myProf=publicPeerProf();
+    const oppProf=oppPeerProf||{nick:'Соперник',elo:800,clanId:'',ac:{tabs:0,pct:0,streak:0,rob:0,risk:0}};
+    const wProf=G.me==='w'?myProf:oppProf;
+    const bProf=G.me==='b'?myProf:oppProf;
+    const payload={
+      room:lastRoomCode,
+      tourney:!!(isTourneyRoom||String(lastRoomCode).startsWith('T')),
+      fen:fenFromState(cur()),
+      san:(G.san||[]).slice(-40),
+      ply:(G.moves||[]).length,
+      turn:cur().t,
+      white:{nick:wProf.nick,elo:wProf.elo||800,clanId:wProf.clanId||'',ac:wProf.ac||{tabs:wProf.tabs||0,pct:0,streak:0,rob:0,risk:0}},
+      black:{nick:bProf.nick,elo:bProf.elo||800,clanId:bProf.clanId||'',ac:bProf.ac||{tabs:bProf.tabs||0,pct:0,streak:0,rob:0,risk:0}},
+      ts:Date.now()
+    };
+    publishAllBrokers('shahkk_live_matches_v17/'+lastRoomCode,JSON.stringify(payload),true);
+  }catch(e){}
+}
+
+function clearLiveMatchState(){
+  if(!lastRoomCode)return;
+  try{publishAllBrokers('shahkk_live_matches_v17/'+lastRoomCode,'',true);}catch(e){}
+}
+
+setInterval(()=>{if(curScreen==='game'&&G&&G.mode==='net'&&conn&&!G.over)publishLiveMatchState();},9000);
+
+async function scanLiveMatchesForAdmin(){
+  if(!(hasPerm('spectate')||hasPerm('radar')))return;
+  const listEl=$('specMatchesList');
+  if(listEl)listEl.innerHTML='<span style="font-size:12px;color:#7dd3fc">Сканирую активные матчи на всех серверах…</span>';
+  const rows=await scanAllBrokers('shahkk_live_matches_v17/+',2000);
+  const now=Date.now();
+  const map={};
+  for(const r of rows){
+    if(!r.text)continue;
+    try{
+      const m=JSON.parse(r.text);
+      if(!m||!m.room||(now-(m.ts||0))>180000)continue;
+      if(!map[m.room]||(m.ts||0)>(map[m.room].ts||0))map[m.room]=m;
+    }catch(e){}
+  }
+  liveMatchesMap=map;
+  renderSpecMatchesList();
+}
+
+function renderSpecMatchesList(){
+  const listEl=$('specMatchesList');if(!listEl)return;
+  const arr=Object.values(liveMatchesMap).sort((a,b)=>(b.tourney?1:0)-(a.tourney?1:0)||(b.ts||0)-(a.ts||0));
+  if(!arr.length){
+    listEl.innerHTML='<span style="font-size:12px;color:var(--tx2)">Сейчас нет активных онлайн-партий. Введи код комнаты выше или нажми «Обновить», когда игроки начнут матч.</span>';
+    return;
+  }
+  listEl.innerHTML=arr.map(m=>{
+    const maxRisk=Math.max(m.white?.ac?.risk||0,m.black?.ac?.risk||0);
+    const rCls=maxRisk>=65?'risk-hi':maxRisk>=35?'risk-mid':'risk-low';
+    const tPill=m.tourney?'<span class="top5-pill">🏆 ТУРНИР</span>':'<span class="clan-cnt-pill">ОНЛАЙН</span>';
+    return `<div class="adm-row">
+      <div class="adm-row-info">
+        <b>${tPill} Комната ${escHtml(m.room)} • <span class="risk-pill ${rCls}">Риск ${maxRisk}%</span></b>
+        <span>⚪ ${escHtml(m.white?.nick||'Белые')} vs ⚫ ${escHtml(m.black?.nick||'Чёрные')} • Ходов: ${Math.ceil((m.ply||0)/2)}</span>
+      </div>
+      <button class="adm-btn" style="background:rgba(56,189,248,.22);color:#7dd3fc" data-specopen="${escHtml(m.room)}">👁 Смотреть</button>
+    </div>`;
+  }).join('');
+}
+
+function renderSpectatorData(m){
+  if(!m)return;
+  liveMatchesMap[m.room]=m;
+  $('specTitle').textContent=`👁 ${m.tourney?'ТУРНИР • ':''}Комната ${m.room}`;
+  $('specSub').textContent=`Ход ${Math.ceil((m.ply||0)/2)} • Сейчас ходят ${m.turn==='w'?'БЕЛЫЕ':'ЧЁРНЫЕ'}`;
+  // Render live 8x8 board
+  const sb=$('specBoard');
+  if(sb&&m.fen){
+    const st=parseFenStr(m.fen);
+    let htmlStr='';
+    for(let i=0;i<64;i++){
+      const d=((i>>3)+i)&1?' d':'';
+      const p=st.b[i];
+      const img=p&&PIECE_SRC[p]?`<img src="${PIECE_SRC[p]}" alt="${p}">`:'';
+      htmlStr+=`<div class="spec-sq${d}">${img}</div>`;
+    }
+    sb.innerHTML=htmlStr;
+  }
+  // Moves log
+  if($('specMovesBox')){
+    const s=m.san||[];
+    if(!s.length)$('specMovesBox').textContent='Партия только началась…';
+    else{
+      let out=[];
+      for(let i=0;i<s.length;i+=2)out.push(`${(i>>1)+1}. ${s[i]}${s[i+1]?' '+s[i+1]:''}`);
+      $('specMovesBox').textContent=out.join('  ');
+      $('specMovesBox').scrollTop=$('specMovesBox').scrollHeight;
+    }
+  }
+  // Anti-Cheat cards
+  const acBlock=(pl,sideLbl)=>{
+    const ac=pl?.ac||{tabs:0,pct:0,streak:0,rob:0,risk:0};
+    const r=ac.risk||0;
+    const cCls=r>=65?'crit':r>=35?'warn':'';
+    const rCls=r>=65?'risk-hi':r>=35?'risk-mid':'risk-low';
+    return `<div class="ac-card ${cCls}">
+      <b>${sideLbl} ${escHtml(pl?.nick||'Игрок')} ${clanTagHTML(pl?.clanId)}</b>
+      <div><span class="risk-pill ${rCls}">Чит-риск: ${r}%</span></div>
+      <div>Сворачивания: <b>${ac.tabs||0}</b></div>
+      <div>1-я линия ИИ: <b>${ac.pct||0}%</b> (${ac.topM||0}/${ac.evalM||0})</div>
+      <div>Макс. серия ИИ: <b>${ac.streak||0}</b> • Темп: <b>${ac.rob||0}</b></div>
+    </div>`;
+  };
+  if($('specAcGrid'))$('specAcGrid').innerHTML=acBlock(m.white,'⚪')+acBlock(m.black,'⚫');
+  if($('specOwnerBans'))$('specOwnerBans').style.display=P.isDev?'grid':'none';
+}
+
+async function openSpectatorModal(roomCode){
+  const code=String(roomCode||'').trim().toUpperCase();
+  if(!code){toast('Введите код комнаты');return;}
+  closeSpectatorModal();
+  activeSpecRoom=code;
+  $('specModal').style.display='flex';
+  $('specTitle').textContent=`👁 Подключаюсь к комнате ${code}…`;
+  $('specSub').textContent='Слушаю ходы и античит-сигналы в реальном времени';
+  if(liveMatchesMap[code])renderSpectatorData(liveMatchesMap[code]);
+  try{
+    await lib();
+    for(const url of BROKERS){
+      const cl=await dial(url);
+      if(!cl)continue;
+      if(activeSpecRoom!==code){cl.end(true);return;}
+      specClient=cl;
+      cl.on('message',(t,p)=>{
+        if(t==='shahkk_live_matches_v17/'+code){
+          const txt=decodeMqtt(p).trim();
+          if(!txt){$('specSub').textContent='Партия завершена или игроки вышли.';return;}
+          try{renderSpectatorData(JSON.parse(txt));}catch(e){}
+        }
+      });
+      cl.subscribe('shahkk_live_matches_v17/'+code,{qos:0});
+      break;
+    }
+  }catch(e){toast('Нет связи с сервером наблюдения');}
+}
+
+function closeSpectatorModal(){
+  activeSpecRoom='';
+  if(specClient){try{specClient.end(true);}catch(e){} specClient=null;}
+  if($('specModal'))$('specModal').style.display='';
+}
+
+/* ----- V17 UI EVENT WIRING ----- */
+if($('homeClanBanner'))$('homeClanBanner').onclick=()=>showScreen('clans');
+if($('mRowClans'))$('mRowClans').onclick=()=>showScreen('clans');
+if($('btnAuthSendEmail'))$('btnAuthSendEmail').onclick=()=>sendEmailOtpCode('authEmail','authNick','authEmailHint',$('btnAuthSendEmail'));
+if($('btnSaveEmailCfg'))$('btnSaveEmailCfg').onclick=ownerSaveEmailCfg;
+if($('chkTourneyRoom'))$('chkTourneyRoom').onchange=e=>{isTourneyRoom=e.target.checked;};
+
+if($('clansPickList'))$('clansPickList').onclick=e=>{
+  const b=e.target.closest('[data-joinclan]');if(!b)return;
+  const cid=b.dataset.joinclan;
+  if(P.clanId===cid){clanForceBrowse=false;renderClansUI();return;}
+  joinClan(cid);
+};
+if($('btnClanViewAll'))$('btnClanViewAll').onclick=()=>{clanForceBrowse=true;renderClansUI();};
+if($('btnClanLeave'))$('btnClanLeave').onclick=()=>{
+  openActModal({
+    icon:'icons/draw.png',title:'Выйти из клана?',
+    sub:'Ты сможешь вступить в другой клан, если там есть свободные места (до 20 чел.).',
+    yesText:'Выйти из клана',noText:'Остаться',onYes:()=>leaveMyClan()
+  });
+};
+if($('clanTabs'))$('clanTabs').onclick=e=>{
+  const b=e.target.closest('.clan-tab');if(!b)return;
+  clanSubTab=b.dataset.ct;renderClansUI();
+};
+if($('btnClanRefresh'))$('btnClanRefresh').onclick=()=>{toast('Обновляю состав клана…');syncAllClansFromNetwork();};
+if($('btnSendClanChat'))$('btnSendClanChat').onclick=()=>{
+  const inp=$('inpClanChat');if(!inp||!inp.value.trim())return;
+  sendClanChatMessage(inp.value);inp.value='';
+};
+if($('inpClanChat'))$('inpClanChat').onkeydown=e=>{if(e.key==='Enter')$('btnSendClanChat').click();};
+if($('clanChatBox'))$('clanChatBox').onclick=e=>{
+  const b=e.target.closest('[data-joinroom]');if(!b)return;
+  const code=b.dataset.joinroom;
+  isTourneyRoom=code.startsWith('T');
+  online(code,false,true);
+};
+async function launchClanChallenge(targetNick=''){
+  isTourneyRoom=false;
+  await online(null,true,true);
+  if(lastRoomCode){
+    const txt=targetNick?`⚔ Вызываю @${targetNick} на клановый спарринг!`:'⚔ Кто в клановый спарринг за Топ-5? Залетайте!';
+    await sendClanChatMessage(txt,lastRoomCode);
+    toast(`Комната ${lastRoomCode} отправлена в чат клана!`);
+  }
+}
+if($('btnClanChallengeChat'))$('btnClanChallengeChat').onclick=()=>launchClanChallenge('');
+if($('clanRosterList'))$('clanRosterList').onclick=e=>{
+  const b=e.target.closest('[data-clanduel]');if(!b)return;
+  launchClanChallenge(b.dataset.clanduel);
+};
+if($('btnClanAskCode'))$('btnClanAskCode').onclick=()=>{
+  const c=CLANS_DEF[P.clanId];
+  openTelegramAction('tourney',`Привет! Я в Топ-5 клана «${c?c.name:'—'}». Мой ник: ${P.nick||'Игрок'}. Хочу оплатить 50 ₽ и получить спец. код на Битву Кланов!`);
+};
+if($('btnClanEnterBot'))$('btnClanEnterBot').onclick=()=>{
+  openTelegramAction('tourney','Открываю Клановые Турниры в боте!');
+};
+
+// Admin Spectator bindings
+if($('btnScanMatches'))$('btnScanMatches').onclick=scanLiveMatchesForAdmin;
+if($('btnOpenSpecRoom'))$('btnOpenSpecRoom').onclick=()=>openSpectatorModal($('inpSpecRoom').value);
+if($('specMatchesList'))$('specMatchesList').onclick=e=>{
+  const b=e.target.closest('[data-specopen]');if(b)openSpectatorModal(b.dataset.specopen);
+};
+if($('btnCloseSpec'))$('btnCloseSpec').onclick=closeSpectatorModal;
+if($('specModal'))$('specModal').onclick=e=>{if(e.target===$('specModal'))closeSpectatorModal();};
+if($('btnSpecWarn'))$('btnSpecWarn').onclick=async()=>{
+  if(!activeSpecRoom)return;
+  await publishAllBrokers('shahkk_live_v14',JSON.stringify({type:'judge_warn',room:activeSpecRoom,by:P.nick||'Админ',ts:Date.now()}),false);
+  toast('Предупреждение о проверке отправлено в матч ✓');
+};
+if($('btnSpecCopy'))$('btnSpecCopy').onclick=()=>{
+  const m=liveMatchesMap[activeSpecRoom];if(!m)return;
+  const w=m.white||{},b=m.black||{};
+  const txt=`👁 ОТЧЁТ СУДЬИ • Комната ${m.room}\n⚪ ${w.nick} (Риск ${w.ac?.risk||0}%, ИИ ${w.ac?.pct||0}%, сворачиваний ${w.ac?.tabs||0})\n⚫ ${b.nick} (Риск ${b.ac?.risk||0}%, ИИ ${b.ac?.pct||0}%, сворачиваний ${b.ac?.tabs||0})\nFEN: ${m.fen}\nХоды: ${(m.san||[]).join(' ')}`;
+  copyTxt(txt,'Отчёт античита скопирован!');
+};
+if($('btnSpecBanW'))$('btnSpecBanW').onclick=()=>{
+  const m=liveMatchesMap[activeSpecRoom];
+  if(P.isDev&&m?.white?.nick)adminBanPlayer(m.white.nick,'Читы на турнире (проверка судьи)');
+};
+if($('btnSpecBanB'))$('btnSpecBanB').onclick=()=>{
+  const m=liveMatchesMap[activeSpecRoom];
+  if(P.isDev&&m?.black?.nick)adminBanPlayer(m.black.nick,'Читы на турнире (проверка судьи)');
+};
+
+
 /* ===== BOOT ===== */
 try{
   const d=JSON.parse(localStorage.getItem('chess_cc_v4')||localStorage.getItem('chess_cc_v3')||'null');
@@ -6954,6 +7814,8 @@ try{
     staffRoles=d.staffRoles||{};
     globalNews=d.globalNews||null;
     linkedTgBot=d.linkedTgBot||'';
+    if(d.emailCfg)emailCfg={...emailCfg,...d.emailCfg};
+    if(d.clanChatCache)clanChatCache=d.clanChatCache;
     deviceId=d.deviceId||'';
   }
 }catch(e){}
