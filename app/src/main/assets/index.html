@@ -119,11 +119,12 @@ button{border:0;cursor:pointer;background:none}
 
 /* SCROLL CONTAINER */
 .scroll-body{
-  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:14px 14px 24px;
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 14px 28px;
   display:flex;flex-direction:column;gap:12px;
   max-width:540px;width:100%;margin:0 auto;
 }
+.scroll-body>*,.set-scroll>*{flex-shrink:0}
 
 /* ================= COACH BILLY CARDS & SPEECH BAR ================= */
 .billy-hero{
@@ -839,19 +840,30 @@ button{border:0;cursor:pointer;background:none}
 .mm-body{padding:16px;display:flex;flex-direction:column;gap:10px}
 .mm-timer{font:900 26px/1 monospace;color:#a8e06c;letter-spacing:.08em}
 
-/* REDESIGNED FULL-SCREEN SETTINGS MENU (#scr-settings) */
+/* SLEEK COMPACT SETTINGS MENU (#scr-settings, V16.1) */
+.set-seg-wrap{
+  padding:8px 12px;background:var(--bg2);
+  border-bottom:1px solid var(--bd-col);flex:0 0 auto;
+}
 .set-seg{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
-  padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--bd-col);flex-shrink:0;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  padding:4px;border-radius:12px;background:#1d1b18;
+  border:1px solid rgba(255,255,255,.07);
+  max-width:540px;margin:0 auto;width:100%;
+  flex:0 0 auto;height:auto;
 }
 .set-seg button{
-  padding:9px 6px;border-radius:10px;font-size:13px;font-weight:800;
-  background:var(--card);color:var(--tx2);
+  padding:8px 4px;border-radius:9px;font-size:12.5px;font-weight:800;
+  background:transparent;color:var(--tx2);white-space:nowrap;
+  transition:background .15s,color .15s;
 }
-.set-seg button.go{background:var(--ac);color:#fff;box-shadow:0 2px 0 var(--ac2)}
+.set-seg button.go{
+  background:var(--ac);color:#fff;
+  box-shadow:0 2px 6px rgba(129,182,76,.32);
+}
 .set-scroll{
-  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
-  padding:14px 14px calc(38px + env(safe-area-inset-bottom));
+  flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:14px 14px calc(32px + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;gap:13px;
   max-width:540px;width:100%;margin:0 auto;
 }
@@ -1156,10 +1168,7 @@ button{border:0;cursor:pointer;background:none}
   display:flex;align-items:center;gap:8px;padding:12px 0;z-index:2;
   border-bottom:1px solid var(--bd-col);
 }
-#tabs{display:flex;flex:1;gap:6px}
-#tabs button{flex:1;font-size:13px;font-weight:800;padding:9px 8px;border-radius:9px;background:var(--card);color:var(--tx2)}
-#tabs button.go{background:var(--ac);color:#fff}
-#bClose{width:36px;height:36px;border-radius:10px;background:var(--card);display:grid;place-items:center;flex-shrink:0}
+/* Legacy #tabs / #bClose removed in v16.1 so .set-seg & .back-btn render cleanly */
 h3{margin:14px 0 6px;font-size:13.5px;font-weight:800;color:var(--ac)}
 label.opt-row{
   display:flex;justify-content:space-between;align-items:center;
@@ -1215,14 +1224,14 @@ select.inp{appearance:auto}
 
 /* Unified "Ещё" Menu */
 .more-hero{
-  display:flex;align-items:center;gap:12px;
-  background:linear-gradient(135deg,#2a2824,#3a3733);
-  border:1px solid var(--bd-col);border-radius:16px;padding:12px 14px;
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+  background:linear-gradient(135deg,#252320,#34312d);
+  border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:12px 14px;
   cursor:pointer;
 }
 .more-hero:active{transform:scale(.985)}
 .more-hero-ava{
-  width:52px;height:52px;border-radius:13px;overflow:hidden;flex-shrink:0;
+  width:50px;height:50px;border-radius:13px;overflow:hidden;flex-shrink:0;
   border:2px solid var(--ac);background:#1c1b19;
 }
 .more-hero-ava img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
@@ -1230,16 +1239,17 @@ select.inp{appearance:auto}
 .more-hero-meta b{display:block;font-size:16px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more-hero-meta span{display:block;font-size:12px;color:var(--tx2);margin-top:2px}
 .more-sec-ttl{
-  font-size:12.5px;font-weight:900;color:var(--tx2);
-  text-transform:uppercase;letter-spacing:.04em;
-  margin:6px 2px -4px;
+  font-size:11.5px;font-weight:900;color:#9e9b96;flex-shrink:0;
+  text-transform:uppercase;letter-spacing:.06em;
+  margin:4px 4px -4px;
 }
 .more-list{
-  background:var(--bg2);border:1px solid var(--bd-col);border-radius:16px;overflow:hidden;
+  background:var(--bg2);border:1px solid rgba(255,255,255,.07);
+  border-radius:15px;overflow:hidden;flex-shrink:0;
 }
 .more-row{
-  display:flex;align-items:center;gap:13px;width:100%;text-align:left;
-  padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:11px 13px;border-bottom:1px solid rgba(255,255,255,.06);
   transition:background .1s;
 }
 .more-row:last-child{border-bottom:0}
@@ -1249,13 +1259,13 @@ select.inp{appearance:auto}
   display:grid;place-items:center;overflow:hidden;
 }
 .more-ico img{width:100%;height:100%;object-fit:cover;display:block}
-.more-ico svg{width:20px;height:20px}
+.more-ico svg{width:19px;height:19px}
 .more-row-txt{flex:1;min-width:0}
-.more-row-txt b{display:block;font-size:15px;font-weight:800;color:var(--tx)}
-.more-row-txt span{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px}
+.more-row-txt b{display:block;font-size:14.5px;font-weight:800;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more-row-txt span{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .more-badge{
   font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;
-  background:rgba(129,182,76,.18);color:#b7e782;flex-shrink:0;
+  background:rgba(129,182,76,.18);color:#b7e782;flex-shrink:0;white-space:nowrap;
 }
 .more-chev{width:16px;height:16px;color:var(--tx2);opacity:.65;flex-shrink:0}
 
@@ -1315,7 +1325,7 @@ select.inp{appearance:auto}
       </div>
       <span>Шахматы • Вход</span>
     </div>
-    <span class="elo-pill">v16.0</span>
+    <span class="elo-pill">v16.1</span>
   </header>
 
   <div class="scroll-body">
@@ -1386,9 +1396,7 @@ select.inp{appearance:auto}
         <span class="pn" id="homeNick">Игрок</span>
         <span class="v-chk" id="homeVer" style="display:none">✓</span>
       </button>
-      <button class="icon-btn" id="homeSettings" aria-label="Настройки">
-        <img class="ic ic-24" src="icons/settings.png" alt="">
-      </button>
+
     </div>
   </header>
 
@@ -1403,13 +1411,13 @@ select.inp{appearance:auto}
       <button class="news-x" id="btnDismissNews" aria-label="Скрыть">✕</button>
     </div>
 
-    <!-- Active Coach Hero Card (Бурмалдасик / Асхаб Тамаев) -->
+    <!-- Active Coach Hero Card (Бурмалдасик / Карапуз / Михаил) -->
     <div class="billy-hero">
       <img class="billy-hero-img" id="homeCoachImg" src="coach/burmaldasik_px.jpg" alt="Тренер" style="image-rendering:pixelated">
       <div class="billy-hero-txt">
         <div class="coach-switch" id="homeCoachSwitch">
           <button class="coach-sw-btn on" data-cid="burmaldasik">Бурмалдасик</button>
-          <button class="coach-sw-btn" data-cid="tamaev">Тамаев</button>
+          <button class="coach-sw-btn" data-cid="tamaev">Карапуз</button>
           <button class="coach-sw-btn" data-cid="mikhail">Михаил</button>
         </div>
         <h2 id="homeCoachName">Тренер Бурмалдасик</h2>
@@ -1509,7 +1517,7 @@ select.inp{appearance:auto}
         <div class="mode-ico" style="padding:0;overflow:hidden"><img id="goCoachIco" src="coach/burmaldasik_px.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div>
         <div class="mode-meta">
           <b>Игра с тренером</b>
-          <span>Бурмалдасик, Тамаев или Михаил • ползунок ELO</span>
+          <span>Бурмалдасик, Карапуз или Михаил • ползунок ELO</span>
         </div>
         <svg class="mode-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -1601,8 +1609,8 @@ select.inp{appearance:auto}
             <span>9 фраз • живая озвучка</span>
           </button>
           <button class="coach-pick-card" data-cid="tamaev">
-            <img src="coach/tamaev_px.jpg" alt="Асхаб Тамаев" style="image-rendering:pixelated">
-            <b>Тамаев</b>
+            <img src="coach/tamaev_px.jpg" alt="Карапуз" style="image-rendering:pixelated">
+            <b>Карапуз</b>
             <span>7 фраз (RU)</span>
           </button>
           <button class="coach-pick-card" data-cid="mikhail">
@@ -2302,11 +2310,11 @@ select.inp{appearance:auto}
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
       <span>Назад</span>
     </button>
-    <b style="font-size:16.5px">Настройки</b>
-    <span style="width:68px"></span>
+    <b id="settingsTitle" style="font-size:16.5px">Настройки</b>
+    <span style="width:64px"></span>
   </header>
 
-  <div class="set-seg" id="tabs"></div>
+  <div class="set-seg-wrap"><div class="set-seg" id="tabs"></div></div>
 
   <div class="set-scroll">
     <div id="themesPane" style="display:none;flex-direction:column;gap:12px">
@@ -2344,8 +2352,8 @@ select.inp{appearance:auto}
             <span>9 фраз (RU)</span>
           </button>
           <button class="coach-pick-card" data-cid="tamaev">
-            <img src="coach/tamaev_px.jpg" alt="Асхаб Тамаев" style="width:62px;height:62px;image-rendering:pixelated">
-            <b>Тамаев</b>
+            <img src="coach/tamaev_px.jpg" alt="Карапуз" style="width:62px;height:62px;image-rendering:pixelated">
+            <b>Карапуз</b>
             <span>7 фраз (RU)</span>
           </button>
           <button class="coach-pick-card" data-cid="mikhail">
@@ -2400,7 +2408,7 @@ select.inp{appearance:auto}
       <span>Меню</span>
     </div>
     <div class="top-right">
-      <span class="elo-pill">v16.0</span>
+      <span class="elo-pill">v16.1</span>
       <button class="icon-btn" id="moreDevKeyBtn" aria-label="DEV" title="Аккаунт Создателя">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 1 1-7.8 7.8 5.5 5.5 0 0 1 7.8-7.8zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
       </button>
@@ -2461,7 +2469,7 @@ select.inp{appearance:auto}
       </button>
       <button class="more-row" id="mRowCoaches">
         <div class="more-ico" style="background:#3a3733"><img id="moreCoachAva" src="coach/burmaldasik_px.jpg" alt="" style="image-rendering:pixelated"></div>
-        <div class="more-row-txt"><b>Тренеры и озвучка</b><span>Бурмалдасик, Тамаев, Михаил • фразы</span></div>
+        <div class="more-row-txt"><b>Тренеры и озвучка</b><span>Бурмалдасик, Карапуз, Михаил • фразы</span></div>
         <span class="more-badge" id="mBadgeCoach">Бурмалдасик</span>
         <svg class="more-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
       </button>
@@ -2643,9 +2651,9 @@ const COACHES={
   },
   tamaev:{
     id:'tamaev',
-    name:'Асхаб Тамаев',
-    genName:'Асхабом Тамаевым',
-    title:'ТРЕНЕР АСХАБ ТАМАЕВ',
+    name:'Карапуз',
+    genName:'Карапузом',
+    title:'ТРЕНЕР КАРАПУЗ',
     card:'coach/tamaev_px.jpg',
     ava:'coach/tamaev_px.jpg',
     mp3:'voice/tamaev_voice.mp3',
@@ -2693,8 +2701,8 @@ function curCoachId(){
 }
 function curCoach(){return COACHES[curCoachId()]||COACHES.burmaldasik;}
 
-const coachBufs={},coachLoadFlag={};
-let curCoachSrc=null,voicePlaySeq=0;
+const coachBufs={},coachLoadFlag={},coachHtmlAudios={};
+let curCoachSrc=null,curCoachHtml=null,curCoachHtmlTm=0,voicePlaySeq=0;
 let lastCoachLine={cid:'burmaldasik',clipKey:'first',ru:COACHES.burmaldasik.greet};
 let coachRot={burmEat:0,burmBad:0,burmLose:0,preview:0};
 let lastVoicePly=-1,lastPoherPly=-9,lastGoodCallMove=-9,lastHumanHungSq=-1,lastHumanHungPly=-9,lastHumanBlunderPly=-9;
@@ -2704,8 +2712,8 @@ function preloadCoachVoice(cid){
   const c=ensureAudio();if(!c)return;
   coachLoadFlag[cid]=true;
   fetch(co.mp3)
-    .then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()})
-    .then(ab=>c.decodeAudioData(ab))
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()})
+    .then(ab=>c.decodeAudioData(ab.slice(0)))
     .then(buf=>{coachBufs[cid]=buf;coachLoadFlag[cid]=false;})
     .catch(()=>{coachLoadFlag[cid]=false;});
 }
@@ -2718,17 +2726,43 @@ function preloadAllCoaches(){
 function stopCoachAudio(){
   voicePlaySeq++;
   if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
+  if(curCoachHtmlTm){clearTimeout(curCoachHtmlTm);curCoachHtmlTm=0;}
+  if(curCoachHtml){try{curCoachHtml.pause();}catch(e){} curCoachHtml=null;}
+}
+function playCoachHtmlFallback(co,clip,mySeq){
+  if(mySeq!==voicePlaySeq)return;
+  try{
+    let a=coachHtmlAudios[co.id];
+    if(!a){a=new Audio(co.mp3);a.preload='auto';coachHtmlAudios[co.id]=a;}
+    curCoachHtml=a;
+    const go=()=>{
+      if(mySeq!==voicePlaySeq)return;
+      try{
+        a.currentTime=Math.max(0,clip.s);
+        const p=a.play();
+        if(p&&p.catch)p.catch(()=>{});
+        curCoachHtmlTm=setTimeout(()=>{try{a.pause();}catch(e){}},Math.max(150,Math.round(clip.d*1000)));
+      }catch(e){}
+    };
+    if(a.readyState>=1)go();
+    else{a.onloadedmetadata=go;a.load();}
+  }catch(e){}
 }
 function playCoachClip(cid,clipKey,forceSound=false){
   const co=COACHES[cid];if(!co)return;
   const clip=co.clips[clipKey];if(!clip)return;
   if(!forceSound&&(!S.sound||!S.coachVoice))return;
-  const c=ensureAudio();if(!c)return;
+  const c=ensureAudio();
   const mySeq=++voicePlaySeq;
   if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
+  if(curCoachHtmlTm){clearTimeout(curCoachHtmlTm);curCoachHtmlTm=0;}
+  if(curCoachHtml){try{curCoachHtml.pause();}catch(e){} curCoachHtml=null;}
+  if(!c){playCoachHtmlFallback(co,clip,mySeq);return;}
+  if(c.state==='suspended'){try{c.resume();}catch(e){}}
   const startNow=buf=>{
     if(mySeq!==voicePlaySeq)return;
     try{
+      if(c.state==='suspended'){c.resume().catch(()=>{});}
       if(curCoachSrc){try{curCoachSrc.stop()}catch(e){} curCoachSrc=null;}
       const src=c.createBufferSource();
       src.buffer=buf;
@@ -2742,13 +2776,14 @@ function playCoachClip(cid,clipKey,forceSound=false){
       src.connect(g).connect(c.destination);
       src.start(t0,clip.s,dur);
       curCoachSrc=src;
-    }catch(e){}
+    }catch(e){playCoachHtmlFallback(co,clip,mySeq);}
   };
   if(coachBufs[cid]){startNow(coachBufs[cid]);return;}
   fetch(co.mp3)
-    .then(r=>r.arrayBuffer()).then(ab=>c.decodeAudioData(ab))
+    .then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer()})
+    .then(ab=>c.decodeAudioData(ab.slice(0)))
     .then(buf=>{coachBufs[cid]=buf;startNow(buf);})
-    .catch(()=>{});
+    .catch(()=>playCoachHtmlFallback(co,clip,mySeq));
 }
 
 function coachShowSubtitle(cid,ruText,isBril=false,clipKey=''){
@@ -3242,7 +3277,7 @@ function checkAchievements(fastWin=false){
 const TIMES={'0':'Без часов','1+0':'1 мин','3+2':'3+2','5+0':'5 мин','10+0':'10 мин','15+10':'15+10','30+0':'30 мин'};
 const SET_GROUPS=[
   {title:'Тренер и Звук',items:[
-    ['coachVoice','Озвучка тренера','Живой голос Бурмалдасика, Тамаева или Михаила'],
+    ['coachVoice','Озвучка тренера','Живой голос Бурмалдасика, Карапуза или Михаила'],
     ['coachBar','Панель тренера на доске','Аватар и реплики выбранного тренера'],
     ['sound','Звуки доски (из видео)','Стук фигур, взятия, шах и бриллиант !!'],
     ['vib','Вибрация при ходах','Лёгкий отклик телефона при игре']
@@ -5687,7 +5722,9 @@ function renderThemesStudio(){
       </button>`).join('');
   }
 }
+const SET_TITLES=['Темы и фигуры','Настройки игры','Тренеры и озвучка','Система и сервер'];
 function renderMenu(){
+  if($('settingsTitle'))$('settingsTitle').textContent=SET_TITLES[tab]||'Настройки';
   $('tabs').innerHTML=SET_TABS.map((lbl,i)=>`<button data-t="${i}" class="${i==tab?'go':''}">${lbl}</button>`).join('');
   if(tab===0)renderThemesStudio();
   if(tab===1){
@@ -6111,7 +6148,7 @@ $('goOnline').onclick=()=>{setupTab='net';showScreen('setup')};
 $('goPuzzles').onclick=()=>showScreen('puzzles');
 $('goLearn').onclick=()=>showScreen('learn');
 $('homeProfile').onclick=()=>showScreen('profile');
-$('homeSettings').onclick=()=>showScreen('more');
+if($('homeSettings'))$('homeSettings').onclick=()=>showScreen('more');
 $('btnBillyGreet').onclick=()=>{
   const co=selectedCoach();
   const k=co.keys[coachRot.preview++%co.keys.length];

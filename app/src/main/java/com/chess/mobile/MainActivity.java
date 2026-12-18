@@ -5,13 +5,16 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import androidx.webkit.WebViewAssetLoader;
+import java.util.HashMap;
+import java.util.Map;
 
 public class MainActivity extends Activity {
     private WebView webView;
@@ -21,11 +24,11 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setStatusBarColor(Color.parseColor("#181715"));
-        getWindow().setNavigationBarColor(Color.parseColor("#181715"));
+        getWindow().setStatusBarColor(Color.parseColor("#262421"));
+        getWindow().setNavigationBarColor(Color.parseColor("#211f1c"));
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#181715"));
+        webView.setBackgroundColor(Color.parseColor("#302e2b"));
         setContentView(webView);
 
         WebSettings s = webView.getSettings();
@@ -33,17 +36,55 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setDatabaseEnabled(true);
         s.setAllowFileAccess(true);
-        s.setAllowFileAccessFromFileURLs(true);
-        s.setAllowUniversalAccessFromFileURLs(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
 
+        final WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
+                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .build();
+
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                WebResourceResponse resp = assetLoader.shouldInterceptRequest(uri);
+                if (resp != null) {
+                    String path = uri.getPath();
+                    if (path != null) {
+                        String lower = path.toLowerCase();
+                        if (lower.endsWith(".m4a") || lower.endsWith(".mp4")) {
+                            resp.setMimeType("audio/mp4");
+                        } else if (lower.endsWith(".mp3")) {
+                            resp.setMimeType("audio/mpeg");
+                        } else if (lower.endsWith(".wav")) {
+                            resp.setMimeType("audio/wav");
+                        } else if (lower.endsWith(".svg")) {
+                            resp.setMimeType("image/svg+xml");
+                        } else if (lower.endsWith(".js")) {
+                            resp.setMimeType("application/javascript");
+                        } else if (lower.endsWith(".css")) {
+                            resp.setMimeType("text/css");
+                        } else if (lower.endsWith(".html")) {
+                            resp.setMimeType("text/html");
+                        }
+                    }
+                    Map<String, String> headers = new HashMap<>();
+                    if (resp.getResponseHeaders() != null) {
+                        headers.putAll(resp.getResponseHeaders());
+                    }
+                    headers.put("Access-Control-Allow-Origin", "*");
+                    resp.setResponseHeaders(headers);
+                }
+                return resp;
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String scheme = uri.getScheme();
-                if (scheme != null && (scheme.equals("tg") || uri.toString().startsWith("https://t.me/") || uri.toString().startsWith("http://t.me/"))) {
+                if (scheme != null && (scheme.equals("tg")
+                        || uri.toString().startsWith("https://t.me/")
+                        || uri.toString().startsWith("http://t.me/"))) {
                     try {
                         startActivity(new Intent(Intent.ACTION_VIEW, uri));
                         return true;
@@ -68,7 +109,7 @@ public class MainActivity extends Activity {
             }
         });
 
-        webView.loadUrl("file:///android_asset/index.html");
+        webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
     }
 
     @Override
@@ -85,7 +126,7 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (webView != null) {
-            webView.evaluateJavascript("(window.onAndroidBack ? window.onAndroidBack() : (window.handleAndroidBack ? window.handleAndroidBack() : 0))", val -> {
+            webView.evaluateJavascript("(function(){return window.onAndroidBack ? window.onAndroidBack() : 0;})()", val -> {
                 if (!"1".equals(val) && !"true".equals(val)) {
                     runOnUiThread(() -> MainActivity.super.onBackPressed());
                 }
